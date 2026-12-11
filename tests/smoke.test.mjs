@@ -21,6 +21,11 @@ open('nucleu');ok(/8,8/.test(big()),'energia de legătură a ⁵⁶Fe este circa
 open('elasto');ok(/6,75/.test(big()),'1,5 m/s înseamnă 6,75 kPa');
 const LANGS=JSON.parse(readFileSync(new URL('../i18n/_langs.json',import.meta.url),'utf8')).langs.map(l=>l[0]);ok(LANGS.length===27&&q('#lang').options.length===27,'27 de limbi în selector');
 for(const L of [...LANGS.filter(l=>l!=='ro'),'ro']){const s=q('#lang');s.value=L;s.onchange();ok(qa('#grid button').length===70&&!/undefined/.test(q('#grid').textContent+q('#nav').textContent)&&d.documentElement.dir===(L==='yi'?'rtl':'ltr'),'limba '+L)}
+{const ct=JSON.parse(readFileSync(new URL('../i18n/ct/keys.json',import.meta.url),'utf8'));const q2=openPage('app/index.html');const sl=q2.q('#lang');
+for(const L of ['en','fr','it','es','pt','de','hu']){let f;try{f=JSON.parse(readFileSync(new URL('../i18n/ct/'+L+'.json',import.meta.url),'utf8'))}catch(e){continue}
+ok(f.length===ct.length,'dicționar conținut '+L+': lungime');sl.value=L;sl.onchange();q2.q('#grid button').click();await new Promise(r=>setTimeout(r,30));
+const t=q2.q('#lab').textContent;ok(!/Nivelul \d|Inspirat de|Din cunoștințe generale/.test(t),'conținutul uneltei este tradus în '+L)}
+ok(q2.errors.length===0,'fără erori la conținut tradus: '+q2.errors.join('; '))}
 ok(errors.length===0,'fără erori de script: '+errors.join('; '));
 const g=openPage('univers/index.html');g.q('#ucode').value='U1-30-3-137508-42';g.q('#go').click();ok(g.q('#start').hidden,'jocul pornește cu un cod de univers');ok(g.errors.length===0,'jocul nu are erori de script: '+g.errors.join('; '));
 const p=openPage('index.html');for(const L of LANGS){const s=p.q('#lang');s.value=L;s.onchange();ok(p.qa('[data-t]').every(e=>e.textContent&&e.textContent!=='undefined')&&p.qa('.card').length===6,'pagina de prezentare în '+L)}

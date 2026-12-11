@@ -2,6 +2,10 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.3.0 — 2026-12-11
+- Conținutul celor 70 de unelte (câmpuri, butoane, explicații, rezultate fixe) este tradus în engleză, franceză, italiană, spaniolă, portugheză, germană și maghiară (`i18n/ct/`, generat cu `tools/build-ct.mjs`). Textele cu valori calculate rămân în română; jocul rămâne în română.
+- Traducerea se face la afișare, cu potrivire exactă de text; nu schimbă logica uneltelor.
+
 ## 1.2.0 — 2026-12-11
 
 - **Conformitate cu hub-ul chiuta.ro:** kitul fff 1.8.2 (module core, store, dialog, view, a11y, label, bundle) în toate cele trei pagini: dialogul „Transparență” (clic pe versiune), copie de siguranță `.fff.json`, CSP strict (`default-src 'none'`, `connect-src 'none'`, scripturi doar cu hash).
