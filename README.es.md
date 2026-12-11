@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versión:** 1.0.0 · **Última actualización:** 2026-12-11
+**Versión:** 1.1.0 · **Última actualización:** 2026-12-11
 
 **Estado:** primera versión pública; las herramientas no han sido revisadas por especialistas · **Sin conexión:** completo (cada aplicación es un solo archivo HTML y funciona desde `file://`)
 
@@ -12,7 +12,7 @@
 
 77 obras premiadas, 70 herramientas interactivas en cinco niveles y un juego en el que cada obra añade una capa al universo. Dos aplicaciones de un solo archivo cada una, sin conexión, sin cuenta.
 
-Navegación y nombres de las herramientas: **Română, English, Français, Italiano, Español, Português, Deutsch, Magyar**. Contenido de las herramientas (campos, resultados, explicaciones): **solo rumano**.
+Navegación y nombres de las herramientas: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenido de las herramientas (campos, resultados, explicaciones): **solo rumano**.
 
 ## Qué contiene
 

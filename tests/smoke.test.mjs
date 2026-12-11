@@ -1,5 +1,6 @@
 // Test de fum: deschide fiecare unealtă LAURI, apasă butoanele comune și verifică câteva rezultate cunoscute.
 import {openPage} from './dom.mjs';
+import {readFileSync} from 'node:fs';
 let fail=0;const ok=(c,m)=>{if(!c){fail++;console.error('EȘEC: '+m)}};
 const {w,d,errors,q,qa}=openPage('app/index.html');
 const tools=qa('#grid button');ok(tools.length===70,'70 de unelte în grilă, găsite '+tools.length);
@@ -18,9 +19,10 @@ open('braille');{const ta=q('#lab textarea');ta.value='ăâîșț';ta.dispatchEv
   ok([...q('#lab .brl').textContent].map(c=>c.codePointAt(0)-0x2800).join()==='33,35,41,49,42','braille: ă=16, â=126, î=146, ș=156, ț=246')}
 open('nucleu');ok(/8,8/.test(big()),'energia de legătură a ⁵⁶Fe este circa 8,8 MeV pe nucleon, obținut: '+big());
 open('elasto');ok(/6,75/.test(big()),'1,5 m/s înseamnă 6,75 kPa');
-for(const L of ['en','fr','it','es','pt','de','hu','ro']){const s=q('#lang');s.value=L;s.onchange();ok(qa('#grid button').length===70&&!/undefined/.test(q('#grid').textContent),'limba '+L)}
+const LANGS=JSON.parse(readFileSync(new URL('../i18n/_langs.json',import.meta.url),'utf8')).langs.map(l=>l[0]);ok(LANGS.length===27&&q('#lang').options.length===27,'27 de limbi în selector');
+for(const L of [...LANGS.filter(l=>l!=='ro'),'ro']){const s=q('#lang');s.value=L;s.onchange();ok(qa('#grid button').length===70&&!/undefined/.test(q('#grid').textContent+q('#nav').textContent)&&d.documentElement.dir===(L==='yi'?'rtl':'ltr'),'limba '+L)}
 ok(errors.length===0,'fără erori de script: '+errors.join('; '));
 const g=openPage('univers/index.html');g.q('#ucode').value='U1-30-3-137508-42';g.q('#go').click();ok(g.q('#start').hidden,'jocul pornește cu un cod de univers');ok(g.errors.length===0,'jocul nu are erori de script: '+g.errors.join('; '));
-const p=openPage('index.html');for(const L of ['en','fr','it','es','pt','de','hu','ro']){const s=p.q('#lang');s.value=L;s.onchange();ok(p.qa('[data-t]').every(e=>e.textContent&&e.textContent!=='undefined')&&p.qa('.card').length===6,'pagina de prezentare în '+L)}
+const p=openPage('index.html');for(const L of LANGS){const s=p.q('#lang');s.value=L;s.onchange();ok(p.qa('[data-t]').every(e=>e.textContent&&e.textContent!=='undefined')&&p.qa('.card').length===6,'pagina de prezentare în '+L)}
 ok(p.errors.length===0,'pagina de prezentare nu are erori: '+p.errors.join('; '));
-console.log(fail?fail+' verificări au eșuat':'Toate verificările au trecut: 70 de unelte, 8 limbi, joc, pagină de prezentare.');process.exit(fail?1:0);
+console.log(fail?fail+' verificări au eșuat':'Toate verificările au trecut: 70 de unelte, 27 de limbi, joc, pagină de prezentare.');process.exit(fail?1:0);

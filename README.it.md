@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione:** 1.0.0 · **Ultimo aggiornamento:** 2026-12-11
+**Versione:** 1.1.0 · **Ultimo aggiornamento:** 2026-12-11
 
 **Stato:** prima versione pubblica; gli strumenti non sono stati rivisti da specialisti · **Offline:** completo (ogni applicazione è un solo file HTML e funziona da `file://`)
 
@@ -12,7 +12,7 @@
 
 77 opere premiate, 70 strumenti interattivi su cinque livelli e un gioco in cui ogni opera aggiunge uno strato all'universo. Due applicazioni di un solo file ciascuna, offline, senza account.
 
-Navigazione e nomi degli strumenti: **Română, English, Français, Italiano, Español, Português, Deutsch, Magyar**. Contenuto degli strumenti (campi, risultati, spiegazioni): **solo romeno**.
+Navigazione e nomi degli strumenti: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenuto degli strumenti (campi, risultati, spiegazioni): **solo romeno**.
 
 ## Che cosa contiene
 

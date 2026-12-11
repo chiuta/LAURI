@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 1.0.0 · **Ultima actualizare:** 2026-12-11
+**Versiune:** 1.1.0 · **Ultima actualizare:** 2026-12-11
 
 **Stare:** prima versiune publică; uneltele nu au fost revăzute de specialiști · **Offline:** complet (fiecare aplicație este un singur fișier HTML și merge din `file://`)
 
@@ -12,7 +12,7 @@
 
 77 de lucrări premiate, 70 de unelte interactive pe cinci niveluri și un joc în care fiecare lucrare adaugă un strat universului. Două aplicații într-un singur fișier fiecare, offline, fără cont.
 
-Navigarea și numele uneltelor: **Română, English, Français, Italiano, Español, Português, Deutsch, Magyar**. Conținutul uneltelor (câmpuri, rezultate, explicații): **doar în română**.
+Navigarea și numele uneltelor: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Conținutul uneltelor (câmpuri, rezultate, explicații): **doar în română**.
 
 ## Ce cuprinde
 

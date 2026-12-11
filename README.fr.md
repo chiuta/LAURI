@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 1.0.0 · **Dernière mise à jour:** 2026-12-11
+**Version:** 1.1.0 · **Dernière mise à jour:** 2026-12-11
 
 **État:** première version publique ; les outils n'ont pas été relus par des spécialistes · **Hors ligne:** complet (chaque application est un seul fichier HTML et fonctionne depuis `file://`)
 
@@ -12,7 +12,7 @@
 
 77 travaux primés, 70 outils interactifs sur cinq niveaux et un jeu où chaque travail ajoute une couche à l'univers. Deux applications d'un seul fichier chacune, hors ligne, sans compte.
 
-Navigation et noms des outils : **Română, English, Français, Italiano, Español, Português, Deutsch, Magyar**. Contenu des outils (champs, résultats, explications) : **roumain uniquement**.
+Navigation et noms des outils : **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenu des outils (champs, résultats, explications) : **roumain uniquement**.
 
 ## Contenu
 

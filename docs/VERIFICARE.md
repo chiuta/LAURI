@@ -1,6 +1,6 @@
 # Starea verificării
 
-Versiunea 1.0.0, 11 decembrie 2026.
+Versiunea 1.1.0, 11 decembrie 2026.
 
 ## Ce a fost verificat
 
@@ -12,7 +12,7 @@ Versiunea 1.0.0, 11 decembrie 2026.
 | Braille: ă = 16, â = 126, î = 146, ș = 156, ț = 246 | comparat cu pagina „Romanian Braille” și cu tabela liblouis `ro.ctb` | corect, după corectare |
 | Criteriile de convergență | comparat cu pagina Băncii Centrale Europene | corect; excepțiile din tratat nu sunt modelate |
 | Termene: zile libere și prelungirea la prima zi lucrătoare | comparat cu art. 269 alin. (2) și (4) din Codul de procedură penală | corect; nu se aplică măsurilor preventive |
-| Navigarea în 8 limbi | `npm test` | toate cheile au traducere |
+| Navigarea în 27 de limbi | `npm test` | toate cheile au traducere; idiș se afișează de la dreapta la stânga |
 | Jocul se poate termina | pilot automat, 77 de lumini | terminat în circa 3,5 minute de joc |
 | Prima pagină a aplicației, o unealtă cu bara de butoane, ecranul de start al jocului | văzute randate | fără defecte vizibile după o corectură |
 
@@ -23,7 +23,7 @@ Versiunea 1.0.0, 11 decembrie 2026.
 - Lucrările premiate nu au fost citite.
 - Sunetul (gamele, corul, graficul sonor, jocul după sunet) nu a fost ascultat.
 - Cele mai multe ecrane nu au fost văzute randate; nimic nu a fost încercat pe un telefon real.
-- Traducerile în cele șapte limbi nu au fost revăzute de vorbitori nativi.
+- Traducerile în cele 26 de limbi în afara românei sunt asistate de IA și nu au fost revăzute de vorbitori nativi. Încrederea este cea mai scăzută pentru romani (ortografie cu č/š/ž, nu cea școlară din România), tătară crimeeană (ortografia standard, nu una dobrogeană), idiș și rutenă (forme apropiate de Prešov); pentru albaneză, armeană, macedoneană și sârbă termenii de specialitate cer o verificare. „Monte Carlo” a rămas cu litere latine și în limbile cu alfabet chirilic.
 - Reperele de pe axa timpului sunt aproximative și puse din cunoștințe generale.
 
 ## Cum poți ajuta

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
 
-**Version:** 1.0.0 · **Zuletzt aktualisiert:** 2026-12-11
+**Version:** 1.1.0 · **Zuletzt aktualisiert:** 2026-12-11
 
 **Status:** erste öffentliche Version; die Werkzeuge wurden nicht von Fachleuten geprüft · **Offline:** vollständig (jede Anwendung ist eine einzige HTML-Datei und läuft von `file://`)
 
@@ -12,7 +12,7 @@
 
 77 preisgekrönte Arbeiten, 70 interaktive Werkzeuge auf fünf Stufen und ein Spiel, in dem jede Arbeit dem Universum eine Schicht hinzufügt. Zwei Anwendungen aus je einer Datei, offline, ohne Konto.
 
-Navigation und Werkzeugnamen: **Română, English, Français, Italiano, Español, Português, Deutsch, Magyar**. Inhalt der Werkzeuge (Felder, Ergebnisse, Erklärungen): **nur Rumänisch**.
+Navigation und Werkzeugnamen: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Inhalt der Werkzeuge (Felder, Ergebnisse, Erklärungen): **nur Rumänisch**.
 
 ## Inhalt
 

@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 1.0.0 · **Last updated:** 2026-12-11
+**Version:** 1.1.0 · **Last updated:** 2026-12-11
 
 **Status:** first public release; the tools have not been reviewed by specialists · **Offline:** complete (each app is one HTML file and works from `file://`)
 
@@ -12,7 +12,7 @@
 
 77 prize-winning works, 70 interactive tools on five levels, and a game in which every work adds a layer to the universe. Two single-file apps, offline, no account.
 
-Navigation and tool names: **Română, English, Français, Italiano, Español, Português, Deutsch, Magyar**. Tool contents (fields, results, explanations): **Romanian only**.
+Navigation and tool names: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Tool contents (fields, results, explanations): **Romanian only**.
 
 ## What is inside
 

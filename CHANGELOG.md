@@ -2,6 +2,14 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.1.0 — 2026-12-11
+
+- **27 de limbi:** navigarea, numele și descrierile celor 70 de unelte și pagina de prezentare sunt acum în toate cele 27 de limbi ale portofoliului (registrul `data/limbi.json` din hub), inclusiv idiș, cu scriere de la dreapta la stânga. Traducerile sunt asistate de IA și nu au fost revăzute de vorbitori nativi; pentru romani, tătară crimeeană, idiș și rutenă încrederea este scăzută.
+- Traducerile stau în `i18n/<cod>.json`, se verifică cu `node tools/check-i18n.mjs` și se pun în pagini cu `node tools/build-i18n.mjs`.
+- Conținutul din interiorul uneltelor și jocul rămân în română. README-urile rămân în cele 8 limbi de bază.
+- `<meta name="application-version">` și `<meta name="last-updated">` în toate cele trei pagini, pentru catalogul hub-ului.
+- `docs/HUB.md`: pachetul pentru cardul din chiuta.ro (card, fișă în 8 limbi, relații propuse).
+
 ## 1.0.0 — 2026-12-11
 
 Prima versiune publică.

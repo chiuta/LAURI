@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 1.0.0 · **Utolsó frissítés:** 2026-12-11
+**Verzió:** 1.1.0 · **Utolsó frissítés:** 2026-12-11
 
 **Állapot:** első nyilvános kiadás; az eszközöket szakemberek nem ellenőrizték · **Offline:** teljes (mindkét alkalmazás egyetlen HTML-fájl, és `file://` címről is működik)
 
@@ -12,7 +12,7 @@
 
 77 díjazott munka, 70 interaktív eszköz öt szinten, és egy játék, amelyben minden munka egy réteget ad az univerzumhoz. Két, egy-egy fájlból álló alkalmazás, offline, fiók nélkül.
 
-Navigáció és eszköznevek: **Română, English, Français, Italiano, Español, Português, Deutsch, Magyar**. Az eszközök tartalma (mezők, eredmények, magyarázatok): **csak románul**.
+Navigáció és eszköznevek: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Az eszközök tartalma (mezők, eredmények, magyarázatok): **csak románul**.
 
 ## Mit tartalmaz
 
