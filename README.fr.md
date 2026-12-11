@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 1.1.0 · **Dernière mise à jour:** 2026-12-11
+**Version:** 1.2.0 · **Dernière mise à jour:** 2026-12-11
 
 **État:** première version publique ; les outils n'ont pas été relus par des spécialistes · **Hors ligne:** complet (chaque application est un seul fichier HTML et fonctionne depuis `file://`)
 

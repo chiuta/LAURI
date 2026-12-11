@@ -2,6 +2,13 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.2.0 — 2026-12-11
+
+- **Conformitate cu hub-ul chiuta.ro:** kitul fff 1.8.2 (module core, store, dialog, view, a11y, label, bundle) în toate cele trei pagini: dialogul „Transparență” (clic pe versiune), copie de siguranță `.fff.json`, CSP strict (`default-src 'none'`, `connect-src 'none'`, scripturi doar cu hash).
+- Aplicație instalabilă și offline: `manifest.webmanifest`, `sw.js`, pictograme; `app.json` generat de kit.
+- Sintaxă coborâtă la ES2017 (Chrome 55, Firefox 52, Safari 10.1); uneltele care cer BigInt (Galois, Hall) afișează un mesaj pe browserele fără BigInt.
+- **Chei de stocare redenumite** din `lauri-*` în `lauri.*`; datele existente se mută automat la prima deschidere.
+
 ## 1.1.0 — 2026-12-11
 
 - **27 de limbi:** navigarea, numele și descrierile celor 70 de unelte și pagina de prezentare sunt acum în toate cele 27 de limbi ale portofoliului (registrul `data/limbi.json` din hub), inclusiv idiș, cu scriere de la dreapta la stânga. Traducerile sunt asistate de IA și nu au fost revăzute de vorbitori nativi; pentru romani, tătară crimeeană, idiș și rutenă încrederea este scăzută.

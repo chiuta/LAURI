@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 1.1.0 · **Utolsó frissítés:** 2026-12-11
+**Verzió:** 1.2.0 · **Utolsó frissítés:** 2026-12-11
 
 **Állapot:** első nyilvános kiadás; az eszközöket szakemberek nem ellenőrizték · **Offline:** teljes (mindkét alkalmazás egyetlen HTML-fájl, és `file://` címről is működik)
 

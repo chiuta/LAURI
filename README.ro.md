@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 1.1.0 · **Ultima actualizare:** 2026-12-11
+**Versiune:** 1.2.0 · **Ultima actualizare:** 2026-12-11
 
 **Stare:** prima versiune publică; uneltele nu au fost revăzute de specialiști · **Offline:** complet (fiecare aplicație este un singur fișier HTML și merge din `file://`)
 

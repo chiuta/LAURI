@@ -1,31 +1,25 @@
 # Pachet pentru cardul din chiuta.ro
 
-Cardul LAURI **nu este încă în hub**. Acest fișier conține tot ce trebuie lipit în `chiuta/chiuta.github.io`, plus motivele pentru care pasul nu a fost făcut automat.
+Starea la 1.2.0: LAURI respectă regulile tehnice din `docs/GHID-AUTORI.md` § 0, cu o excepție declarată. Cardul poate fi lipit în hub; fișierele de mai jos sunt pregătite.
 
-## De ce nu a fost adăugat automat
-
-1. `node tools/sync-catalog.mjs --root <rădăcină>` cere clonele tuturor aplicațiilor din portofoliu. Rulat doar cu hub-ul și LAURI, raportează 132 de probleme pentru depozitele care lipsesc, deci versiunile, hash-urile CSP, `sw.js`, relațiile și fixturile nu pot fi regenerate corect.
-2. LAURI nu îndeplinește regulile din `docs/GHID-AUTORI.md` § 0:
-
-| Regulă | Starea LAURI |
+| Regulă | Starea LAURI 1.2.0 |
 |---|---|
-| Un singur fișier, offline cu service worker și manifest | trei pagini, fără service worker și fără manifest |
-| CSP strict cu hash-uri | fără CSP |
-| Opt limbi la același nivel | navigare și nume în 27 de limbi; conținutul uneltelor doar în română |
-| axe-core, 0 violări | nerulat |
-| Chei de stocare prefixate cu slug-ul | da (`lauri-…`) |
-| Sintaxă ES2017 | nu: codul folosește `?.` și `??` |
-| Kitul fff (dialogul „Transparență”, copie de siguranță) | neaplicat |
-
-Până la aducerea în kit, cardul poate fi adăugat doar ca excepție declarată de autor.
+| Offline cu service worker și manifest | da (`sw.js`, `manifest.webmanifest`, pictograme); paginile `app/` și `univers/` intră în cache la prima vizită |
+| CSP strict cu hash-uri | da, în toate cele trei pagini (`build.mjs check`: ok) |
+| axe-core, 0 violări | da: 8 scenarii pe fiecare dintre cele trei pagini |
+| Chei de stocare prefixate cu slug-ul | da (`lauri.…`; cheile vechi `lauri-…` se mută automat) |
+| Sintaxă ES2017 | da (`tools/compat/audit.mjs --gate`: fără erori) |
+| Kitul fff (dialogul „Transparență”, copie de siguranță) | da, kit 1.8.2 |
+| Opt limbi la același nivel | **excepție**: navigarea și numele uneltelor sunt în 27 de limbi, dar conținutul din interiorul uneltelor și jocul sunt doar în română |
+| `sync-catalog` | cere clonele tuturor aplicațiilor din portofoliu; trebuie rulat în hub, nu aici |
 
 ## Cardul (în `index.html`, secțiunea „știință”)
 
 ```html
-<div class="app-card" data-cat="stiinta" data-langs="en,ro,fr,it,es,pt,de,hu,uk,rmy,tr,crh,ru,sr,sk,bg,hr,el,yi,cs,pl,hy,rue,sq,mk,eo,la" data-off="no" data-status="stable" data-plat="web" data-q="lauri premiile academiei române pentru 2024, făcute unelte: 70 de unelte interactive pentru 77 de lucrări premiate, de la conversii la simulări, și jocul universul laurilor. modele didactice simplificate, necomparate cu surse în cea mai mare parte. știință premii educație"><div class="card-icon"><canvas data-name="LAURI"></canvas></div><div class="card-body"><div class="card-top"><h3 class="card-name" lang="ro" data-c="apps|LAURI|title">LAURI</h3><span class="card-lang lang-default" lang="ro" data-c="apps|LAURI|tags|0">premii academice</span></div><div class="card-desc" lang="ro" data-c="apps|LAURI|line" title="Premiile Academiei Române pentru 2024, făcute unelte: 70 de unelte interactive pentru 77 de lucrări premiate, pe cinci niveluri, cu căutare inversă, incertitudine, jurnal și atelier, plus jocul „Universul laurilor”. Modele didactice simplificate; doar 3 unelte au fost comparate cu o sursă.">Ce poți face azi cu cercetările premiate de Academia Română? 70 de unelte, de la o conversie la o macara care învață singură, și un joc în care fiecare lucrare adaugă un strat universului. Modele didactice simplificate.</div><div class="card-links"><a class="card-link live-link" href="https://lauri.chiuta.ro/" target="_blank" rel="noopener noreferrer" aria-label="Deschide — LAURI" data-c="misc|open" data-al="LAURI">Deschide</a><a class="card-link" href="https://github.com/chiuta/LAURI#readme" target="_blank" rel="noopener noreferrer" aria-label="README — LAURI">README</a><span class="card-ver" data-ver="1.1.0" data-upd="2026-12-11">v1.1.0</span></div></div></div>
+<div class="app-card" data-cat="stiinta" data-langs="en,ro,fr,it,es,pt,de,hu,uk,rmy,tr,crh,ru,sr,sk,bg,hr,el,yi,cs,pl,hy,rue,sq,mk,eo,la" data-off="yes" data-status="stable" data-plat="web" data-q="lauri premiile academiei române pentru 2024, făcute unelte: 70 de unelte interactive pentru 77 de lucrări premiate, de la conversii la simulări, și jocul universul laurilor. modele didactice simplificate, necomparate cu surse în cea mai mare parte. știință premii educație"><div class="card-icon"><canvas data-name="LAURI"></canvas></div><div class="card-body"><div class="card-top"><h3 class="card-name" lang="ro" data-c="apps|LAURI|title">LAURI</h3><span class="card-lang lang-default" lang="ro" data-c="apps|LAURI|tags|0">premii academice</span></div><div class="card-desc" lang="ro" data-c="apps|LAURI|line" title="Premiile Academiei Române pentru 2024, făcute unelte: 70 de unelte interactive pentru 77 de lucrări premiate, pe cinci niveluri, cu căutare inversă, incertitudine, jurnal și atelier, plus jocul „Universul laurilor”. Modele didactice simplificate; doar 3 unelte au fost comparate cu o sursă.">Ce poți face azi cu cercetările premiate de Academia Română? 70 de unelte, de la o conversie la o macara care învață singură, și un joc în care fiecare lucrare adaugă un strat universului. Modele didactice simplificate.</div><div class="card-links"><a class="card-link live-link" href="https://lauri.chiuta.ro/" target="_blank" rel="noopener noreferrer" aria-label="Deschide — LAURI" data-c="misc|open" data-al="LAURI">Deschide</a><a class="card-link" href="https://github.com/chiuta/LAURI#readme" target="_blank" rel="noopener noreferrer" aria-label="README — LAURI">README</a><span class="card-ver" data-ver="1.2.0" data-upd="2026-12-11">v1.2.0</span></div></div></div>
 ```
 
-`data-off="no"` este corect cât timp nu există service worker. Linkul „Deschide” folosește `lauri.chiuta.ro`, după fișierul `CNAME` din depozit; `sync-catalog` îl va aduce la forma canonică.
+`data-off="yes"` este corect: există service worker și manifest. Linkul „Deschide” folosește `lauri.chiuta.ro`, după fișierul `CNAME` din depozit; `sync-catalog` îl va aduce la forma canonică.
 
 ## Intrarea din `data/catalog-meta.json` → `apps`
 
