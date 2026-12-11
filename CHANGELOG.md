@@ -7,6 +7,7 @@ Format: SemVer (MAJOR.MINOR.PATCH).
 - **Conformitate cu hub-ul chiuta.ro:** kitul fff 1.8.2 (module core, store, dialog, view, a11y, label, bundle) în toate cele trei pagini: dialogul „Transparență” (clic pe versiune), copie de siguranță `.fff.json`, CSP strict (`default-src 'none'`, `connect-src 'none'`, scripturi doar cu hash).
 - Aplicație instalabilă și offline: `manifest.webmanifest`, `sw.js`, pictograme; `app.json` generat de kit.
 - Sintaxă coborâtă la ES2017 (Chrome 55, Firefox 52, Safari 10.1); uneltele care cer BigInt (Galois, Hall) afișează un mesaj pe browserele fără BigInt.
+- **Documentație în 27 de limbi:** README în toate cele 27 de limbi, iar ghidul de folosire și starea verificării în 26 (`docs/i18n/<cod>/`), plus româna. Traducerile sunt asistate de IA, nerevăzute de vorbitori nativi (încredere scăzută: rmy, crh, yi, rue). `docs/UNELTE.md` rămâne doar în română.
 - **Chei de stocare redenumite** din `lauri-*` în `lauri.*`; datele existente se mută automat la prima deschidere.
 
 ## 1.1.0 — 2026-12-11

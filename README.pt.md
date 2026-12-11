@@ -1,6 +1,6 @@
 # LAURI
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый язык](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 **Versão:** 1.2.0 · **Última atualização:** 2026-12-11
 
@@ -40,7 +40,7 @@ Abra `index.html` (apresentação), `app/index.html` (ferramentas) ou `univers/i
 
 ## Documentação
 
-[Guia](docs/GHID.md) · [Lista de ferramentas e obras](docs/UNELTE.md) · [Estado da verificação](docs/VERIFICARE.md) · [Histórico](CHANGELOG.md) (em romeno).
+[Guia](docs/i18n/pt/GHID.md) · [Lista de ferramentas e obras](docs/UNELTE.md) · [Estado da verificação](docs/i18n/pt/VERIFICARE.md) · [Histórico](CHANGELOG.md) (em romeno).
 
 ## Fonte da lista
 

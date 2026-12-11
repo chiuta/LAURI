@@ -1,6 +1,6 @@
 # LAURI
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar** · [Українська](README.uk.md) · [Romani čhib](README.rmy.md) · [Türkçe](README.tr.md) · [Qırımtatarca](README.crh.md) · [Русский](README.ru.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Čeština](README.cs.md) · [Polski](README.pl.md) · [Հայերեն](README.hy.md) · [Русиньскый язык](README.rue.md) · [Shqip](README.sq.md) · [Македонски](README.mk.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 **Verzió:** 1.2.0 · **Utolsó frissítés:** 2026-12-11
 
@@ -40,7 +40,7 @@ Az `npm install && npm test` minden eszközt megnyit jsdomban, és ellenőriz n�
 
 ## Dokumentáció
 
-[Útmutató](docs/GHID.md) · [Az eszközök és a munkák listája](docs/UNELTE.md) · [Az ellenőrzés állapota](docs/VERIFICARE.md) · [Változásnapló](CHANGELOG.md) (románul).
+[Útmutató](docs/i18n/hu/GHID.md) · [Az eszközök és a munkák listája](docs/UNELTE.md) · [Az ellenőrzés állapota](docs/i18n/hu/VERIFICARE.md) · [Változásnapló](CHANGELOG.md) (románul).
 
 ## A lista forrása
 

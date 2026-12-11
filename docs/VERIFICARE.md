@@ -29,3 +29,7 @@ Versiunea 1.2.0, 11 decembrie 2026.
 ## Cum poți ajuta
 
 Dacă ești autorul unei lucrări premiate sau specialist într-un domeniu, deschide o problemă în depozit cu numele uneltei, ce este greșit și sursa corectă. Uneltele corectate astfel primesc mențiunea „verificată de autor”, cu numele și data.
+
+## Traducerile documentației
+
+README-urile (27 de limbi) și `docs/i18n/<cod>/` (ghid și starea verificării, 26 de limbi) sunt traduse cu IA. Controlat automat: structura, adresele și absența cuvintelor cu litere din două alfabete. Nerevăzute de vorbitori nativi; încredere scăzută la romani, tătara crimeeană, idiș și rusina panonă.
