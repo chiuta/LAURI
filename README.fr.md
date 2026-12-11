@@ -12,7 +12,7 @@
 
 77 travaux primés, 70 outils interactifs sur cinq niveaux et un jeu où chaque travail ajoute une couche à l'univers. Deux applications d'un seul fichier chacune, hors ligne, sans compte.
 
-Navigation et noms des outils : **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenu des outils (champs, résultats, explications) : **roumain uniquement**.
+Navigation et noms des outils : **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenu des outils (champs, résultats, explications) : **dans les 27 langues** ; les textes calculés pendant que vous utilisez un outil (nombres à l'intérieur des phrases) et le jeu restent en roumain.
 
 ## Contenu
 

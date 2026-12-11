@@ -2,6 +2,10 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.4.0 — 2026-12-11
+- Conținutul celor 70 de unelte este tradus în toate cele 27 de limbi (în plus față de 1.3.0: ucraineană, romani, turcă, tătară crimeeană, rusă, sârbă, slovacă, bulgară, croată, greacă, idiș, cehă, poloneză, armeană, rusină, albaneză, macedoneană, esperanto, latină). Dicționarele sunt în `i18n/ct/`, aplicate cu `tools/build-ct.mjs`; omoglifele amestecate se corectează cu `tools/fix-homoglyphs.py`.
+- Textele calculate în timpul folosirii (numere în propoziții) și jocul rămân în română. Traducerile în limbile minoritare nu au fost revizuite de vorbitori nativi.
+
 ## 1.3.0 — 2026-12-11
 - Conținutul celor 70 de unelte (câmpuri, butoane, explicații, rezultate fixe) este tradus în engleză, franceză, italiană, spaniolă, portugheză, germană și maghiară (`i18n/ct/`, generat cu `tools/build-ct.mjs`). Textele cu valori calculate rămân în română; jocul rămâne în română.
 - Traducerea se face la afișare, cu potrivire exactă de text; nu schimbă logica uneltelor.

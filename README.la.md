@@ -12,7 +12,7 @@
 
 77 opera praemiis ornata, 70 instrumenta interactiva in quinque gradibus, et ludus in quo quodque opus stratum universo addit. Duae applicationes singulorum fasciculorum, sine nexu, sine ratione.
 
-Navigatio et nomina instrumentorum: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenta instrumentorum (campi, eventus, explicationes): **Romanice tantum**.
+Navigatio et nomina instrumentorum: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenta instrumentorum (campi, eventus, explicationes): **in omnibus 27 linguis**; textus inter usum instrumenti computati (numeri in sententiis) et ludus manent **Romanice tantum**.
 
 ## Quid insit
 

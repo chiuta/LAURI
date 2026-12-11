@@ -12,7 +12,7 @@
 
 77 obras premiadas, 70 herramientas interactivas en cinco niveles y un juego en el que cada obra añade una capa al universo. Dos aplicaciones de un solo archivo cada una, sin conexión, sin cuenta.
 
-Navegación y nombres de las herramientas: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenido de las herramientas (campos, resultados, explicaciones): **solo rumano**.
+Navegación y nombres de las herramientas: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenido de las herramientas (campos, resultados, explicaciones): **en los 27 idiomas**; los textos calculados mientras usas una herramienta (números dentro de las frases) y el juego permanecen en rumano.
 
 ## Qué contiene
 

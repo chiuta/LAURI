@@ -12,7 +12,7 @@
 
 77 díjazott munka, 70 interaktív eszköz öt szinten, és egy játék, amelyben minden munka egy réteget ad az univerzumhoz. Két, egy-egy fájlból álló alkalmazás, offline, fiók nélkül.
 
-Navigáció és eszköznevek: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Az eszközök tartalma (mezők, eredmények, magyarázatok): **csak románul**.
+Navigáció és eszköznevek: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Az eszközök tartalma (mezők, eredmények, magyarázatok): **mind a 27 nyelven**; az eszköz használata közben számított szövegek (a mondatokon belüli számok) és a játék románul maradnak.
 
 ## Mit tartalmaz
 

@@ -12,7 +12,7 @@
 
 77 oceněných děl, 70 interaktivních nástrojů na pěti úrovních a hra, v níž každé dílo přidává vrstvu do vesmíru. Dvě aplikace v jednom souboru, offline, bez účtu.
 
-Navigace a názvy nástrojů: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Obsah nástrojů (pole, výsledky, vysvětlení): **pouze rumunsky**.
+Navigace a názvy nástrojů: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Obsah nástrojů (pole, výsledky, vysvětlení): **ve všech 27 jazycích**; texty počítané během používání nástroje (čísla ve větách) a hra zůstávají **pouze rumunsky**.
 
 ## Co je uvnitř
 

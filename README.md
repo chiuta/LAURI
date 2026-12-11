@@ -12,7 +12,7 @@
 
 77 prize-winning works, 70 interactive tools on five levels, and a game in which every work adds a layer to the universe. Two single-file apps, offline, no account.
 
-Navigation and tool names: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Tool contents (fields, results, explanations): **Romanian only**.
+Navigation and tool names: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Tool contents (fields, results, explanations): **in all 27 languages**; texts computed while you use a tool (numbers inside sentences) and the game stay in Romanian.
 
 ## What is inside
 

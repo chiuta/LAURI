@@ -12,7 +12,7 @@
 
 77 obras premiadas, 70 ferramentas interativas em cinco níveis e um jogo em que cada obra acrescenta uma camada ao universo. Duas aplicações de um só ficheiro cada, offline, sem conta.
 
-Navegação e nomes das ferramentas: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Conteúdo das ferramentas (campos, resultados, explicações): **apenas romeno**.
+Navegação e nomes das ferramentas: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Conteúdo das ferramentas (campos, resultados, explicações): **nos 27 idiomas**; os textos calculados enquanto você usa uma ferramenta (números dentro das frases) e o jogo permanecem em romeno.
 
 ## O que contém
 

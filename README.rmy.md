@@ -12,7 +12,7 @@
 
 77 buča premiimen, 70 instrumenturya interaktivne pe panč nivelurya, thaj ekh xelimos kaj sa-ekh butithodel ekh sluj ando univers. Duj aplikacie ki ekh file, offline, bi konto.
 
-Navigacia thaj le anava le instrumenturenge: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). O content le instrumenturengo (le poljurya, o rezultatura, le explikacie): **numa ando Romanes (rumunikano)**.
+Navigacia thaj le anava le instrumenturenge: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). O content le instrumenturengo (le poljurya, o rezultatura, le explikacie): **ando sa e 27 chhiba**; le texturya kai keren pe dromesko kana xasnaris instrumento (le numere andar le propozicie) thaj o khelipe achon ando Romanes (rumunikano).
 
 ## So si andre
 

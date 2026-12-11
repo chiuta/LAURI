@@ -12,7 +12,7 @@
 
 77 nagrađenih djela, 70 interaktivnih alata na pet razina i igra u kojoj svako djelo dodaje sloj svemiru. Dvije aplikacije u jednoj datoteci, offline, bez računa.
 
-Navigacija i nazivi alata: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Sadržaj alata (polja, rezultati, objašnjenja): **samo na rumunjskom**.
+Navigacija i nazivi alata: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Sadržaj alata (polja, rezultati, objašnjenja): **na svih 27 jezika**; tekstovi izračunati tijekom korištenja alata (brojevi unutar rečenica) i igra ostaju **samo na rumunjskom**.
 
 ## Što je unutra
 

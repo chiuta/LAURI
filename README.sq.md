@@ -12,7 +12,7 @@
 
 77 vepra të shpërblyera, 70 mjete interaktive në pesë nivele dhe një lojë ku çdo vepër shton një shtresë në univers. Dy aplikacione në një skedar, offline, pa llogari.
 
-Navigimi dhe emrat e mjeteve: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Përmbajtja e mjeteve (fushat, rezultatet, shpjegimet): **vetëm në rumanisht**.
+Navigimi dhe emrat e mjeteve: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Përmbajtja e mjeteve (fushat, rezultatet, shpjegimet): **në të 27 gjuhët**; tekstet e llogaritura gjatë përdorimit të një mjeti (numrat brenda fjalive) dhe loja mbeten **vetëm në rumanisht**.
 
 ## Çfarë ka brenda
 
