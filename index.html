@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- LAURI · Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) · Licensed under the Apache License, Version 2.0 -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAURI</title>
+<meta name="claude:search" content="Pagina de prezentare a proiectului LAURI: premiile Academiei Române pentru anul 2024 transformate în 70 de unelte interactive și într-un joc de zbor prin 14 straturi ale universului. Cititorul alege limba dintre opt, vede cifrele proiectului, funcțiile și limitele declarate și deschide aplicația sau jocul. Cer întunecat cu o cunună de lauri desenată din 77 de stele, accente aurii și verzi.">
+<meta name="description" content="LAURI: the Romanian Academy's 2024 prizes turned into 70 interactive tools and a game. Two offline files, free, Apache-2.0.">
+<meta name="theme-color" content="#05070d">
+<style>
+/* plan: o lume întunecată, cunună de stele în spatele titlului; coloană de 1040px; secțiuni: erou, cifre, unelte, joc, limite, subsol */
+:root{--bg:#05070d;--panel:#0d1320;--ink:#eaf0f8;--mut:#9aa8bf;--line:#243049;--gold:#f0c869;--leaf:#5fc296;color-scheme:dark;
+--disp:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0;max-width:62ch}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{position:relative;max-width:1040px;margin:0 auto;padding:0 20px 70px;display:flex;flex-direction:column;gap:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1040px;margin:0 auto;padding:16px 20px}
+.bar b{font-family:var(--disp);letter-spacing:.3em;color:var(--gold);font-weight:400}
+.bar select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="bar"><b>LAURI</b><select id="lang" aria-label="Language"></select></div>
+<main>
+
+<style>
+.hero{min-height:min(74vh,640px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding-top:30px}
+.hero h1{font-size:clamp(3.4rem,13vw,8.5rem);letter-spacing:.16em;background:linear-gradient(100deg,var(--gold),#fff3c9 45%,var(--leaf));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font-family:var(--disp);font-size:clamp(1.3rem,3.6vw,2.05rem);max-width:24ch;line-height:1.25}
+.hero .lead{color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.cta a{text-decoration:none;border-radius:10px;padding:13px 22px;font-weight:650;border:1px solid var(--line);color:var(--ink);background:rgba(13,19,32,.75)}
+.cta a.p{background:var(--gold);color:#17120a;border-color:var(--gold)}
+.cta a.g{background:var(--leaf);color:#06140d;border-color:var(--leaf)}
+.cta a:hover{filter:brightness(1.12)}
+</style>
+<section class="hero">
+<h1>LAURI</h1>
+<p class="tag" data-t="tag"></p>
+<p class="lead" data-t="lead"></p>
+<div class="cta"><a class="p" href="app/" data-t="c1"></a><a class="g" href="univers/" data-t="c2"></a><a href="https://github.com/chiuta/LAURI" data-t="c3"></a></div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nums div{background:rgba(13,19,32,.88);padding:24px 20px;display:flex;flex-direction:column;gap:4px}
+.nums b{font-family:var(--disp);font-weight:400;font-size:3.1rem;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.nums span{color:var(--mut);font-size:.93rem}
+</style>
+<section class="nums" aria-label="LAURI">
+<div><b>77</b><span data-t="n1"></span></div><div><b>14</b><span data-t="n2"></span></div><div><b>70</b><span data-t="n3"></span></div><div><b>8</b><span data-t="n4"></span></div>
+</section>
+
+<style>
+.sec{display:flex;flex-direction:column;gap:20px}
+.sec h2{font-size:clamp(1.9rem,5vw,2.9rem)}
+.sec>p{color:var(--mut)}
+.ladder{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.ladder div{display:flex;align-items:baseline;gap:14px;padding:12px 16px;border-left:3px solid var(--leaf);background:linear-gradient(90deg,rgba(95,194,150,.13),transparent);border-radius:0 8px 8px 0}
+.ladder div:nth-child(2){margin-left:4%}.ladder div:nth-child(3){margin-left:8%}.ladder div:nth-child(4){margin-left:12%}.ladder div:nth-child(5){margin-left:16%;border-color:var(--gold);background:linear-gradient(90deg,rgba(240,200,105,.16),transparent)}
+.ladder b{font-family:var(--disp);font-weight:400;font-size:1.5rem;color:var(--gold);min-width:1.6em;font-variant-numeric:tabular-nums}
+.ladder i{font-style:normal;color:var(--mut);font-size:.88rem;margin-left:auto;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.card{background:rgba(13,19,32,.88);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:1.28rem;color:var(--gold)}
+.card p{color:var(--mut);font-size:.96rem}
+</style>
+<section class="sec">
+<h2 data-t="ht"></h2>
+<p data-t="pt"></p>
+<div class="ladder" id="ladder"></div>
+<div class="cards" id="cards"></div>
+</section>
+
+<style>
+.game{border:1px solid var(--line);border-radius:18px;padding:34px 24px;background:radial-gradient(ellipse at 80% 0%,rgba(95,194,150,.16),transparent 60%),radial-gradient(ellipse at 10% 100%,rgba(240,200,105,.13),transparent 55%),rgba(13,19,32,.9)}
+.orbs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.orbs span{width:22px;height:22px;border-radius:50%;box-shadow:0 0 16px currentColor;background:currentColor;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.45;transform:scale(.82)}}
+.honest{border-left:3px solid var(--gold);padding-left:20px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;padding:26px 20px 40px;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+</style>
+<section class="sec game">
+<h2 data-t="hg"></h2>
+<p data-t="pg"></p>
+<div class="orbs" id="orbs" aria-hidden="true"></div>
+<div class="cta"><a class="g" href="univers/" data-t="c2"></a></div>
+</section>
+
+<section class="sec honest">
+<h2 data-t="hh"></h2>
+<p data-t="ph1"></p>
+<p data-t="ph2"></p>
+<p data-t="ph3"></p>
+</section>
+</main>
+<footer>
+<span data-t="ft"></span>
+<span>© 2026 Alexandru-Ionuț Chiuță (Alexio) · <a href="https://github.com/chiuta/LAURI">github.com/chiuta/LAURI</a> · <a href="https://github.com/chiuta/LAURI/blob/main/docs/GHID.md" data-t="doc"></a> · v1.0.0</span>
+</footer>
+
+<script>
+'use strict';
+const T={
+ro:{tag:"Premiile Academiei Române pentru 2024, făcute unelte. Și un univers.",lead:"77 de lucrări premiate. 70 de unelte interactive. Un joc în care fiecare lucrare adaugă un strat universului. Două fișiere, offline, gratuite.",c1:"Deschide uneltele",c2:"Joacă universul",c3:"Codul pe GitHub",n1:"lucrări premiate",n2:"secții ale Academiei",n3:"unelte pe 5 niveluri",n4:"limbi de navigare",ht:"De la o conversie la învățarea prin întărire",pt:"Fiecare lucrare premiată are o unealtă, de la poezie la fizică nucleară. Uneltele sunt ordonate pe cinci niveluri și pot fi legate între ele.",lv:["Conversii","Calcule","Analiză de text și date","Modele și grafice","Simulări și algoritmi"],u:"unelte",
+f:[["Caută invers","Fixezi rezultatul dorit, iar unealta găsește valoarea câmpului care îl produce."],["Incertitudine la vedere","O simulare Monte Carlo arată cât de mult te poți bizui pe o cifră."],["Lanțul viu","Rezultatul unei unelte curge în alta și se recalculează singur."],["Decizie în grup","Patru metode de decizie, harta dezacordului dintre membri și o probă oarbă a metodelor."],["Atelierul tău","Îți scrii propria unealtă dintr-o formulă și o trimiți ca un cod."],["Grafice care se aud și se ating","Orice grafic se poate asculta sau reda în puncte braille."]],
+hg:"Un univers construit din ce a fost înțeles",pg:"Zbori prin paisprezece straturi, de la Număr la Rețea. Fiecare lumină este o lucrare premiată: matematica aduce grila spațiului, fizica aprinde stelele, geoștiințele nasc o planetă, artele aprind aurorele. Fără dușmani, fără înfrângere, cu un mod experimental de joc după sunet.",
+hh:"Ce nu este LAURI",ph1:"Uneltele sunt modele didactice simplificate, inspirate de tema sau de genul fiecărei lucrări. Nu reproduc lucrările, care nu au fost citite.",ph2:"Doar 3 unelte din 70 au fost comparate cu o sursă oficială și niciuna nu a fost verificată de autorul lucrării. Fiecare unealtă își arată treapta de încredere.",ph3:"Conținutul uneltelor este în română; navigarea și numele uneltelor sunt în opt limbi.",ft:"Gratuit, offline, fără cont și fără urmărire. Licență Apache-2.0.",doc:"Ghid"},
+en:{tag:"The Romanian Academy's 2024 prizes, turned into tools. And a universe.",lead:"77 prize-winning works. 70 interactive tools. One game in which every work adds a layer to the universe. Two files, offline, free.",c1:"Open the tools",c2:"Play the universe",c3:"Source on GitHub",n1:"prize-winning works",n2:"sections of the Academy",n3:"tools on 5 levels",n4:"navigation languages",ht:"From a unit conversion to reinforcement learning",pt:"Every prize-winning work has a tool, from poetry to nuclear physics. The tools sit on five levels and can be linked to one another.",lv:["Conversions","Calculations","Text and data analysis","Models and charts","Simulations and algorithms"],u:"tools",
+f:[["Solve backwards","Fix the result you want and the tool finds the field value that produces it."],["Uncertainty in sight","A Monte Carlo run shows how far a number can be trusted."],["Living chain","One tool's result flows into another and recalculates by itself."],["Group decision","Four decision methods, a map of where members disagree, and a blind test of the methods."],["Your workshop","Write your own tool from a formula and share it as a code."],["Charts you can hear and touch","Any chart can be listened to or rendered in braille dots."]],
+hg:"A universe built from what has been understood",pg:"Fly through fourteen strata, from Number to Network. Every light is a prize-winning work: mathematics brings the grid of space, physics lights the stars, the earth sciences give birth to a planet, the arts light the auroras. No enemies, no losing, and an experimental mode for playing by sound.",
+hh:"What LAURI is not",ph1:"The tools are simplified teaching models inspired by the theme or genre of each work. They do not reproduce the works, which were not read.",ph2:"Only 3 of the 70 tools have been compared with an official source, and none has been checked by the author of the work. Every tool shows its trust level.",ph3:"Tool contents are in Romanian; navigation and tool names are in eight languages.",ft:"Free, offline, no account, no tracking. Apache-2.0 licence.",doc:"Guide"},
+fr:{tag:"Les prix 2024 de l'Académie roumaine, devenus des outils. Et un univers.",lead:"77 travaux primés. 70 outils interactifs. Un jeu où chaque travail ajoute une couche à l'univers. Deux fichiers, hors ligne, gratuits.",c1:"Ouvrir les outils",c2:"Jouer l'univers",c3:"Code sur GitHub",n1:"travaux primés",n2:"sections de l'Académie",n3:"outils sur 5 niveaux",n4:"langues de navigation",ht:"D'une conversion à l'apprentissage par renforcement",pt:"Chaque travail primé a son outil, de la poésie à la physique nucléaire. Les outils sont rangés sur cinq niveaux et peuvent être reliés entre eux.",lv:["Conversions","Calculs","Analyse de texte et de données","Modèles et graphiques","Simulations et algorithmes"],u:"outils",
+f:[["Recherche inverse","Fixez le résultat voulu : l'outil trouve la valeur du champ qui le produit."],["L'incertitude visible","Une simulation de Monte-Carlo montre à quel point un chiffre est fiable."],["Chaîne vivante","Le résultat d'un outil passe dans un autre et se recalcule tout seul."],["Décision de groupe","Quatre méthodes de décision, la carte des désaccords et un test à l'aveugle des méthodes."],["Votre atelier","Écrivez votre propre outil à partir d'une formule et partagez-le sous forme de code."],["Des graphiques à écouter et à toucher","Tout graphique peut être écouté ou rendu en points braille."]],
+hg:"Un univers bâti avec ce qui a été compris",pg:"Volez à travers quatorze strates, du Nombre au Réseau. Chaque lumière est un travail primé : les mathématiques apportent la grille de l'espace, la physique allume les étoiles, les géosciences font naître une planète, les arts allument les aurores. Sans ennemis, sans défaite, avec un mode expérimental de jeu au son.",
+hh:"Ce que LAURI n'est pas",ph1:"Les outils sont des modèles didactiques simplifiés, inspirés du thème ou du genre de chaque travail. Ils ne reproduisent pas les travaux, qui n'ont pas été lus.",ph2:"Seuls 3 outils sur 70 ont été comparés à une source officielle, et aucun n'a été vérifié par l'auteur du travail. Chaque outil affiche son niveau de confiance.",ph3:"Le contenu des outils est en roumain ; la navigation et les noms des outils sont en huit langues.",ft:"Gratuit, hors ligne, sans compte ni pistage. Licence Apache-2.0.",doc:"Guide"},
+it:{tag:"I premi 2024 dell'Accademia Romena, diventati strumenti. E un universo.",lead:"77 opere premiate. 70 strumenti interattivi. Un gioco in cui ogni opera aggiunge uno strato all'universo. Due file, offline, gratuiti.",c1:"Apri gli strumenti",c2:"Gioca l'universo",c3:"Codice su GitHub",n1:"opere premiate",n2:"sezioni dell'Accademia",n3:"strumenti su 5 livelli",n4:"lingue di navigazione",ht:"Da una conversione all'apprendimento per rinforzo",pt:"Ogni opera premiata ha uno strumento, dalla poesia alla fisica nucleare. Gli strumenti sono disposti su cinque livelli e si possono collegare tra loro.",lv:["Conversioni","Calcoli","Analisi di testo e dati","Modelli e grafici","Simulazioni e algoritmi"],u:"strumenti",
+f:[["Ricerca inversa","Fissi il risultato voluto e lo strumento trova il valore del campo che lo produce."],["Incertezza in vista","Una simulazione Monte Carlo mostra quanto ci si può fidare di un numero."],["Catena viva","Il risultato di uno strumento scorre in un altro e si ricalcola da solo."],["Decisione di gruppo","Quattro metodi di decisione, la mappa del disaccordo e una prova alla cieca dei metodi."],["Il tuo laboratorio","Scrivi il tuo strumento a partire da una formula e condividilo come codice."],["Grafici da ascoltare e toccare","Ogni grafico si può ascoltare o rendere in punti braille."]],
+hg:"Un universo costruito con ciò che è stato compreso",pg:"Vola attraverso quattordici strati, dal Numero alla Rete. Ogni luce è un'opera premiata: la matematica porta la griglia dello spazio, la fisica accende le stelle, le geoscienze fanno nascere un pianeta, le arti accendono le aurore. Senza nemici, senza sconfitta, con una modalità sperimentale di gioco a suono.",
+hh:"Che cosa LAURI non è",ph1:"Gli strumenti sono modelli didattici semplificati, ispirati al tema o al genere di ogni opera. Non riproducono le opere, che non sono state lette.",ph2:"Solo 3 strumenti su 70 sono stati confrontati con una fonte ufficiale e nessuno è stato verificato dall'autore dell'opera. Ogni strumento mostra il suo livello di fiducia.",ph3:"Il contenuto degli strumenti è in romeno; la navigazione e i nomi degli strumenti sono in otto lingue.",ft:"Gratuito, offline, senza account e senza tracciamento. Licenza Apache-2.0.",doc:"Guida"},
+es:{tag:"Los premios 2024 de la Academia Rumana, convertidos en herramientas. Y en un universo.",lead:"77 obras premiadas. 70 herramientas interactivas. Un juego en el que cada obra añade una capa al universo. Dos archivos, sin conexión, gratis.",c1:"Abrir las herramientas",c2:"Jugar el universo",c3:"Código en GitHub",n1:"obras premiadas",n2:"secciones de la Academia",n3:"herramientas en 5 niveles",n4:"idiomas de navegación",ht:"De una conversión al aprendizaje por refuerzo",pt:"Cada obra premiada tiene una herramienta, de la poesía a la física nuclear. Las herramientas se ordenan en cinco niveles y pueden enlazarse entre sí.",lv:["Conversiones","Cálculos","Análisis de texto y datos","Modelos y gráficos","Simulaciones y algoritmos"],u:"herramientas",
+f:[["Búsqueda inversa","Fijas el resultado deseado y la herramienta encuentra el valor del campo que lo produce."],["Incertidumbre a la vista","Una simulación de Monte Carlo muestra cuánto se puede confiar en una cifra."],["Cadena viva","El resultado de una herramienta fluye a otra y se recalcula solo."],["Decisión en grupo","Cuatro métodos de decisión, el mapa del desacuerdo y una prueba a ciegas de los métodos."],["Tu taller","Escribe tu propia herramienta a partir de una fórmula y compártela como un código."],["Gráficos que se oyen y se tocan","Cualquier gráfico se puede escuchar o representar en puntos braille."]],
+hg:"Un universo construido con lo que se ha comprendido",pg:"Vuela a través de catorce estratos, del Número a la Red. Cada luz es una obra premiada: las matemáticas traen la cuadrícula del espacio, la física enciende las estrellas, las geociencias dan a luz un planeta, las artes encienden las auroras. Sin enemigos, sin derrota, con un modo experimental de juego por sonido.",
+hh:"Lo que LAURI no es",ph1:"Las herramientas son modelos didácticos simplificados, inspirados en el tema o el género de cada obra. No reproducen las obras, que no se han leído.",ph2:"Solo 3 de las 70 herramientas se han comparado con una fuente oficial y ninguna ha sido verificada por el autor de la obra. Cada herramienta muestra su nivel de confianza.",ph3:"El contenido de las herramientas está en rumano; la navegación y los nombres de las herramientas están en ocho idiomas.",ft:"Gratis, sin conexión, sin cuenta y sin rastreo. Licencia Apache-2.0.",doc:"Guía"},
+pt:{tag:"Os prémios 2024 da Academia Romena, transformados em ferramentas. E num universo.",lead:"77 obras premiadas. 70 ferramentas interativas. Um jogo em que cada obra acrescenta uma camada ao universo. Dois ficheiros, offline, gratuitos.",c1:"Abrir as ferramentas",c2:"Jogar o universo",c3:"Código no GitHub",n1:"obras premiadas",n2:"secções da Academia",n3:"ferramentas em 5 níveis",n4:"línguas de navegação",ht:"De uma conversão à aprendizagem por reforço",pt:"Cada obra premiada tem uma ferramenta, da poesia à física nuclear. As ferramentas estão em cinco níveis e podem ligar-se entre si.",lv:["Conversões","Cálculos","Análise de texto e dados","Modelos e gráficos","Simulações e algoritmos"],u:"ferramentas",
+f:[["Procura inversa","Fixa o resultado desejado e a ferramenta encontra o valor do campo que o produz."],["Incerteza à vista","Uma simulação de Monte Carlo mostra até que ponto se pode confiar num número."],["Cadeia viva","O resultado de uma ferramenta passa para outra e recalcula-se sozinho."],["Decisão em grupo","Quatro métodos de decisão, o mapa do desacordo e um teste cego dos métodos."],["A sua oficina","Escreva a sua própria ferramenta a partir de uma fórmula e partilhe-a como um código."],["Gráficos que se ouvem e se tocam","Qualquer gráfico pode ser ouvido ou apresentado em pontos braille."]],
+hg:"Um universo construído com o que foi compreendido",pg:"Voe através de catorze estratos, do Número à Rede. Cada luz é uma obra premiada: a matemática traz a grelha do espaço, a física acende as estrelas, as geociências fazem nascer um planeta, as artes acendem as auroras. Sem inimigos, sem derrota, com um modo experimental de jogo pelo som.",
+hh:"O que LAURI não é",ph1:"As ferramentas são modelos didáticos simplificados, inspirados no tema ou no género de cada obra. Não reproduzem as obras, que não foram lidas.",ph2:"Apenas 3 das 70 ferramentas foram comparadas com uma fonte oficial e nenhuma foi verificada pelo autor da obra. Cada ferramenta mostra o seu nível de confiança.",ph3:"O conteúdo das ferramentas está em romeno; a navegação e os nomes das ferramentas estão em oito línguas.",ft:"Gratuito, offline, sem conta e sem rastreio. Licença Apache-2.0.",doc:"Guia"},
+de:{tag:"Die Preise der Rumänischen Akademie 2024, zu Werkzeugen gemacht. Und zu einem Universum.",lead:"77 preisgekrönte Arbeiten. 70 interaktive Werkzeuge. Ein Spiel, in dem jede Arbeit dem Universum eine Schicht hinzufügt. Zwei Dateien, offline, kostenlos.",c1:"Werkzeuge öffnen",c2:"Das Universum spielen",c3:"Code auf GitHub",n1:"preisgekrönte Arbeiten",n2:"Sektionen der Akademie",n3:"Werkzeuge auf 5 Stufen",n4:"Navigationssprachen",ht:"Von der Umrechnung bis zum bestärkenden Lernen",pt:"Jede preisgekrönte Arbeit hat ein Werkzeug, von der Lyrik bis zur Kernphysik. Die Werkzeuge liegen auf fünf Stufen und lassen sich miteinander verknüpfen.",lv:["Umrechnungen","Berechnungen","Text- und Datenanalyse","Modelle und Diagramme","Simulationen und Algorithmen"],u:"Werkzeuge",
+f:[["Rückwärts suchen","Du legst das gewünschte Ergebnis fest, das Werkzeug findet den passenden Feldwert."],["Unsicherheit im Blick","Eine Monte-Carlo-Simulation zeigt, wie weit man einer Zahl trauen kann."],["Lebendige Kette","Das Ergebnis eines Werkzeugs fließt in ein anderes und rechnet sich selbst neu."],["Entscheidung in der Gruppe","Vier Entscheidungsmethoden, eine Karte der Uneinigkeit und ein Blindtest der Methoden."],["Deine Werkstatt","Schreibe dein eigenes Werkzeug aus einer Formel und teile es als Code."],["Diagramme zum Hören und Tasten","Jedes Diagramm lässt sich anhören oder in Braille-Punkten ausgeben."]],
+hg:"Ein Universum, gebaut aus dem, was verstanden wurde",pg:"Fliege durch vierzehn Schichten, von der Zahl bis zum Netz. Jedes Licht ist eine preisgekrönte Arbeit: Die Mathematik bringt das Raumgitter, die Physik entzündet die Sterne, die Geowissenschaften gebären einen Planeten, die Künste entzünden die Polarlichter. Keine Gegner, kein Verlieren, dazu ein experimenteller Modus zum Spielen nach Gehör.",
+hh:"Was LAURI nicht ist",ph1:"Die Werkzeuge sind vereinfachte Lehrmodelle, angeregt vom Thema oder der Gattung jeder Arbeit. Sie geben die Arbeiten nicht wieder; diese wurden nicht gelesen.",ph2:"Nur 3 der 70 Werkzeuge wurden mit einer amtlichen Quelle verglichen, keines wurde vom Autor der Arbeit geprüft. Jedes Werkzeug zeigt seine Vertrauensstufe.",ph3:"Der Inhalt der Werkzeuge ist rumänisch; Navigation und Werkzeugnamen gibt es in acht Sprachen.",ft:"Kostenlos, offline, ohne Konto und ohne Tracking. Apache-2.0-Lizenz.",doc:"Anleitung"},
+hu:{tag:"A Román Akadémia 2024-es díjai eszközökké váltak. És egy univerzummá.",lead:"77 díjazott munka. 70 interaktív eszköz. Egy játék, amelyben minden munka egy réteget ad az univerzumhoz. Két fájl, offline, ingyen.",c1:"Eszközök megnyitása",c2:"Játszd az univerzumot",c3:"Kód a GitHubon",n1:"díjazott munka",n2:"akadémiai szekció",n3:"eszköz 5 szinten",n4:"navigációs nyelv",ht:"Az átváltástól a megerősítéses tanulásig",pt:"Minden díjazott munkának van egy eszköze, a költészettől a magfizikáig. Az eszközök öt szinten állnak, és összekapcsolhatók egymással.",lv:["Átváltások","Számítások","Szöveg- és adatelemzés","Modellek és grafikonok","Szimulációk és algoritmusok"],u:"eszköz",
+f:[["Visszafelé keresés","Megadod a kívánt eredményt, az eszköz megkeresi a hozzá tartozó mezőértéket."],["Látható bizonytalanság","Egy Monte-Carlo-szimuláció megmutatja, mennyire lehet megbízni egy számban."],["Élő lánc","Az egyik eszköz eredménye átfolyik a másikba, és magától újraszámolódik."],["Csoportos döntés","Négy döntési módszer, a nézeteltérések térképe és a módszerek vakpróbája."],["A te műhelyed","Írd meg a saját eszközödet egy képletből, és oszd meg kódként."],["Hallható és tapintható grafikonok","Bármely grafikon meghallgatható vagy Braille-pontokkal megjeleníthető."]],
+hg:"Egy univerzum abból, amit megértettünk",pg:"Repülj át tizennégy rétegen, a Számtól a Hálózatig. Minden fény egy díjazott munka: a matematika elhozza a tér rácsát, a fizika meggyújtja a csillagokat, a földtudományok bolygót szülnek, a művészetek sarki fényt gyújtanak. Nincs ellenség, nincs vereség, és van egy kísérleti, hang alapján játszható mód.",
+hh:"Ami a LAURI nem",ph1:"Az eszközök egyszerűsített oktatási modellek, amelyeket az egyes munkák témája vagy műfaja ihletett. Nem adják vissza a munkákat, amelyeket nem olvastunk el.",ph2:"A 70 eszközből csak 3-at vetettünk össze hivatalos forrással, és egyiket sem ellenőrizte a munka szerzője. Minden eszköz megmutatja a megbízhatósági szintjét.",ph3:"Az eszközök tartalma román nyelvű; a navigáció és az eszközök neve nyolc nyelven érhető el.",ft:"Ingyenes, offline, fiók és követés nélkül. Apache-2.0 licenc.",doc:"Útmutató"}};
+const NAMES={ro:'Română',en:'English',fr:'Français',it:'Italiano',es:'Español',pt:'Português',de:'Deutsch',hu:'Magyar'},COUNT=[14,25,16,10,5];
+const $=s=>document.querySelector(s),sel=$('#lang');
+Object.entries(NAMES).forEach(([k,n])=>{const o=document.createElement('option');o.value=k;o.textContent=n;sel.appendChild(o)});
+let lang='ro';try{lang=localStorage.getItem('lauri-site-lang')||''}catch(e){}
+if(!T[lang])lang=T[(navigator.language||'ro').slice(0,2)]?(navigator.language||'ro').slice(0,2):'en';
+function apply(){const t=T[lang];document.documentElement.lang=lang;sel.value=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
+  $('#ladder').innerHTML=t.lv.map((n,i)=>'<div><b>'+(i+1)+'</b><span>'+n+'</span><i>'+COUNT[i]+' '+t.u+'</i></div>').join('');
+  $('#cards').innerHTML=t.f.map(f=>'<div class="card"><h3>'+f[0]+'</h3><p>'+f[1]+'</p></div>').join('')}
+sel.onchange=()=>{lang=sel.value;try{localStorage.setItem('lauri-site-lang',lang)}catch(e){}apply()};apply();
+$('#orbs').innerHTML=[215,48,300,25,140,85,355,32,190,265,38,320,200,165].map((h,i)=>'<span style="color:hsl('+h+',80%,62%);animation-delay:'+(i*.22)+'s"></span>').join('');
+
+/* cerul: stele care derivă încet și o cunună de lauri din 77 de stele, câte una pentru fiecare lucrare */
+const cv=$('#sky'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let Wd=0,H=0,stars=[],wreath=[];
+let seed=77;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function size(){const d=Math.min(2,devicePixelRatio||1);Wd=cv.clientWidth;H=cv.clientHeight;cv.width=Wd*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}
+function build(){seed=77;stars=Array.from({length:170},()=>({x:rnd(),y:rnd(),r:.4+rnd()*1.3,p:rnd()*6,h:rnd()<.2?45:215}));wreath=[];
+  for(let side=-1;side<=1;side+=2)for(let i=0;i<38+(side>0?1:0);i++){const t=i/38,a=(-.62+t*1.5)*Math.PI/1.55,leaf=(i%2?1:-1)*(.035+.02*Math.sin(t*9));wreath.push({a,side,leaf,p:rnd()*6,h:i%3===0?45:150})}}
+function frame(ms){const t=ms/1000;c.clearRect(0,0,Wd,H);
+  stars.forEach(s=>{const x=(s.x*Wd+(calm?0:t*2*s.r))%Wd,y=s.y*H;c.fillStyle='hsla('+s.h+',60%,80%,'+(.25+.35*Math.abs(Math.sin(t*.6+s.p)))+')';c.fillRect(x,y,s.r,s.r)});
+  const R=Math.min(Wd,H)*.36,ox=Wd>760?Wd*.72:Wd*.5,oy=Math.min(H*.42,380),rot=calm?0:Math.sin(t*.12)*.05;let prev={};
+  wreath.forEach((w,i)=>{const a=w.a+rot,r=R*(1+w.leaf),x=ox+w.side*Math.cos(a)*r,y=oy-Math.sin(a)*r*1.02,al=.35+.5*Math.abs(Math.sin(t*.9+w.p));
+    const q=prev[w.side];if(q){c.strokeStyle='hsla(150,50%,60%,.16)';c.lineWidth=1;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(x,y);c.stroke()}prev[w.side]=[x,y];
+    c.fillStyle='hsla('+w.h+',85%,70%,'+al+')';c.beginPath();c.arc(x,y,w.h===45?2.4:1.7,0,7);c.fill()});
+  if(!calm)requestAnimationFrame(frame)}
+addEventListener('resize',()=>{size();if(calm)frame(0)});size();build();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

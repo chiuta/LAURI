@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "slug": "lauri",
+  "name": "LAURI — premiile Academiei Române, făcute unelte",
+  "version": "1.0.0",
+  "updated": "2026-12-11",
+  "description": "Premiile Academiei Române pentru 2024 transformate în 70 de unelte interactive și un joc. Fișiere unice, offline.",
+  "egress": [],
+  "permissions": [
+    "clipboard",
+    "localStorage",
+    "Web Audio"
+  ],
+  "files": {
+    "index.html": {
+      "sizeBytes": 28463,
+      "sha256": "d0a050e8f54b369ae9d96b87969c96b1ce821cdd830e05f6b46af6637448850b"
+    },
+    "app/index.html": {
+      "sizeBytes": 198197,
+      "sha256": "3076ab0a8f44e001da656ec4373bfddae8f53a39b6a83733a96fdd899293c4e6"
+    },
+    "univers/index.html": {
+      "sizeBytes": 46094,
+      "sha256": "23f734596f6e8b4c2e03944503bc368b21e719085740c11d71b3120e727ec24b"
+    }
+  },
+  "features": {
+    "export": true,
+    "import": true,
+    "i18n": {
+      "navigation": [
+        "ro",
+        "en",
+        "fr",
+        "it",
+        "es",
+        "pt",
+        "de",
+        "hu"
+      ],
+      "toolContents": [
+        "ro"
+      ]
+    },
+    "pwa": {
+      "manifest": false,
+      "serviceWorker": false
+    }
+  },
+  "kit": null,
+  "selfSerializing": false
+}

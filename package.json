@@ -1,0 +1,22 @@
+{
+  "name": "lauri",
+  "version": "1.0.0",
+  "description": "LAURI — the Romanian Academy's 2024 prizes turned into 70 interactive tools and a game. Single-file, offline.",
+  "license": "Apache-2.0",
+  "author": "Alexandru-Ionuț Chiuță (Alexio)",
+  "private": true,
+  "scripts": {
+    "test": "node tests/smoke.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  },
+  "homepage": "https://chiuta.github.io/LAURI/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chiuta/LAURI.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

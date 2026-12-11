@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<!-- LAURI · Universul · Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) · Licensed under the Apache License, Version 2.0 -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universul laurilor</title>
+<meta name="claude:search" content="Universul laurilor este un joc de zbor contemplativ într-un singur fișier HTML. Jucătorul traversează paisprezece straturi ale realității, de la număr la rețea, și culege ca lumini cele 77 de lucrări premiate de Academia Română pentru anul 2024; fiecare lumină adaugă universului stele, o planetă, viață, orașe, aurore și constelații. Fără dușmani și fără înfrângere, cu jurnal al lucrărilor culese. Cer întunecat, lumini colorate.">
+<style>
+/* plan: o singură lume întunecată, pe tot ecranul; canvas dedesubt, HUD discret deasupra, panouri centrate */
+:root{--bg:#05070d;--panel:rgba(10,14,24,.86);--ink:#e9eef7;--mut:#9aa7bd;--line:#2a3550;--acc:#f0c869;color-scheme:dark;
+--disp:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--body);overflow:hidden;touch-action:none}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance;line-height:1.2}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 16px;pointer-events:none}
+#hud .l{display:flex;flex-direction:column;gap:2px;min-width:0}
+#strat{font-family:var(--disp);font-size:1.15rem;color:var(--acc)}
+#law,#count{font-size:.82rem;color:var(--mut)}
+#hud .r{display:flex;gap:6px;pointer-events:auto;flex-shrink:0}
+.hb{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem}
+#card{position:fixed;left:16px;right:16px;bottom:14px;margin:0 auto;max-width:620px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;pointer-events:none;transition:opacity .5s;opacity:0}
+#card.on{opacity:1}
+#card .pz{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
+#card .tt{font-family:var(--disp);font-size:1rem;overflow-wrap:anywhere}
+#card .au{font-size:.8rem;color:var(--mut)}
+#card .fx{font-size:.9rem;font-style:italic}
+#banner{position:fixed;left:16px;right:16px;top:30%;text-align:center;pointer-events:none;transition:opacity .8s;opacity:0;display:flex;flex-direction:column;gap:6px;align-items:center}
+#banner.on{opacity:1}
+#banner .k{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+#banner .n{font-family:var(--disp);font-size:2.4rem}
+#banner .w{max-width:34ch;color:var(--mut)}
+</style>
+<canvas id="cv" aria-label="Zbor prin universul lucrărilor premiate"></canvas>
+<div id="hud">
+  <div class="l"><span id="strat">Universul laurilor</span><span id="count"></span><span id="law"></span></div>
+  <div class="r"><button class="hb" id="bj" type="button">Jurnal</button><button class="hb" id="bs" type="button" aria-pressed="true">Sunet: da</button><button class="hb" id="bn" type="button" aria-pressed="false">După sunet: nu</button></div>
+</div>
+<div id="banner"><span class="k"></span><span class="n"></span><span class="w"></span></div>
+<div id="card" aria-live="polite"><span class="pz"></span><span class="tt"></span><span class="au"></span><span class="fx"></span></div>
+
+<style>
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,10,.6)}
+.ov[hidden]{display:none}
+.box{background:var(--panel);border:1px solid var(--line);border-top:3px double var(--acc);border-radius:12px;padding:22px 20px;max-width:560px;width:100%;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:12px;touch-action:pan-y}
+.box h1{font-size:2rem;letter-spacing:.06em;color:var(--acc)}
+.box .mut{color:var(--mut);font-size:.86rem}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.go{background:var(--acc);color:#141005;border:0;border-radius:8px;padding:10px 18px;font-weight:700}
+.alt{background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 16px}
+#ucode,#mapt,#ued{background:#0b1020;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);font:inherit;width:100%}
+#mapt{min-height:90px;font:12px ui-monospace,Menlo,monospace}
+#mapv svg{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.jr h3{font-size:1rem;margin-top:10px;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.jr .it{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;flex-direction:column;gap:1px}
+.jr .it b{font-family:var(--disp);font-weight:400;font-size:.98rem;overflow-wrap:anywhere}
+.jr .it span{font-size:.8rem;color:var(--mut)}
+.jr .no{color:var(--mut);font-size:.85rem;padding:4px 0}
+</style>
+<div class="ov" id="start">
+  <div class="box">
+    <h1>Universul laurilor</h1>
+    <p>Un univers gol te așteaptă. Zbori prin paisprezece straturi ale realității, de la <em>Număr</em> la <em>Rețea</em>. Fiecare lumină este o lucrare premiată de Academia Română pentru anul 2024. Când o culegi, universul primește ceva: stele, o planetă, viață, orașe, aurore.</p>
+    <p><strong>Cum zbori:</strong> ține degetul sau cursorul pe lumină și nava se îndreaptă spre ea. Merg și tastele săgeți. Nu există dușmani și nu poți pierde; o lumină ratată se întoarce.</p>
+    <p><strong>Fără ecran:</strong> pornește „După sunet” din colțul de sus. Lumina cea mai apropiată se aude în căști: la stânga sau la dreapta după poziție, mai sus sau mai jos după înălțime, tot mai des pe măsură ce se apropie și cu un sunet aspru când ești pe direcția ei.</p>
+    <p class="mut">Fiecare strat are o lege care schimbă zborul. Frazele care însoțesc lucrările sunt metafore de joc, nu rezumate ale lor. Cele 77 de titluri și autorii sunt cei din lista oficială a premiilor.</p>
+    <label class="mut" for="ucode">Cod de univers din aplicația LAURI (opțional): schimbă culoarea stelelor, gama muzicii, așezarea constelațiilor și chipul planetei.</label>
+    <input id="ucode" placeholder="U1-210-0-137508-7" autocomplete="off">
+    <p class="mut" id="umsg"></p>
+    <label class="mut" for="ued">Altă ediție a catalogului (opțional): lipește lista JSON din LAURI, secțiunea „Ediția”. Progresul ei se ține separat.</label>
+    <textarea id="ued" rows="2" placeholder='[["MAT","Premiu","Titlu","Autori"], …]'></textarea>
+    <div class="row"><button class="alt" id="ueb" type="button">Încarcă ediția</button><button class="alt" id="ue0" type="button">Revino la premiile pentru 2024</button></div>
+    <p class="mut" id="uem"></p>
+    <p class="mut">Universul laurilor 1.0.0 · <a href="../">Pagina proiectului</a> · <a href="../app/">Uneltele LAURI</a></p>
+    <div class="row"><button class="go" id="go" type="button">Începe călătoria</button><button class="alt" id="reset" type="button" hidden>Ia-o de la început</button></div>
+  </div>
+</div>
+<div class="ov" id="journal" hidden>
+  <div class="box"><h2>Jurnalul universului</h2><div class="jr" id="jr"></div><div class="row"><button class="go" id="jc" type="button">Înapoi la zbor</button><button class="alt" id="jm" type="button">Harta cerului</button></div></div>
+</div>
+<div class="ov" id="map" hidden>
+  <div class="box"><h2>Harta cerului tău</h2><p class="mut">Fiecare stea este o lucrare culeasă; liniile leagă lucrările aceluiași strat. Copiază codul SVG într-un fișier cu extensia .svg ca să-l tipărești.</p><div id="mapv"></div><textarea id="mapt" readonly aria-label="Cod SVG"></textarea><div class="row"><button class="go" id="mapc" type="button">Copiază SVG</button><button class="alt" id="mapx" type="button">Închide</button></div></div>
+</div>
+<div class="ov" id="end" hidden>
+  <div class="box"><h1>Universul este întreg</h1><p>Ai adunat toate lucrările ediției. Din număr, lumină, materie și viață până la cuvânt, întrebare și rețea, cerul de deasupra planetei este acum desenat din ele.</p><p class="mut">LAURI · Universul · © 2026 Alexandru-Ionuț Chiuță (Alexio) · Apache-2.0 · realizat cu Claude</p>
+  <div class="row"><button class="go" id="ec" type="button">Privește cerul</button><button class="alt" id="ej" type="button">Deschide jurnalul</button><button class="alt" id="em" type="button">Harta cerului</button><button class="alt" id="er" type="button">Joacă din nou</button></div></div>
+</div>
+
+<script>
+'use strict';
+const ORD=['MAT','FIZ','CH','GEO','BIO','AGR','MED','IST','FL','FIL','EC','ART','TEH','IT'];
+const ST={
+MAT:{n:'Numărul',h:215,sec:'Științe matematice',law:'Simetrie: zborul e limpede și drept.',add:'apare geometria spațiului',sp:3.2},
+FIZ:{n:'Lumina',h:48,sec:'Științe fizice',law:'Gravitație: luminile apropiate te caută singure; culoarea fiecăreia vine din banda ei interzisă.',add:'stelele se aprind',sp:3.4,at:.9},
+CH:{n:'Materia',h:300,sec:'Științe chimice',law:'Legături: nava capătă inerție.',add:'se adună nebuloase',sp:3.2,in:.45},
+GEO:{n:'Pământul',h:25,sec:'Științe geonomice',law:'Tectonică: spațiul se clatină, luminile se văd slab de departe, iar vârful corelației de sus arată încotro e cea mai apropiată.',hid:1,add:'se naște o planetă',sp:3.4,dr:.35},
+BIO:{n:'Viața',h:140,sec:'Științe biologice',law:'Respirație: luminile pulsează dintr-o parte în alta.',add:'planeta prinde viață',sp:3.2,osc:.3},
+AGR:{n:'Hrana',h:85,sec:'Științe agricole și silvice',law:'Răbdare: totul curge mai încet.',add:'câmpurile dau rod',sp:2.5},
+MED:{n:'Trupul',h:355,sec:'Științe medicale',law:'Puls: viteza bate ca o inimă.',add:'lumea capătă puls',sp:3.3,pulse:1},
+IST:{n:'Memoria',h:32,sec:'Științe istorice și arheologie',law:'Ecou: ce ratezi se întoarce repede.',add:'se aprind vetrele cetăților',sp:3.4,echo:1},
+FL:{n:'Cuvântul',h:190,sec:'Filologie și literatură',law:'Suflu: un vânt lin îți abate zborul.',add:'literele plutesc printre stele',sp:3.2,dr:.22},
+FIL:{n:'Întrebarea',h:265,sec:'Filosofie, teologie, psihologie și pedagogie',law:'Îndoială: luminile se văd limpede abia de aproape.',add:'planeta primește un nimb',sp:3.2,fade:1},
+EC:{n:'Cetatea',h:38,sec:'Științe economice, juridice și sociologie',law:'Schimb: fiecare lumină culeasă îți dă avânt.',add:'drumurile leagă cetățile',sp:3.3,boost:1},
+ART:{n:'Frumosul',h:320,sec:'Arte, arhitectură și audiovizual',law:'Armonie: fiecare lumină cântă un acord.',add:'cerul se umple de aurore',sp:3.1},
+TEH:{n:'Unealta',h:200,sec:'Științe tehnice',law:'Pendul: nava atârnă de un cărucior și se balansează după ecuațiile macaralei.',add:'sateliții intră pe orbită',sp:3.2,in:.15,pend:1},
+IT:{n:'Rețeaua',h:165,sec:'Știința și tehnologia informației',law:'Conexiune: totul se leagă, zborul se grăbește.',add:'stelele se unesc în constelații',sp:4.2}};
+const W=[
+['FL','Timotei Cipariu','Mitropolitul Dosoftei. Molităvnic de-nțăles. Iași, 1681','Mădălina Ungureanu (coord.), Iosif Camară, Ana Catană-Spenchiu, Maria Morusz, Mihai Khalid Qaramah, Cornel Tatai-Baltă, Anca-Elisabeta Tatay','Rugăciunea capătă grai pe înțelesul tuturor.'],
+['FL','Timotei Cipariu','Pravila de la Govora','Alexandru Mareș (coord.), Marius Mazilu (editor științific)','Legea tipărită dă cuvântului greutate.'],
+['FL','Bogdan Petriceicu Hasdeu','Biolingvistică. Constituirea și funcționarea limbajului uman, vol. I–II','Alexandru Gafton','Trupul învață să vorbească.'],
+['FL','Ion Creangă','Silex','George Cornilă','O scânteie de poveste sare din piatră.'],
+['FL','Lucian Blaga','Ciulei și spectrul Tatălui. O psihobiografie','Anca Hațiegan','Umbra unui tată luminează o scenă.'],
+['FL','Lucian Blaga','Viața și opera lui Vasile Voiculescu','Florentin Popescu','O viață de poet se așază pe cer.'],
+['FL','Mihai Eminescu','Mintea de cristal','Traian Ștef','Gândul se limpezește ca un cristal.'],
+['FL','Mihai Eminescu','Nu-i mai așteptăm pe barbari','Adrian Alui Gheorghe','Cetatea încetează să-și aștepte dușmanii.'],
+['FL','Ion Luca Caragiale','Teatru românesc contemporan','Șerban Codrin','Lumea își ridică o cortină.'],
+['IST','Vasile Pârvan','Analiza interdisciplinară a olăriei bronzului mijlociu din bazinul Bistriței','Ana Drob','Lutul ars păstrează urma primelor mâini.'],
+['IST','Dimitre Onciul','Latin Inscriptions from the Legionary Fortress of Apullum','George-Cristian Cupcea','Piatra ține minte numele soldaților.'],
+['IST','A.D. Xenopol','Greeks, Romans and local population in the territory between the Danube and the Black Sea (2nd century BC–1st century AD). An economic history from a monetary perspective','Gabriel-Mircea Talmațchi','Monedele leagă Dunărea de mare.'],
+['IST','Eudoxiu Hurmuzaki','Românii din Crișana în vremea Revoluției de la 1848. Documente','Augustin Țărău, Vasile Todinca','Glasurile din Crișana cer libertate.'],
+['EC','Petre S. Aurelian','L’économie: Profit à tout prix vs. bien-être partagé. Contributions à l’École d’économie humaniste de Barcelone','Valeriu Ioan-Franc, Andrei-Marius Diamescu','Bunăstarea începe să se împartă.'],
+['EC','Virgil Madgearu','Grupaj de articole consacrate studierii complexității datoriei publice și a inflației în economie','Mihai-Ioan Mutașcu','Viitorul învață să-și numere datoriile.'],
+['EC','Victor Slăvescu','Euro-liantul stabilității','Eugen Dijmărescu, Simona Moagăr-Poladian (coord.)','O monedă comună leagă cetățile.'],
+['EC','Nicolas Georgescu Roegen','Stabilitatea financiară și politica macroprudențială','Florian-Alexandru Neagu, Matei-Nicolae Kubinschi, Alexie Ciprian Alupoaiei Iancu','Cetatea își pune frâne înainte de furtună.'],
+['EC','Dimitrie Gusti','Avatarurile populismului național românesc în primii 100 de ani: de la Mișcarea pașoptistă la Mișcarea legionară. Lecțiile trecutului și concluziile prezentului','Bogdan-Ion Jelea','Mulțimea învață să-și recunoască sirenele.'],
+['EC','Henri H. Stahl','Venituri și protecție socială în România','Simona-Florentina Ilie','O plasă de siguranță se țese sub cei slabi.'],
+['EC','Henri H. Stahl','Doljul social. Spațiul rural și mic urban. Declin demografic, îmbătrânire, migrație','Ilie Bădescu, Maria Mitrică, Adela Șerban (coord.)','Satele care se sting sunt numărate și numite.'],
+['EC','Nicolae Titulescu','Procedura penală. Partea specială','Gheorghiță Mateuț','Judecata capătă pași limpezi.'],
+['EC','Simion Bărnuțiu','Contractele de afaceri. Asimetrii și alte imperfecțiuni','Lucian Bercea','Înțelegerile strâmbe ies la lumină.'],
+['EC','Andrei Rădulescu','Autoritatea părintească exclusivă','Bogdan-Dumitru Moloman','Copilul primește un ocrotitor sigur.'],
+['FIL','Constantin Rădulescu-Motru','Debating Surrogacy','Anca Gheauș, Cristine Straehle','Nașterea devine întrebare despre dreptate.'],
+['FIL','Constantin Rădulescu-Motru','Avem loc unii de alții? Democratizare și feminism','Mihaela Miroiu','Cetatea face loc tuturor.'],
+['FIL','Mircea Florian','Resistance to Evidence','Mona Simion','Mintea învață să nu întoarcă spatele dovezii.'],
+['FIL','Ion Petrovici','Teofil Coridaleu. Comentariu la tratatul Despre suflet al lui Aristotel, cartea I (ediție bilingvă)','Marilena-Silvia Vlad','Sufletul lui Aristotel este citit din nou.'],
+['FIL','Ion Petrovici','Aesthetics of Weather','Mădălina Diaconu','Cerul schimbător devine frumusețe.'],
+['FIL','Vasile Conta','Colonizările românești în Dobrogea. Un proiect reușit de modernizare socială','Enache Tușa','Un ținut nou își primește oamenii.'],
+['FIL','Vasile Conta','Ion Petrovici. O viață sub spectrul filosofiei','Ionel Necula','O viață se trăiește sub semnul gândului.'],
+['FIL','Dumitru Stăniloae','In Singing Dialogue with God. Rediscovering the Masters of Orthodox Liturgical Chant of the Last Two Centuries','Ciprian Costin Apintiliesei, Emanuel Dobre (editori)','Cântarea urcă în dialog cu cerul.'],
+['FIL','Dumitru Stăniloae','Sylvester of Antioch: Life and Achievements of an 18th-Century Christian Orthodox Patriarch','Mihai-Gheorghe Țipău','Un patriarh călător leagă Răsăritul.'],
+['ART','George Enescu','Coriștii în provinție','Diana Dembinski-Vodă','Un cor de provincie umple văzduhul.'],
+['ART','Ciprian Porumbescu','Incursiuni muzicale în Transilvania premodernă','Vlad Văidean (coord.)','Muzici uitate răsună iar.'],
+['ART','Ciprian Porumbescu','Drumul emigrării. Povestea diasporei componistice românești din Franța, reconstituită din arhivele comuniste','Ana Diaconu (coord.)','Compozitorii plecați își regăsesc drumul.'],
+['ART','George Oprescu','Das Harbachtal, das Kaltbachtal und der Krautwinkel [Valea Hârtibaciului, Valea Calvei și Regiunea Verzei]','Georg Gerster, Martin Rill','Văile se văd din zbor, ca din cer.'],
+['ART','George Oprescu','Camilian Demetrescu. În apărarea sacrului. Album jurnal','Marilena Rotaru','Sacrul își găsește apărător în culoare.'],
+['ART','Ion Andreescu','Expozițiile personale „Tapiserie” (Suceava) și „De la Pământ la Cer” (București), 2024','Lucia Pușcașu','Firele urcă de la pământ la cer.'],
+['ART','Ion Andreescu','Expoziția personală „Anatomii vegetale / Anatomie vegetali” (Veneția), 2024','Atena-Elena Simionescu','Plantele își arată anatomia tainică.'],
+['ART','Simion Florea Marian','Identitatea aromânilor din Albania, de la elenizare la dictatura atee, la interculturalism','Elsa Stavro','Un neam își păstrează numele prin vremuri.'],
+['ART','Duiliu Marcu','Pavilionul dedicat Designului românesc din cadrul Romanian Design Week, 2024','arh. Attila-Sandor Kim','Designul își ridică o casă.'],
+['MAT','Simion Stoilow','Probabilistic Galois Theory: The square discriminant case','Lior Bary-Soroker, Or Ben-Porath, Vlad-Alexandru Matei','Simetria ascunsă a ecuațiilor iese la iveală.'],
+['MAT','Gheorghe Țițeica','Contribuții la studiul varietăților filogenetice (grup de 2 articole)','Rodica-Andreea Dinu','Arborele vieții capătă geometrie.'],
+['MAT','Gheorghe Lazăr','On some Ringel-Hall polynomials associated to tame indecomposable modules','Csaba-Lehel Szántó, Ștefan-Lucian Șuteu-Szöllösi','Numărarea formelor devine polinom.'],
+['FIZ','Constantin Miculescu','Aprinderea cu laser a amestecurilor combustibile','Oana-Valeria Grigore','O rază aprinde focul fără scânteie.'],
+['FIZ','Dragomir Hurmuzescu','Proprietăți catalitice ale materialelor perovskitice monocristaline care prezintă ordonare feroică','Alexandru-Cristi Iancu, Adela Nicolaev, Elena-Laura Abramiuc','Cristalele ordonate grăbesc reacțiile.'],
+['FIZ','Ștefan Procopiu','Cercetări în domeniul biosenzorilor unimoleculari cu aplicații în diagnosticul molecular și monitorizarea contaminării cu metale grele','Loredana-Cristina Mereuță','Moleculele sunt numărate una câte una.'],
+['FIZ','Horia Hulubei','Dezvoltări în domeniul cercetărilor de structură nucleară cu radiații gama de mare energie și a obținerii de fascicule de ioni radioactivi exotici','Paul Constantin','Nucleele rare își arată alcătuirea.'],
+['FIZ','Radu Grigorovici','Contribuții la investigarea proceselor electrice în materiale eterogene prin spectroscopie de impedanță','Roxana-Elena Pătru','Curentul ascultă interiorul materiei.'],
+['CH','Costin D. Nenițescu','Polimeri heteroaromatici inteligenți: de la funcționalitate multiplă la aplicații (opto)electronice','Andra-Elena Bejan','Lanțurile de atomi învață să lumineze.'],
+['CH','I.G. Murgulescu','Chiral Spiro-Tetrathiafulvalenes: Synthesis, Chiroptical Properties, Conformational Issues and Charge Transfer Complexes','Ionuț-Tudor Moraru','Moleculele capătă mână dreaptă și mână stângă.'],
+['CH','Cristofor I. Simionescu','Modularea multiscalară a interfețelor, interfazelor și arhitecturilor în materiale polimerice biofuncționale','Mihai-Adrian Brebu','Suprafețele învață să primească viața.'],
+['BIO','Emil Racoviță','Suită de 8 lucrări (2017–2024): mecanismele moleculare ale secreției neconvenționale a proteinelor','Marioara Chirițoiu-Butnaru','Celula găsește căi neștiute de ieșire.'],
+['BIO','Nicolae Simionescu','Suită de 7 lucrări (2020–2024): sinteza de nanocărăuși pentru transportul țintit de agenți terapeutici','Geanina Voicu','Leacul călătorește drept la țintă.'],
+['BIO','Emanoil Teodorescu','Suită de 10 lucrări (2021–2024): ecologie vegetală și conservarea ecosistemelor','Daniela Claudia Nicolae','Pajiștile și pădurile sunt ocrotite.'],
+['GEO','Grigore Cobălcescu','Evoluția sedimentară a părții estice a Platformei Carbonatice Getice','Cristian-Victor Mircescu','Mările vechi se așază în piatră.'],
+['GEO','Ludovic Mrazec','Past anthropogenic impacts revealed by trace elements in cave guano','Ferenc-Lázár Forray, Oana Alexandra Dumitru, Zachary D. Atlas, Bogdan Petroniu Onac','Peșterile țin jurnalul faptelor omului.'],
+['GEO','Ludovic Mrazec','Seismic structure of the Eastern European crust and upper mantle from probabilistic ambient noise tomography','Laura Petrescu, Felix Borleanu, Emanuel Kästle, Randell Stephenson, Anica-Otilia Plăcintă, Olekxandr Ivanovich Liashchuk','Zgomotul Pământului îi dezvăluie adâncul.'],
+['GEO','Gheorghe Munteanu-Murgoci','Spatiotemporal distribution of magmatism and crustal inheritance within an extensional-rotational environment: an updated geochronology of the Miocene and Quaternary magmatism of the South Apuseni Mountains','Vlad-Victor Ene, Simon Tapster, Daniel James Smith, Cristian Panaiotu, Emilian Roșu, Jon Naden, Marian Munteanu','Vulcanii stinși își spun vârsta.'],
+['GEO','Ștefan Hepites','Investigation of the last two centuries sedimentation dynamics in high-altitude lakes of Southern Carpathians, Romania','Robert-Csaba Begy, Codrin-Fabian Savin, János Korponai, Enikö Magyari, Tibor Kovács','Lacurile de munte numără două veacuri de mâl.'],
+['GEO','Simion Mehedinți','Atlas Geografic General Tactil','Alina Satmari (coord.)','Harta lumii se poate citi cu degetele.'],
+['GEO','Simion Mehedinți','Grup de 7 capitole dedicate glaciației cuaternare din Carpații Românești (seria „European Glacial Landscapes”)','Florina-Minodora Ardelean, Mircea Ardelean, Oana-Maria Berzescu','Ghețarii dispăruți lasă semne în Carpați.'],
+['TEH','Aurel Vlaicu','Dinamica resurselor de energie regenerabilă din mediul marin în contextul schimbărilor climatice','Liliana-Celia Rusu','Valurile devin energie.'],
+['TEH','Traian Vuia','Turbomachinery Hydrodynamics','Romeo-Florin Susan-Resiga, Liviu-Eugen Anton, Alexandru-Francisc Baya, Sebastian Muntean, Adrian-Ciprian Stuparu','Apa învârte roțile cetății.'],
+['TEH','Anghel Saligny','Comportarea structurilor din oțel sub acțiuni extreme / Behaviour of steel structures under extreme events','Călin Neagu, Roland-Mihai Șenilă','Oțelul rezistă la încercări extreme.'],
+['AGR','Ion Ionescu de la Brad','Contribuția turismului rural la dezvoltarea durabilă a Banatului Montan','Paula-Diana Peev-Otiman','Satul de munte își primește oaspeții.'],
+['AGR','Traian Săvulescu','Biologically Active Substances Usable in Food, Pharmaceutical and Agrobiological Fields','Zeno Gârban, Gheorghe Ilia','Hrana își arată puterile ascunse.'],
+['AGR','Gheorghe Ionescu-Șișești','From Waste to Value in Circular Economy: Valorizing Grape Pomace Waste through Vermicomposting','Georgiana-Diana Gabur, Carmen Teodosiu, Daniela Fighir, Valeriu V. Cotea, Iulian Gabur','Râmele prefac tescovina în pământ bun.'],
+['AGR','Marin Drăcea','The current view on heavy metal remediation: The relevance of the plant interaction with arbuscular mycorrhizal fungi','Ioana Crișan, Raffaella Balestrini, Chiara Pagliarani','Ciupercile și rădăcinile curăță solul de metale.'],
+['MED','Iuliu Hațieganu','Cazuri clinice comentate, vol. I–II','Florin Mitu','Fiecare bolnav devine o lecție.'],
+['MED','Gheorghe Marinescu','Bolile neurodegenerative','Alexandru Vladimir Ciurea (coord.), Sergiu Groppa, Victor Voicu','Mintea care se stinge este înțeleasă mai bine.'],
+['MED','Victor Babeș','Tratat de elastografie','Ioan Sporea, Roxana Sirli, Dana-Liana Stoian, Alina Popescu','Sunetul pipăie țesutul fără să-l rănească.'],
+['MED','Francisc I. Rainer','Tratat de obstetrică și ginecologie','Gheorghe Peltecu (coord.)','Nașterea este vegheată cu știință.'],
+['IT','Grigore Moisil','A Hybrid Group Multi-Criteria Approach Based on SAW, TOPSIS, VIKOR and COPRAS Methods for Complex IoT Selection Problems','Constanța-Zoie Rădulescu, Marius Rădulescu','Alegerile grele capătă metodă.'],
+['IT','Mihai Drăgănescu','Dezvoltarea unor soluții inovatoare bazate pe Inteligență Artificială și Realități Mixte, cu aplicații directe în educație și formare profesională','Adrian Iftene (autor principal)','Lumi amestecate îi învață pe oameni.'],
+['IT','Tudor Tănăsescu','Adaptive Reinforcement Learning-based Control Using Proximal Policy Optimization and Slime Mould Algorithm with Experimental Tower Crane System Validation','Iuliu-Alexandru Zamfirache (autor principal), Radu-Emil Precup, E.M. Petriu','Mașina învață singură să nu se clatine.'],
+['IT','Gheorghe Cartianu','Analiza inteligentă a datelor. Aplicații în bioinformatică și procesarea limbajului natural','Daniela Gîfu (autor principal)','Datele și cuvintele sunt citite de algoritmi.']
+];
+
+const W0=W.map(w=>w.slice());let PK='lauri-univers-v1';
+function edRows(a){if(!Array.isArray(a)||!a.length)throw Error('lista este goală');return a.map((w,i)=>{if(!Array.isArray(w)||w.length<4)throw Error('rândul '+(i+1)+' trebuie să aibă secție, premiu, titlu și autori');if(!ST[w[0]])throw Error('rândul '+(i+1)+' are o secție necunoscută: '+w[0]);return[w[0],String(w[1]),String(w[2]),String(w[3]),'']})}
+try{const e=edRows(JSON.parse(localStorage.getItem('lauri-univers-v1-ed')));W.length=0;e.forEach(w=>W.push(w));PK='lauri-univers-v1-edp'}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cv=$('#cv'),c=cv.getContext('2d'),KEY='lauri-univers-v1';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7;const sr=()=>(seed=(seed*16807)%2147483647)/2147483647; // aleator determinist pentru decor
+let Wd=1,H=1,cx=0,cy=0,f=1,dpr=1;
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);Wd=cv.clientWidth;H=cv.clientHeight;cv.width=Wd*dpr;cv.height=H*dpr;cx=Wd/2;cy=H*.45;f=Math.min(Wd,H)*.9}
+window.addEventListener('resize',resize);resize();
+
+/* stare */
+const got=new Set();let si=0,orbs=[],mode='menu',time=0,px=0,py=0,vx=0,vy=0,wait=0,boost=0,sound=true,actx=null,cardT=0,banT=0;
+const inp={x:0,y:0,on:false},keys={};let qx=0,pth=0,pom=0,pvx=0,sonar=false,sonT=0,corr=null,corT=0;
+const gs=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*Math.random())};
+const stars=Array.from({length:calm?120:260},()=>({x:(sr()-.5)*7,y:(sr()-.5)*7,z:sr()*20+.5,h:sr()*360}));
+const glyphs=[...'ăîșțâѫџшцжгдΩλπ∑АБВ'].map(g=>({g,x:(sr()-.5)*6,y:(sr()-.5)*5,z:sr()*20+1}));
+const lights=Array.from({length:26},()=>({a:(sr()-.5)*1.1,r:.9+sr()*.09})).sort((p,q)=>p.a-q.a);
+const sky=W.map(()=>({x:.06+sr()*.88,y:.08+sr()*.5}));
+const motes=Array.from({length:18},()=>({x:sr(),y:sr(),p:sr()*6}));
+try{JSON.parse(localStorage.getItem(PK)||'[]').forEach(i=>{if(W[i])got.add(i)})}catch(e){}
+/* codul de univers din LAURI: U1-nuanță-gamă-unghi×1000-sămânță */
+const U={hue:null,scale:0},SC=[[0,200,400,700,900],[0,203.9,407.8,702,905.9],[0,193.2,386.3,696.6,889.7],[0,200,366.7,700,900]],SCN=['temperament egal','acordaj pitagoreic','acordaj mezotonic','diatonic psaltic'];
+function useCode(c){const m=/^U1-(\d{1,3})-([0-3])-(\d{1,7})-(\d{1,9})$/.exec((c||'').trim());if(!m)return false;U.hue=+m[1]%360;U.scale=+m[2];const ang=+m[3]/1000;
+  sky.forEach((p,i)=>{const r=Math.sqrt((i+1)/W.length),t=(i+1)*ang*Math.PI/180;p.x=.5+.44*r*Math.cos(t);p.y=.33+.27*r*Math.sin(t)});
+  seed=(+m[4]*7919+13)%2147483647||7;lights.forEach(l=>{l.a=(sr()-.5)*1.1;l.r=.9+sr()*.09});lights.sort((p,q)=>p.a-q.a);
+  U.text='Universul tău: stele în nuanța '+U.hue+'°, muzică în '+SCN[U.scale]+', constelații la '+ang+'°, planeta cu sămânța '+m[4]+'.';return true}
+
+const cur=()=>ST[ORD[si]];
+const inStr=k=>W.map((w,i)=>i).filter(i=>W[i][0]===k);
+function spawn(){const ids=inStr(ORD[si]).filter(i=>!got.has(i)).sort(()=>Math.random()-.5);
+  orbs=ids.map((i,k)=>({i,x:(Math.random()-.5)*1.5,y:(Math.random()-.5)*1.2,z:9+k*7,ph:Math.random()*6}));qx=px;pth=pom=0;
+  if(ORD[si]==='FIZ')orbs.forEach(o=>{o.eg=1.8+Math.random()*1.3;o.h=Math.max(0,Math.min(270,270-(1239.84/o.eg-400)/300*270))})}
+function banner(k,n,w,t=4){const b=$('#banner');b.children[0].textContent=k;b.children[1].textContent=n;b.children[2].textContent=w;b.classList.add('on');banT=t}
+function hud(){const S=cur();$('#strat').textContent=mode==='free'?'Universul întreg':'Stratul '+(si+1)+' din 14 · '+S.n;$('#count').textContent=got.size+' din '+W.length+' lucrări culese';$('#law').textContent=mode==='free'?'':S.law}
+function enter(){const S=cur();spawn();hud();if(!orbs.length){next();return}banner(S.sec,S.n,S.law)}
+function next(){while(si<ORD.length&&inStr(ORD[si]).every(i=>got.has(i)))si++;
+  if(si>=ORD.length){si=ORD.length-1;mode='free';orbs=[];hud();$('#end').hidden=false;return}enter()}
+function save(){try{localStorage.setItem(PK,JSON.stringify([...got]))}catch(e){}}
+function tone(n,chord){if(!sound||!actx)return;try{const sc=[0,2,4,7,9],t=actx.currentTime;
+  (chord?[0,2,4]:[0]).forEach((d,k)=>{const o=actx.createOscillator(),g=actx.createGain(),st=SC[U.scale][(n+d)%5]/100+12*Math.floor((n+d)/5);
+    o.type='sine';o.frequency.value=196*2**(st/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+1.4);
+    o.connect(g).connect(actx.destination);o.start(t+k*.07);o.stop(t+1.5)})}catch(e){}}
+function collect(o){got.add(o.i);save();const w=W[o.i],k=$('#card');k.children[0].textContent='Premiul „'+w[1]+'”';k.children[1].textContent=w[2];k.children[2].textContent=w[3];k.children[3].textContent=w[4];
+  k.style.borderLeftColor='hsl('+cur().h+',80%,65%)';k.classList.add('on');cardT=6;tone(si%8+orbs.length%3,ORD[si]==='ART');if(cur().boost)boost=1.2;
+  orbs=orbs.filter(x=>x!==o);hud();
+  if(!orbs.length){banner('Strat împlinit',cur().n,'Universul primește: '+cur().add+'.',3.5);wait=3.5}}
+
+function step(dt){time+=dt;const S=cur();
+  if(cardT>0&&(cardT-=dt)<=0)$('#card').classList.remove('on');
+  if(banT>0&&(banT-=dt)<=0)$('#banner').classList.remove('on');
+  let ix=inp.on?inp.x:0,iy=inp.on?inp.y:0;
+  if(keys.ArrowLeft)ix-=.5;if(keys.ArrowRight)ix+=.5;if(keys.ArrowUp)iy-=.5;if(keys.ArrowDown)iy+=.5;
+  const g=1-Math.exp(-dt/(S.in||.09));vx+=(Math.max(-2.6,Math.min(2.6,ix*4))-vx)*g;vy+=(Math.max(-2.6,Math.min(2.6,iy*4))-vy)*g;
+  const dr=mode==='play'&&S.dr?S.dr:0;py+=(vy+dr*Math.cos(time*.9))*dt;
+  if(mode==='play'&&S.pend){const Lc=.35,ax=dt>0?(vx-pvx)/dt:0;qx=Math.max(-1.3,Math.min(1.3,qx+vx*dt));pom+=(-(3/Lc)*Math.sin(pth)-.3*ax/Lc*Math.cos(pth)-1.1*pom)*dt;pth=Math.max(-1.2,Math.min(1.2,pth+pom*dt));px=qx+Lc*Math.sin(pth)}
+  else px+=(vx+dr*Math.sin(time*1.3))*dt;
+  pvx=vx;
+  px=Math.max(-1.3,Math.min(1.3,px));py=Math.max(-1.1,Math.min(1.1,py));
+  if(boost>0)boost-=dt;
+  let sp=mode==='free'?1.2:S.sp*(S.pulse?1+.35*Math.sin(time*5):1)*(boost>0?1.6:1);if(calm)sp*=.75;
+  stars.forEach(s=>{s.z-=sp*dt*.6;if(s.z<.3){s.z+=20;s.x=px+(Math.random()-.5)*7;s.y=py+(Math.random()-.5)*7}});
+  glyphs.forEach(s=>{s.z-=sp*dt*.4;if(s.z<.6){s.z+=20;s.x=px+(Math.random()-.5)*6;s.y=py+(Math.random()-.5)*5}});
+  if(mode!=='play')return;
+  if(wait>0){if((wait-=dt)<=0){si++;next()}return}
+  if(S.hid&&orbs.length&&(corT-=dt)<=0){corT=.2;const o=orbs.reduce((a,b)=>a.z<b.z?a:b),lag=Math.round(Math.max(-1,Math.min(1,(o.ox??o.x)-px))*20),N=160,s=[];let p=0;for(let i=0;i<N+60;i++){p=.5*p+gs();s.push(p)}
+    const A=[],B=[];for(let i=0;i<N;i++){A.push(s[i+30]+.7*gs());B.push(s[i+30-lag]+.7*gs())}corr=[];for(let l=-24;l<=24;l++){let c=0;for(let i=24;i<N-24;i++)c+=A[i]*B[i+l];corr.push(c)}}
+  if(!S.hid)corr=null;
+  if(sonar&&actx&&orbs.length&&(sonT-=dt)<=0){const o=orbs.reduce((a,b)=>a.z<b.z?a:b),dx=(o.ox??o.x)-px,dy=o.y-py,on=Math.hypot(dx,dy)<.3;sonT=Math.max(.11,.08+o.z*.07);
+    try{const t=actx.currentTime,os=actx.createOscillator(),g=actx.createGain();os.type=on?'square':'sine';os.frequency.value=520*2**(-Math.max(-1,Math.min(1,dy)));g.gain.setValueAtTime(on?.07:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);
+      if(actx.createStereoPanner){const p=actx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,dx*1.6));os.connect(g).connect(p).connect(actx.destination)}else os.connect(g).connect(actx.destination);os.start(t);os.stop(t+.1)}catch(e){}}
+  for(const o of orbs.slice()){o.z-=sp*dt;
+    if(S.at&&o.z<5){o.x+=(px-o.x)*S.at*dt;o.y+=(py-o.y)*S.at*dt}
+    o.ox=o.x+(S.osc?S.osc*Math.sin(time*2+o.ph):0);
+    if(o.z<.4){if(Math.hypot(o.ox-px,o.y-py)<.3)collect(o);
+      else{o.z+=(S.echo?7:11)+Math.random()*3;o.x=Math.max(-.8,Math.min(.8,px+(Math.random()-.5)*1.1));o.y=Math.max(-.65,Math.min(.65,py+(Math.random()-.5)*.9))}}}
+}
+
+/* cât din stratul i a intrat deja în univers (0..1) */
+function al(i){const ids=inStr(ORD[i]);return ids.length?ids.filter(x=>got.has(x)).length/ids.length:0}
+
+function draw(){c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#05070d';c.fillRect(0,0,Wd,H);
+  const A=ORD.map((_,i)=>al(i));let a;
+  // 2 Materia: nebuloase
+  if(a=A[2]){c.globalCompositeOperation='lighter';[[.22,.3,300],[.78,.22,190],[.6,.6,40]].forEach(([x,y,h],k)=>{const X=Wd*x-px*18,Y=H*y-py*12,R=Math.min(Wd,H)*(.45+.05*Math.sin(time*.3+k)),g=c.createRadialGradient(X,Y,0,X,Y,R);
+    g.addColorStop(0,`hsla(${h},70%,50%,${.2*a})`);g.addColorStop(1,'hsla(0,0%,0%,0)');c.fillStyle=g;c.fillRect(0,0,Wd,H)});c.globalCompositeOperation='source-over'}
+  // 11 Frumosul: aurore
+  if(a=A[11]){const g=c.createLinearGradient(0,0,0,H*.34);g.addColorStop(0,`hsla(150,90%,60%,${.34*a})`);g.addColorStop(.6,`hsla(285,80%,60%,${.2*a})`);g.addColorStop(1,'hsla(285,80%,60%,0)');c.fillStyle=g;c.beginPath();c.moveTo(0,0);
+    for(let x=0;x<=Wd+16;x+=16)c.lineTo(x,H*(.2+.07*Math.sin(x*.012+time*.6)+.04*Math.sin(x*.031-time*.9)));c.lineTo(Wd,0);c.fill()}
+  // 0 Numărul: grila spațiului
+  if(a=A[0]){c.strokeStyle=`hsla(215,70%,65%,${.22*a})`;c.lineWidth=1;c.beginPath();const fy=1.7-py,off=(time*1.5)%1;
+    for(let k=1;k<=16;k++){const z=k-off+.2,y=cy+fy*f/z;c.moveTo(0,y);c.lineTo(Wd,y)}
+    for(let x=-8;x<=8;x++){c.moveTo(cx+(x-px)*f/1,cy+fy*f/1);c.lineTo(cx+(x-px)*f/16,cy+fy*f/16)}c.stroke()}
+  // stele (1 Lumina le aprinde)
+  const fa=A[1];stars.forEach(s=>{const k=f/s.z,x=cx+(s.x-px)*k,y=cy+(s.y-py)*k;if(x<0||x>Wd||y<0||y>H)return;const b=Math.min(1,(20-s.z)/8);
+    c.fillStyle=fa?`hsla(${U.hue==null?s.h:(U.hue+(s.h-180)*.25+360)%360},${70*fa}%,${62+18*fa}%,${b*(.35+.6*fa)})`:`rgba(150,160,180,${b*.35})`;const r=Math.min(3,(.5+fa)*1.6/s.z+.6);c.fillRect(x-r/2,y-r/2,r,r)});
+  // 8 Cuvântul: litere
+  if(a=A[8]){c.textAlign='center';glyphs.forEach(s=>{const k=f/s.z,x=cx+(s.x-px)*k,y=cy+(s.y-py)*k;c.font=Math.min(40,Math.max(8,16*k/60))+'px Georgia,serif';c.fillStyle=`hsla(190,60%,75%,${.5*a*Math.min(1,(20-s.z)/6)})`;c.fillText(s.g,x,y)})}
+  // cerul memoriei: fiecare lucrare culeasă rămâne stea; 13 Rețeaua le unește
+  const top=mode==='free';ORD.forEach((k,i)=>{const ids=inStr(k).filter(x=>got.has(x));if(!ids.length)return;const h=ST[k].h;
+    if(A[13]>0&&ids.length>1){c.strokeStyle=`hsla(${h},70%,70%,${.45*A[13]})`;c.lineWidth=1;c.beginPath();ids.forEach((id,n)=>{const p=sky[id],x=p.x*Wd-px*8,y=p.y*H-py*6;n?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()}
+    ids.forEach(id=>{const p=sky[id],x=p.x*Wd-px*8,y=p.y*H-py*6,tw=.7+.3*Math.sin(time*2+id);c.fillStyle=`hsla(${h},85%,72%,${tw})`;c.beginPath();c.arc(x,y,top?3:2.2,0,7);c.fill()})});
+  // planeta (3 Pământul) și straturile ei
+  const R=Math.min(Wd,H)*1.1,PX=cx-px*26,PY=H+R*.74-py*16,P=(ang,r)=>[PX+Math.sin(ang)*R*r,PY-Math.cos(ang)*R*r];
+  if(a=A[3]){c.save();c.beginPath();c.arc(PX,PY,R,0,7);c.clip();
+    let g=c.createRadialGradient(PX-R*.3,PY-R*.9,R*.1,PX,PY,R);g.addColorStop(0,`rgba(96,78,66,${a})`);g.addColorStop(1,`rgba(14,14,26,${a})`);c.fillStyle=g;c.fillRect(0,0,Wd,H);
+    if(A[4]){g=c.createRadialGradient(PX-R*.3,PY-R*.9,R*.1,PX,PY,R);g.addColorStop(0,`rgba(40,130,150,${.85*A[4]})`);g.addColorStop(1,`rgba(8,30,50,${.85*A[4]})`);c.fillStyle=g;c.fillRect(0,0,Wd,H)}
+    if(A[5]){c.lineWidth=R*.022;[[-.5,-.22,.975,95],[-.12,.2,.955,60],[.28,.52,.975,110],[-.3,.02,.925,75]].forEach(([p,q,r,h])=>{c.strokeStyle=`hsla(${h},55%,48%,${.75*A[5]})`;c.beginPath();c.arc(PX,PY,R*r,-Math.PI/2+p,-Math.PI/2+q);c.stroke()})}
+    c.restore();c.strokeStyle=`rgba(140,190,255,${.5*a})`;c.lineWidth=2;c.beginPath();c.arc(PX,PY,R,0,7);c.stroke();
+    if(A[4])motes.forEach(m=>{const x=(m.x*Wd+time*12*(m.p-3))%Wd,y=H*(.55+.3*m.y)+10*Math.sin(time+m.p);c.fillStyle=`hsla(130,80%,65%,${.5*A[4]})`;c.fillRect((x+Wd)%Wd,y,2,2)});
+    if(A[10]){c.strokeStyle=`rgba(255,205,130,${.4*A[10]})`;c.lineWidth=1;c.beginPath();lights.forEach((l,n)=>{const q=P(l.a,l.r);n?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()}
+    if(A[7])lights.forEach((l,n)=>{if(n/lights.length>A[7])return;const q=P(l.a,l.r);c.fillStyle='rgba(255,210,140,.95)';c.beginPath();c.arc(q[0],q[1],1.8,0,7);c.fill()});
+    if(A[6]){const ph=(time*.8)%1;c.strokeStyle=`rgba(255,120,130,${(1-ph)*.55*A[6]})`;c.lineWidth=2;c.beginPath();c.arc(PX,PY,R+ph*70,0,7);c.stroke()}
+    if(A[9]){c.strokeStyle=`rgba(225,215,255,${.5*A[9]})`;c.lineWidth=1.2;c.beginPath();c.arc(PX,PY,R*1.05,0,7);c.stroke();c.strokeStyle=`rgba(225,215,255,${.12*A[9]})`;c.lineWidth=9;c.stroke()}
+    if(A[12])for(let k=0;k<3;k++){if(k/3>=A[12])break;const ang=((time*.08*(k+1)+k*1.3)%1.6)-.8,q=P(ang,1.1+k*.035);c.fillStyle='#fff';c.fillRect(q[0]-2,q[1]-2,4,4);c.fillStyle='rgba(255,255,255,.3)';const t=P(ang-.03,1.1+k*.035);c.fillRect(t[0]-1,t[1]-1,2,2)}}
+  // luminile de cules
+  const S=cur();c.textAlign='center';
+  orbs.slice().sort((p,q)=>q.z-p.z).forEach(o=>{if(o.z>24)return;const k=f/o.z,x=cx+((o.ox??o.x)-px)*k,y=cy+(o.y-py)*k,r=Math.max(2.5,.13*k);
+    const vis=Math.min(1,(24-o.z)/5)*(S.fade?Math.max(.12,Math.min(1,1.25-o.z/7)):1)*(S.hid&&o.z>4?.14:1),g=c.createRadialGradient(x,y,0,x,y,r*2.4);
+    const oh=o.h??S.h;g.addColorStop(0,`hsla(${oh},95%,82%,${vis})`);g.addColorStop(.35,`hsla(${oh},90%,60%,${.5*vis})`);g.addColorStop(1,`hsla(${oh},90%,60%,0)`);c.fillStyle=g;c.beginPath();c.arc(x,y,r*2.4,0,7);c.fill();
+    c.fillStyle=`rgba(255,255,255,${vis})`;c.beginPath();c.arc(x,y,r*.35,0,7);c.fill();
+    if(o.z<10){c.font='13px system-ui,sans-serif';c.fillStyle=`rgba(233,238,247,${vis*.9})`;c.fillText('„'+W[o.i][1]+'”'+(o.eg?' · '+o.eg.toFixed(2)+' eV':''),Math.max(70,Math.min(Wd-70,x)),y-r*2.4-6)}});
+  // nava: un inel de atenție
+  if(mode==='play'&&corr){const mx=Math.max(...corr.map(Math.abs))||1,pk=corr.indexOf(Math.max(...corr)),x0=cx-49*3;c.fillStyle='rgba(10,14,24,.7)';c.fillRect(x0-8,56,49*6+16,58);corr.forEach((v,i)=>{const hh=Math.max(1,Math.abs(v)/mx*40);c.fillStyle=i===pk?'#f0c869':'rgba(160,190,255,.55)';c.fillRect(x0+i*6,106-hh,4,hh)});c.fillStyle='rgba(233,238,247,.8)';c.font='11px system-ui,sans-serif';c.textAlign='center';c.fillText(pk<22?'← lumina e la stânga':pk>26?'lumina e la dreapta →':'ești pe direcția luminii',cx,70)}
+  if(mode==='play'&&cur().pend){const X=cx-Math.sin(pth)*110,Y=cy-Math.cos(pth)*110;c.strokeStyle='rgba(200,220,255,.6)';c.lineWidth=1.5;c.beginPath();c.moveTo(X,Y);c.lineTo(cx,cy);c.stroke();c.fillStyle='rgba(200,220,255,.8)';c.fillRect(X-14,Y-5,28,10)}
+  if(mode==='play'){c.strokeStyle='rgba(240,200,105,.8)';c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,12,0,7);c.stroke();c.fillStyle='rgba(240,200,105,.9)';c.fillRect(cx-1,cy-1,2,2)}
+}
+
+let last=0,paused=()=>mode==='menu'||!$('#journal').hidden||!$('#end').hidden||!$('#map').hidden;
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused()||mode==='menu')step(paused()?dt*.3:dt);draw();requestAnimationFrame(loop)}
+
+/* intrări */
+function point(e){inp.x=Math.max(-1,Math.min(1,(e.clientX-cx)/(Math.min(Wd,H)/2)));inp.y=Math.max(-1,Math.min(1,(e.clientY-cy)/(Math.min(Wd,H)/2)))}
+cv.addEventListener('pointerdown',e=>{inp.on=true;point(e)});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')inp.on=true;if(inp.on)point(e)});
+['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,e=>{if(e.pointerType!=='mouse'||n==='pointerleave')inp.on=false}));
+window.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault()}});
+window.addEventListener('keyup',e=>{delete keys[e.key]});
+
+function journal(){let h='';ORD.forEach((k,n)=>{const ids=inStr(k),have=ids.filter(i=>got.has(i));h+='<h3 style="color:hsl('+ST[k].h+',75%,70%)">'+(n+1)+'. '+ST[k].n+' · '+esc(ST[k].sec)+' ('+have.length+'/'+ids.length+')</h3>';
+    h+=have.map(i=>'<div class="it"><span>Premiul „'+esc(W[i][1])+'”</span><b>'+esc(W[i][2])+'</b><span>'+esc(W[i][3])+'</span></div>').join('');
+    if(have.length<ids.length)h+='<div class="no">'+(ids.length-have.length)+' lumini încă neculese</div>'});
+  $('#jr').innerHTML=h;$('#journal').hidden=false}
+$('#bj').onclick=journal;$('#ej').onclick=journal;$('#jc').onclick=()=>$('#journal').hidden=true;
+$('#bn').onclick=e=>{sonar=!sonar;sonT=0;e.target.textContent='După sunet: '+(sonar?'da':'nu');e.target.setAttribute('aria-pressed',sonar);if(sonar)try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}};
+$('#bs').onclick=e=>{sound=!sound;e.target.textContent='Sunet: '+(sound?'da':'nu');e.target.setAttribute('aria-pressed',sound)};
+$('#ec').onclick=()=>$('#end').hidden=true;
+function begin(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}$('#start').hidden=true;$('#end').hidden=true;mode='play';si=0;wait=0;px=py=vx=vy=0;next()}
+$('#go').onclick=()=>{const c=$('#ucode').value.trim();if(c){if(!useCode(c)){$('#umsg').textContent='Codul nu este valid. Copiază-l întreg din LAURI, secțiunea „Universul tău”; arată ca U1-210-0-137508-7. Șterge câmpul dacă vrei universul obișnuit.';return}try{localStorage.setItem(KEY+'-u',c)}catch(e){}}begin();if(U.text)banner('Cod de univers',cur().n,U.text,6)};
+try{const c=localStorage.getItem(KEY+'-u');if(c&&useCode(c)){$('#ucode').value=c;$('#umsg').textContent=U.text}}catch(e){}
+function skyMap(){const X=p=>(p.x*1200).toFixed(0),Y=p=>(60+p.y*1150).toFixed(0);let g='';
+  ORD.forEach(k=>{const ids=inStr(k).filter(i=>got.has(i)),h=ST[k].h;if(!ids.length)return;
+    if(ids.length>1)g+=`<polyline fill="none" stroke="hsl(${h},70%,60%)" stroke-width="1" points="${ids.map(i=>X(sky[i])+','+Y(sky[i])).join(' ')}"/>`;
+    ids.forEach(i=>{g+=`<circle cx="${X(sky[i])}" cy="${Y(sky[i])}" r="4" fill="hsl(${h},85%,72%)"/><text x="${+X(sky[i])+7}" y="${+Y(sky[i])+3}" font-size="9" fill="#c9d3e6">${esc(W[i][1])}</text>`})});
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Georgia,serif"><rect width="1200" height="800" fill="#05070d"/><text x="40" y="44" font-size="26" fill="#f0c869">Universul laurilor</text><text x="40" y="66" font-size="12" fill="#9aa7bd">${got.size} din ${W.length} lucrări premiate de Academia Română pentru anul 2024${U.text?' · cod '+esc($('#ucode').value.trim()):''}</text>${g}</svg>`;
+  $('#mapv').innerHTML=svg;$('#mapt').value=svg;$('#map').hidden=false}
+function setEd(rows,key){W.length=0;rows.forEach(w=>W.push(w.slice()));PK=key;got.clear();try{JSON.parse(localStorage.getItem(PK)||'[]').forEach(i=>{if(W[i])got.add(i)})}catch(e){}
+  sky.length=0;W.forEach(()=>sky.push({x:.06+Math.random()*.88,y:.08+Math.random()*.5}));$('#count').textContent=W.length+' lucrări premiate · 14 straturi'}
+$('#ueb').onclick=()=>{try{const r=edRows(JSON.parse($('#ued').value));try{localStorage.setItem('lauri-univers-v1-ed',JSON.stringify(r))}catch(e){}setEd(r,'lauri-univers-v1-edp');try{localStorage.removeItem(PK)}catch(e){}got.clear();$('#uem').textContent='Ediția a fost încărcată: '+r.length+' lucrări. Frazele-metaforă există doar pentru ediția 2024.'}catch(e){$('#uem').textContent='Ediția nu a fost încărcată: '+(e.message||'textul nu este JSON valid')+'.'}};
+$('#ue0').onclick=()=>{try{localStorage.removeItem('lauri-univers-v1-ed')}catch(e){}setEd(W0,'lauri-univers-v1');$('#uem').textContent='Jocul folosește din nou premiile pentru 2024.'};
+$('#em').onclick=skyMap;$('#jm').onclick=skyMap;$('#mapx').onclick=()=>$('#map').hidden=true;
+$('#mapc').onclick=e=>{try{navigator.clipboard.writeText($('#mapt').value).then(()=>{e.target.textContent='Copiat'},()=>$('#mapt').select())}catch(x){$('#mapt').select()}};
+const wipe=()=>{got.clear();save();begin()};$('#reset').onclick=wipe;$('#er').onclick=wipe;
+if(got.size){$('#go').textContent=got.size>=W.length?'Privește universul':'Continuă călătoria ('+got.size+' din '+W.length+')';$('#reset').hidden=false}
+$('#count').textContent=W.length+' lucrări premiate · 14 straturi';
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

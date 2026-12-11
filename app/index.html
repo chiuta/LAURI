@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<!-- LAURI · Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) · Licensed under the Apache License, Version 2.0 -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lauri</title>
+<meta name="claude:search" content="Lauri este o aplicație într-un singur fișier HTML care transformă premiile Academiei Române pentru anul 2024 în unelte. Conține catalogul complet al lucrărilor premiate, cu căutare și filtre pe secții, și 70 de unelte interactive pe cinci niveluri, cu misiuni, căutare inversă, incertitudine, jurnal, atelier de unelte și navigare în opt limbi,, de la conversii simple la simulări și învățare prin întărire: decizie multicriterială, calendar vechi, analiză de text, Gini, acordaje muzicale, datare, braille și altele. Aspect sobru, verde de laur cu alamă, temă deschisă și închisă.">
+<style>
+/* plan: o coloană de lucru, max 980px; grilă de laboratoare sus, panoul laboratorului dedesubt, catalogul la final */
+:root{--bg:#f4f6f3;--card:#ffffff;--ink:#17231d;--mut:#5b6a62;--line:#d3dbd5;--acc:#1f6b4a;--acc2:#9a7420;--bad:#a8322b;
+--disp:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--card:#19231e;--ink:#e6ede8;--mut:#9aa9a0;--line:#2f3d36;--acc:#5fc296;--acc2:#d9b45a;--bad:#ef8279;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111815;--card:#19231e;--ink:#e6ede8;--mut:#9aa9a0;--line:#2f3d36;--acc:#5fc296;--acc2:#d9b45a;--bad:#ef8279;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--body)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.2}
+h2{font-size:1.45rem}h3{font-size:1.15rem}
+p{margin:0;max-width:65ch}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.mut{color:var(--mut);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;gap:10px;border-bottom:3px double var(--acc2);padding-bottom:18px}
+.top h1{font-size:2.4rem;letter-spacing:.14em;color:var(--acc)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.stats span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.stats b{color:var(--acc2)}
+</style>
+<header class="top">
+<h1>LAURI</h1>
+<p id="sub"><strong>Premiile Academiei Române pentru anul 2024</strong>, decernate pe 9 și 10 decembrie 2026, făcute unelte pe care le poți folosi azi.</p>
+<p class="mut">Fiecare lucrare premiată are o unealtă interactivă, de la conversii simple până la simulări și învățare automată. Uneltele sunt modele didactice inspirate de tema sau de genul lucrării și nu îi reproduc conținutul. O carte de poezie, o piesă sau o expoziție nu se pot „implementa”; pentru ele ai o unealtă de lucru din același meșteșug.</p>
+<p class="mut" id="langnote" hidden></p>
+<div class="stats" id="stats"></div>
+<div class="chips" id="nav" aria-label="Salt la secțiune"></div>
+<div class="aa" aria-label="Accesibilitate"><button type="button" id="am">A−</button><button type="button" id="ap">A+</button><button type="button" id="at">Temă deschisă / închisă</button></div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.grid button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:62px}
+.grid button b{font-family:var(--disp);font-size:1rem}
+.grid button span{font-size:.78rem;color:var(--mut);line-height:1.25}
+.grid button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.grid button:hover{border-color:var(--acc)}
+.lab{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.src{font-size:.88rem;border-left:3px solid var(--acc2);padding-left:10px;color:var(--mut)}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.form label,.fld{display:flex;flex-direction:column;gap:3px;font-size:.84rem;color:var(--mut)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;min-width:0;width:100%}
+textarea{min-height:110px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+.btn{background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600;width:auto}
+.btn.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.out{font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:8px}
+.out .big{font-family:var(--disp);font-size:1.5rem;color:var(--acc)}
+.ok{color:var(--acc);font-weight:600}.no{color:var(--bad);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg);font-weight:600}
+td input,th input,th select{width:7.2em;padding:4px 6px}
+tr.win td{background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:600}
+canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;white-space:pre-wrap}
+.brl{font-size:1.7rem;line-height:1.5}
+.lvh{grid-column:1/-1;font-family:var(--disp);color:var(--acc2);border-bottom:1px solid var(--line);padding:8px 0 3px;font-size:1.02rem}
+.sw{height:54px;border-radius:8px;border:1px solid var(--line);min-width:84px}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.pad{min-height:130px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:1.1rem;font-weight:600;cursor:pointer;padding:12px}
+.pad[data-s="w"]{background:var(--line)}.pad[data-s="g"]{background:var(--acc);color:var(--card)}
+.aa{display:flex;flex-wrap:wrap;gap:6px}
+.aa button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;cursor:pointer}
+#up{position:fixed;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#up[hidden],#bmc[hidden]{display:none}
+svg text{font:13px var(--body);fill:var(--ink)}
+</style>
+<section id="laboratoare">
+<h2>Unelte, de la simplu la complex</h2>
+<p class="mut">Cinci niveluri. Toate calculele rulează local, în browser, fără internet.</p>
+<div class="grid" id="grid"></div>
+<div class="lab" id="lab"></div>
+</section>
+
+<style>
+.tools{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:.82rem;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.cat{display:flex;flex-direction:column;gap:6px}
+.cat h3{margin-top:14px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:4px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.it .pz{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--acc2)}
+.it .tt{font-family:var(--disp);font-size:1.02rem}
+.it .au{font-size:.86rem;color:var(--mut)}
+.it a{font-size:.86rem;font-weight:600;align-self:flex-start}
+</style>
+<style>
+.tb{border-top:1px dashed var(--line);padding-top:10px}
+.tb .btn{padding:5px 11px;font-size:.85rem}
+.mrow{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:3px 0}
+.mrow input{width:auto;margin-top:4px}
+.axr{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:10px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.axb{position:relative;height:10px;background:linear-gradient(90deg,var(--line),var(--bg));border-radius:5px}
+.axb i{position:absolute;top:-3px;width:4px;height:16px;background:var(--acc2);border-radius:2px}
+</style>
+<section id="misiuni">
+<h2>Misiuni</h2>
+<p class="mut">Probleme care cer mai multe unelte, din secții diferite. Bifează pașii pe măsură ce îi faci; folosește „Pune pe raft” ca să duci un rezultat dintr-o unealtă în alta.</p>
+<div class="cat" id="mis"></div>
+</section>
+<section id="timp">
+<h2>Axa timpului adânc</h2>
+<p class="mut">Unde se află în timp ceea ce studiază lucrările, pe o scară logaritmică: stânga înseamnă demult, dreapta înseamnă azi. Reperele sunt aproximative și sunt puse din cunoștințe generale, nu luate din lucrări.</p>
+<div id="axa"></div>
+</section>
+<section id="univers">
+<h2>Universul tău</h2>
+<p class="mut">Patru valori din uneltele tale devin legile jocului „Universul laurilor”: culoarea stelelor, gama muzicii, așezarea constelațiilor și chipul planetei. Copiază codul și lipește-l pe ecranul de start al jocului.</p>
+<div class="out" id="uni"></div>
+</section>
+<section id="pecete">
+<h2>Pecetea autorului</h2>
+<p class="mut">Nicio unealtă nu a fost verificată de autorul lucrării care a inspirat-o. Alege o lucrare și primești ciorna unei scrisori prin care îi poți cere autorului verificarea.</p>
+<div class="out" id="pec"></div>
+</section>
+<section id="editie">
+<h2>Ediția</h2>
+<p class="mut">Catalogul este un fișier de date. Poți încărca lista premiilor din alt an sau a altei academii; uneltele rămân aceleași și se leagă de lucrări prin ultimul câmp al fiecărui rând.</p>
+<div class="out" id="edi"></div>
+</section>
+
+<section id="lant">
+<h2>Lanțul viu</h2>
+<p class="mut">Uneltele legate între ele, de la sursă la destinație, cu ultimul rezultat al fiecăreia. Apasă o unealtă ca s-o deschizi.</p>
+<div id="lan"></div>
+</section>
+<section id="jurnal">
+<h2>Jurnal și capsule de prognoză</h2>
+<p class="mut">Calculele pe care le treci în jurnal se pot reface oricând din codul lor. O capsulă păstrează o prognoză până la data la care poate fi verificată, apoi îți măsoară eroarea.</p>
+<div class="cat" id="jur"></div>
+</section>
+<section id="atelier">
+<h2>Atelierul de unelte</h2>
+<p class="mut">Scrie-ți propria unealtă: un nume, câmpuri cu valori de pornire și o formulă. Sunt admise + − * / ^, paranteze, pi și funcțiile sqrt, ln, log, exp, sin, cos, tan, abs, min, max, round. Uneltele rămân în browserul tău și se pot trimite ca un cod.</p>
+<div class="out" id="atl"></div>
+</section>
+
+<section id="catalog">
+<h2>Catalogul lucrărilor premiate</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Caută după titlu, autor sau premiu" aria-label="Caută în catalog">
+<div class="chips" id="chips"></div>
+</div>
+<div class="cat" id="cat"></div>
+</section>
+
+<footer class="mut">
+<p>Sursa listei: comunicatul Academiei Române privind decernarea premiilor pentru anul 2024. Premiile marcate „Nu se acordă” lipsesc din catalog. Laboratoarele sunt instrumente educaționale; nu înlocuiesc lucrările originale și nu constituie consultanță medicală, financiară sau inginerească.</p>
+<p id="bmc" hidden>Dacă LAURI îți folosește: <a id="bmca" href="https://buymeacoffee.com/echo.of.the.strings">Buy Me a Coffee</a> (buymeacoffee.com/echo.of.the.strings)</p>
+<p>LAURI 1.0.0 · © 2026 Alexandru-Ionuț Chiuță (Alexio) · licență Apache-2.0 · realizat cu Claude · <a href="../">Pagina proiectului</a> · <a href="../univers/">Jocul „Universul laurilor”</a> · <a href="https://github.com/chiuta/LAURI">Cod sursă</a></p>
+</footer>
+</main>
+<button type="button" id="up" hidden aria-label="Înapoi sus">↑</button>
+
+<script>
+'use strict';
+/* ===================== DATE ===================== */
+const SEC={FL:'Filologie și literatură',IST:'Științe istorice și arheologie',EC:'Științe economice, juridice și sociologie',FIL:'Filosofie, teologie, psihologie și pedagogie',ART:'Arte, arhitectură și audiovizual',MAT:'Științe matematice',FIZ:'Științe fizice',CH:'Științe chimice',BIO:'Științe biologice',GEO:'Științe geonomice',TEH:'Științe tehnice',AGR:'Științe agricole și silvice',MED:'Științe medicale',IT:'Știința și tehnologia informației'};
+const W=[
+['FL','Timotei Cipariu','Mitropolitul Dosoftei. Molităvnic de-nțăles. Iași, 1681','Mădălina Ungureanu (coord.), Iosif Camară, Ana Catană-Spenchiu, Maria Morusz, Mihai Khalid Qaramah, Cornel Tatai-Baltă, Anca-Elisabeta Tatay','chirilice'],
+['FL','Timotei Cipariu','Pravila de la Govora','Alexandru Mareș (coord.), Marius Mazilu (editor științific)','chirilice'],
+['FL','Bogdan Petriceicu Hasdeu','Biolingvistică. Constituirea și funcționarea limbajului uman, vol. I–II','Alexandru Gafton'],
+['FL','Ion Creangă','Silex','George Cornilă'],
+['FL','Lucian Blaga','Ciulei și spectrul Tatălui. O psihobiografie','Anca Hațiegan'],
+['FL','Lucian Blaga','Viața și opera lui Vasile Voiculescu','Florentin Popescu'],
+['FL','Mihai Eminescu','Mintea de cristal','Traian Ștef'],
+['FL','Mihai Eminescu','Nu-i mai așteptăm pe barbari','Adrian Alui Gheorghe'],
+['FL','Ion Luca Caragiale','Teatru românesc contemporan','Șerban Codrin'],
+['IST','Vasile Pârvan','Analiza interdisciplinară a olăriei bronzului mijlociu din bazinul Bistriței','Ana Drob'],
+['IST','Dimitre Onciul','Latin Inscriptions from the Legionary Fortress of Apullum','George-Cristian Cupcea','inscriptii'],
+['IST','A.D. Xenopol','Greeks, Romans and local population in the territory between the Danube and the Black Sea (2nd century BC–1st century AD). An economic history from a monetary perspective','Gabriel-Mircea Talmațchi'],
+['IST','Eudoxiu Hurmuzaki','Românii din Crișana în vremea Revoluției de la 1848. Documente','Augustin Țărău, Vasile Todinca'],
+['EC','Petre S. Aurelian','L’économie: Profit à tout prix vs. bien-être partagé. Contributions à l’École d’économie humaniste de Barcelone','Valeriu Ioan-Franc, Andrei-Marius Diamescu'],
+['EC','Virgil Madgearu','Grupaj de articole consacrate studierii complexității datoriei publice și a inflației în economie','Mihai-Ioan Mutașcu','datorie'],
+['EC','Victor Slăvescu','Euro-liantul stabilității','Eugen Dijmărescu, Simona Moagăr-Poladian (coord.)'],
+['EC','Nicolas Georgescu Roegen','Stabilitatea financiară și politica macroprudențială','Florian-Alexandru Neagu, Matei-Nicolae Kubinschi, Alexie Ciprian Alupoaiei Iancu','credit'],
+['EC','Dimitrie Gusti','Avatarurile populismului național românesc în primii 100 de ani: de la Mișcarea pașoptistă la Mișcarea legionară. Lecțiile trecutului și concluziile prezentului','Bogdan-Ion Jelea'],
+['EC','Henri H. Stahl','Venituri și protecție socială în România','Simona-Florentina Ilie'],
+['EC','Henri H. Stahl','Doljul social. Spațiul rural și mic urban. Declin demografic, îmbătrânire, migrație','Ilie Bădescu, Maria Mitrică, Adela Șerban (coord.)','populatie'],
+['EC','Nicolae Titulescu','Procedura penală. Partea specială','Gheorghiță Mateuț'],
+['EC','Simion Bărnuțiu','Contractele de afaceri. Asimetrii și alte imperfecțiuni','Lucian Bercea'],
+['EC','Andrei Rădulescu','Autoritatea părintească exclusivă','Bogdan-Dumitru Moloman'],
+['FIL','Constantin Rădulescu-Motru','Debating Surrogacy','Anca Gheauș, Cristine Straehle'],
+['FIL','Constantin Rădulescu-Motru','Avem loc unii de alții? Democratizare și feminism','Mihaela Miroiu'],
+['FIL','Mircea Florian','Resistance to Evidence','Mona Simion','bayes'],
+['FIL','Ion Petrovici','Teofil Coridaleu. Comentariu la tratatul Despre suflet al lui Aristotel, cartea I (ediție bilingvă)','Marilena-Silvia Vlad'],
+['FIL','Ion Petrovici','Aesthetics of Weather','Mădălina Diaconu'],
+['FIL','Vasile Conta','Colonizările românești în Dobrogea. Un proiect reușit de modernizare socială','Enache Tușa'],
+['FIL','Vasile Conta','Ion Petrovici. O viață sub spectrul filosofiei','Ionel Necula'],
+['FIL','Dumitru Stăniloae','In Singing Dialogue with God. Rediscovering the Masters of Orthodox Liturgical Chant of the Last Two Centuries','Ciprian Costin Apintiliesei, Emanuel Dobre (editori)'],
+['FIL','Dumitru Stăniloae','Sylvester of Antioch: Life and Achievements of an 18th-Century Christian Orthodox Patriarch','Mihai-Gheorghe Țipău'],
+['ART','George Enescu','Coriștii în provinție','Diana Dembinski-Vodă'],
+['ART','Ciprian Porumbescu','Incursiuni muzicale în Transilvania premodernă','Vlad Văidean (coord.)'],
+['ART','Ciprian Porumbescu','Drumul emigrării. Povestea diasporei componistice românești din Franța, reconstituită din arhivele comuniste','Ana Diaconu (coord.)'],
+['ART','George Oprescu','Das Harbachtal, das Kaltbachtal und der Krautwinkel [Valea Hârtibaciului, Valea Calvei și Regiunea Verzei]','Georg Gerster, Martin Rill'],
+['ART','George Oprescu','Camilian Demetrescu. În apărarea sacrului. Album jurnal','Marilena Rotaru'],
+['ART','Ion Andreescu','Expozițiile personale „Tapiserie” (Suceava) și „De la Pământ la Cer” (București), 2024','Lucia Pușcașu'],
+['ART','Ion Andreescu','Expoziția personală „Anatomii vegetale / Anatomie vegetali” (Veneția), 2024','Atena-Elena Simionescu'],
+['ART','Simion Florea Marian','Identitatea aromânilor din Albania, de la elenizare la dictatura atee, la interculturalism','Elsa Stavro'],
+['ART','Duiliu Marcu','Pavilionul dedicat Designului românesc din cadrul Romanian Design Week, 2024','arh. Attila-Sandor Kim'],
+['MAT','Simion Stoilow','Probabilistic Galois Theory: The square discriminant case','Lior Bary-Soroker, Or Ben-Porath, Vlad-Alexandru Matei','galois'],
+['MAT','Gheorghe Țițeica','Contribuții la studiul varietăților filogenetice (grup de 2 articole)','Rodica-Andreea Dinu','filogenie'],
+['MAT','Gheorghe Lazăr','On some Ringel-Hall polynomials associated to tame indecomposable modules','Csaba-Lehel Szántó, Ștefan-Lucian Șuteu-Szöllösi','hall'],
+['FIZ','Constantin Miculescu','Aprinderea cu laser a amestecurilor combustibile','Oana-Valeria Grigore'],
+['FIZ','Dragomir Hurmuzescu','Proprietăți catalitice ale materialelor perovskitice monocristaline care prezintă ordonare feroică','Alexandru-Cristi Iancu, Adela Nicolaev, Elena-Laura Abramiuc'],
+['FIZ','Ștefan Procopiu','Cercetări în domeniul biosenzorilor unimoleculari cu aplicații în diagnosticul molecular și monitorizarea contaminării cu metale grele','Loredana-Cristina Mereuță','nanopor'],
+['FIZ','Horia Hulubei','Dezvoltări în domeniul cercetărilor de structură nucleară cu radiații gama de mare energie și a obținerii de fascicule de ioni radioactivi exotici','Paul Constantin'],
+['FIZ','Radu Grigorovici','Contribuții la investigarea proceselor electrice în materiale eterogene prin spectroscopie de impedanță','Roxana-Elena Pătru','impedanta'],
+['CH','Costin D. Nenițescu','Polimeri heteroaromatici inteligenți: de la funcționalitate multiplă la aplicații (opto)electronice','Andra-Elena Bejan'],
+['CH','I.G. Murgulescu','Chiral Spiro-Tetrathiafulvalenes: Synthesis, Chiroptical Properties, Conformational Issues and Charge Transfer Complexes','Ionuț-Tudor Moraru'],
+['CH','Cristofor I. Simionescu','Modularea multiscalară a interfețelor, interfazelor și arhitecturilor în materiale polimerice biofuncționale','Mihai-Adrian Brebu'],
+['BIO','Emil Racoviță','Suită de 8 lucrări (2017–2024): mecanismele moleculare ale secreției neconvenționale a proteinelor','Marioara Chirițoiu-Butnaru'],
+['BIO','Nicolae Simionescu','Suită de 7 lucrări (2020–2024): sinteza de nanocărăuși pentru transportul țintit de agenți terapeutici','Geanina Voicu'],
+['BIO','Emanoil Teodorescu','Suită de 10 lucrări (2021–2024): ecologie vegetală și conservarea ecosistemelor','Daniela Claudia Nicolae'],
+['GEO','Grigore Cobălcescu','Evoluția sedimentară a părții estice a Platformei Carbonatice Getice','Cristian-Victor Mircescu'],
+['GEO','Ludovic Mrazec','Past anthropogenic impacts revealed by trace elements in cave guano','Ferenc-Lázár Forray, Oana Alexandra Dumitru, Zachary D. Atlas, Bogdan Petroniu Onac'],
+['GEO','Ludovic Mrazec','Seismic structure of the Eastern European crust and upper mantle from probabilistic ambient noise tomography','Laura Petrescu, Felix Borleanu, Emanuel Kästle, Randell Stephenson, Anica-Otilia Plăcintă, Olekxandr Ivanovich Liashchuk','zgomot'],
+['GEO','Gheorghe Munteanu-Murgoci','Spatiotemporal distribution of magmatism and crustal inheritance within an extensional-rotational environment: an updated geochronology of the Miocene and Quaternary magmatism of the South Apuseni Mountains','Vlad-Victor Ene, Simon Tapster, Daniel James Smith, Cristian Panaiotu, Emilian Roșu, Jon Naden, Marian Munteanu','datare'],
+['GEO','Ștefan Hepites','Investigation of the last two centuries sedimentation dynamics in high-altitude lakes of Southern Carpathians, Romania','Robert-Csaba Begy, Codrin-Fabian Savin, János Korponai, Enikö Magyari, Tibor Kovács','datare'],
+['GEO','Simion Mehedinți','Atlas Geografic General Tactil','Alina Satmari (coord.)','braille'],
+['GEO','Simion Mehedinți','Grup de 7 capitole dedicate glaciației cuaternare din Carpații Românești (seria „European Glacial Landscapes”)','Florina-Minodora Ardelean, Mircea Ardelean, Oana-Maria Berzescu'],
+['TEH','Aurel Vlaicu','Dinamica resurselor de energie regenerabilă din mediul marin în contextul schimbărilor climatice','Liliana-Celia Rusu','val'],
+['TEH','Traian Vuia','Turbomachinery Hydrodynamics','Romeo-Florin Susan-Resiga, Liviu-Eugen Anton, Alexandru-Francisc Baya, Sebastian Muntean, Adrian-Ciprian Stuparu','turbina'],
+['TEH','Anghel Saligny','Comportarea structurilor din oțel sub acțiuni extreme / Behaviour of steel structures under extreme events','Călin Neagu, Roland-Mihai Șenilă'],
+['AGR','Ion Ionescu de la Brad','Contribuția turismului rural la dezvoltarea durabilă a Banatului Montan','Paula-Diana Peev-Otiman'],
+['AGR','Traian Săvulescu','Biologically Active Substances Usable in Food, Pharmaceutical and Agrobiological Fields','Zeno Gârban, Gheorghe Ilia'],
+['AGR','Gheorghe Ionescu-Șișești','From Waste to Value in Circular Economy: Valorizing Grape Pomace Waste through Vermicomposting','Georgiana-Diana Gabur, Carmen Teodosiu, Daniela Fighir, Valeriu V. Cotea, Iulian Gabur','vermi'],
+['AGR','Marin Drăcea','The current view on heavy metal remediation: The relevance of the plant interaction with arbuscular mycorrhizal fungi','Ioana Crișan, Raffaella Balestrini, Chiara Pagliarani'],
+['MED','Iuliu Hațieganu','Cazuri clinice comentate, vol. I–II','Florin Mitu'],
+['MED','Gheorghe Marinescu','Bolile neurodegenerative','Alexandru Vladimir Ciurea (coord.), Sergiu Groppa, Victor Voicu'],
+['MED','Victor Babeș','Tratat de elastografie','Ioan Sporea, Roxana Sirli, Dana-Liana Stoian, Alina Popescu','elasto'],
+['MED','Francisc I. Rainer','Tratat de obstetrică și ginecologie','Gheorghe Peltecu (coord.)'],
+['IT','Grigore Moisil','A Hybrid Group Multi-Criteria Approach Based on SAW, TOPSIS, VIKOR and COPRAS Methods for Complex IoT Selection Problems','Constanța-Zoie Rădulescu, Marius Rădulescu','decizie'],
+['IT','Mihai Drăgănescu','Dezvoltarea unor soluții inovatoare bazate pe Inteligență Artificială și Realități Mixte, cu aplicații directe în educație și formare profesională','Adrian Iftene (autor principal)'],
+['IT','Tudor Tănăsescu','Adaptive Reinforcement Learning-based Control Using Proximal Policy Optimization and Slime Mould Algorithm with Experimental Tower Crane System Validation','Iuliu-Alexandru Zamfirache (autor principal), Radu-Emil Precup, E.M. Petriu','macara'],
+['IT','Gheorghe Cartianu','Analiza inteligentă a datelor. Aplicații în bioinformatică și procesarea limbajului natural','Daniela Gîfu (autor principal)']
+];
+
+/* ===================== FUNCȚII PURE ===================== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('ro-RO',{maximumFractionDigits:d}):'—';
+const sum=a=>a.reduce((s,x)=>s+x,0);
+function gauss(){let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307*Math.random())}
+function rankOf(a,desc){const o=a.map((v,i)=>[v,i]).sort((p,q)=>desc?q[0]-p[0]:p[0]-q[0]);const r=[];o.forEach((p,k)=>r[p[1]]=k+1);return r}
+
+function mcdm(M,w,b){
+  const m=M.length,n=w.length,sw=sum(w)||1;w=w.map(x=>x/sw);
+  const mx=[],mn=[],nr=[],sm=[];
+  for(let j=0;j<n;j++){const c=M.map(r=>r[j]);mx[j]=Math.max(...c);mn[j]=Math.min(...c);nr[j]=Math.hypot(...c)||1;sm[j]=sum(c)||1}
+  const saw=[],top=[],S=[],R=[],cp=[],cm=[];
+  for(let i=0;i<m;i++){
+    let s=0,dp=0,dm=0,Si=0,Ri=0,p=0,q=0;
+    for(let j=0;j<n;j++){
+      const x=M[i][j];
+      s+=w[j]*(b[j]?(mx[j]?x/mx[j]:0):(x===0?1:mn[j]/x));
+      const v=w[j]*x/nr[j],vb=w[j]*(b[j]?mx[j]:mn[j])/nr[j],vw=w[j]*(b[j]?mn[j]:mx[j])/nr[j];
+      dp+=(v-vb)**2;dm+=(v-vw)**2;
+      const best=b[j]?mx[j]:mn[j],worst=b[j]?mn[j]:mx[j];
+      const t=best===worst?0:w[j]*(best-x)/(best-worst);Si+=t;Ri=Math.max(Ri,t);
+      const d=w[j]*x/sm[j];if(b[j])p+=d;else q+=d;
+    }
+    saw[i]=s;dp=Math.sqrt(dp);dm=Math.sqrt(dm);top[i]=(dp+dm)?dm/(dp+dm):0;S[i]=Si;R[i]=Ri;cp[i]=p;cm[i]=q;
+  }
+  const s0=Math.min(...S),s1=Math.max(...S),r0=Math.min(...R),r1=Math.max(...R);
+  const vik=S.map((s,i)=>.5*(s1>s0?(s-s0)/(s1-s0):0)+.5*(r1>r0?(R[i]-r0)/(r1-r0):0));
+  let cop=cp.slice();
+  if(b.some(x=>!x)){const c2=cm.map(x=>x||1e-12),tot=sum(c2),inv=sum(c2.map(x=>1/x));cop=cp.map((p,i)=>p+tot/(c2[i]*inv))}
+  const rk=[rankOf(saw,1),rankOf(top,1),rankOf(vik,0),rankOf(cop,1)];
+  const mean=saw.map((_,i)=>(rk[0][i]+rk[1][i]+rk[2][i]+rk[3][i])/4);
+  return{saw,top,vik,cop,rk,mean};
+}
+
+function detB(M){const n=M.length;M=M.map(r=>r.slice());let sg=1n,prev=1n;
+  for(let k=0;k<n-1;k++){
+    if(M[k][k]===0n){let s=-1;for(let i=k+1;i<n;i++)if(M[i][k]!==0n){s=i;break}if(s<0)return 0n;const t=M[k];M[k]=M[s];M[s]=t;sg=-sg}
+    for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++)M[i][j]=(M[i][j]*M[k][k]-M[i][k]*M[k][j])/prev;
+    prev=M[k][k]}
+  return sg*M[n-1][n-1]}
+function disc(f){ // f: coeficienți BigInt, de la gradul cel mai mare, polinom monic
+  const n=f.length-1,fp=f.slice(0,n).map((c,i)=>c*BigInt(n-i)),N=2*n-1,M=[];
+  for(let i=0;i<n-1;i++){const r=Array(N).fill(0n);f.forEach((c,j)=>r[i+j]=c);M.push(r)}
+  for(let i=0;i<n;i++){const r=Array(N).fill(0n);fp.forEach((c,j)=>r[i+j]=c);M.push(r)}
+  const d=detB(M);return (n*(n-1)/2)%2?-d:d}
+function isSq(x){if(x<0n)return false;if(x<2n)return true;let r=BigInt(Math.floor(Math.sqrt(Number(x))));while(r*r>x)r--;while((r+1n)*(r+1n)<=x)r++;return r*r===x}
+
+function gbin(n,k){const memo={};const f=(n,k)=>{if(k<0||k>n)return[0n];if(k===0||k===n)return[1n];const key=n+','+k;if(memo[key])return memo[key];
+  const a=f(n-1,k-1),b=f(n-1,k),r=Array(Math.max(a.length,b.length+k)).fill(0n);a.forEach((v,i)=>r[i]+=v);b.forEach((v,i)=>r[i+k]+=v);return memo[key]=r};return f(n,k)}
+
+function upgma(names,D){
+  let cl=names.map((n,i)=>({id:i,n,h:0,s:1}));const d=new Map(),key=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+  for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++)d.set(key(i,j),D[i][j]);
+  let nid=names.length;
+  while(cl.length>1){let best=Infinity,bi=0,bj=1;
+    for(let i=0;i<cl.length;i++)for(let j=i+1;j<cl.length;j++){const v=d.get(key(cl[i].id,cl[j].id));if(v<best){best=v;bi=i;bj=j}}
+    const a=cl[bi],b=cl[bj],c={id:nid++,h:best/2,s:a.s+b.s,ch:[a,b]};
+    cl=cl.filter(x=>x!==a&&x!==b);
+    cl.forEach(x=>d.set(key(x.id,c.id),(d.get(key(x.id,a.id))*a.s+d.get(key(x.id,b.id))*b.s)/c.s));
+    cl.push(c)}
+  return cl[0]}
+const newick=(t,ph)=>t.ch?'('+t.ch.map(c=>newick(c,t.h)).join(',')+')'+(ph==null?';':':'+(ph-t.h).toFixed(4)):t.n.replace(/[^\wăâîșțĂÂÎȘȚ]/g,'_')+':'+(ph-t.h).toFixed(4);
+
+function craneSim(g,L,rec){ // g=[kp,kd,kt,kw]; întoarce costul ITAE al poziției sarcinii
+  let x=0,v=0,th=0,om=0,J=0;const dt=.02,tr=rec?[]:null;
+  for(let k=0;k<500;k++){const t=k*dt;
+    let u=g[0]*(1-x)-g[1]*v+g[2]*th+g[3]*om;u=Math.max(-2,Math.min(2,u));
+    const al=-(9.81*Math.sin(th)+u*Math.cos(th))/L;
+    v+=u*dt;x+=v*dt;om+=al*dt;th+=om*dt;
+    const pay=x+L*Math.sin(th);J+=t*Math.abs(1-pay)*dt+.002*u*u*dt;
+    if(!Number.isFinite(J)||Math.abs(th)>1.5)return rec?{J:1e9,tr}:1e9;
+    if(tr)tr.push([t,pay,th*57.2958])}
+  return rec?{J,tr}:J}
+function sma(cost,lo,hi,N=24,T=50){ // Slime Mould Algorithm (Li și colab., 2020), minimizare
+  const D=lo.length,rnd=j=>lo[j]+Math.random()*(hi[j]-lo[j]);
+  let X=Array.from({length:N},()=>lo.map((_,j)=>rnd(j))),best=null,bestF=Infinity;const hist=[];
+  for(let t=1;t<=T;t++){
+    const F=X.map(cost),ord=F.map((f,i)=>i).sort((a,b)=>F[a]-F[b]);
+    const bF=F[ord[0]],wF=F[ord[N-1]];
+    if(bF<bestF){bestF=bF;best=X[ord[0]].slice()}hist.push([t,bestF]);
+    const Wt=[];ord.forEach((i,k)=>{const q=Math.log10((F[i]-bF)/((wF-bF)||1e-12)+1);Wt[i]=lo.map(()=>k<N/2?1+Math.random()*q:1-Math.random()*q)});
+    const a=Math.atanh(1-t/(T+1)),bb=1-t/T;
+    X=X.map((x,i)=>{if(Math.random()<.03)return lo.map((_,j)=>rnd(j));
+      const p=Math.tanh(Math.abs(F[i]-bestF)),A=X[Math.floor(Math.random()*N)],B=X[Math.floor(Math.random()*N)];
+      return x.map((xj,j)=>{const vb=(2*Math.random()-1)*a,vc=(2*Math.random()-1)*bb;
+        const y=Math.random()<p?best[j]+vb*(Wt[i][j]*A[j]-B[j]):vc*xj;return Math.max(lo[j],Math.min(hi[j],y))})});
+  }
+  return{best,bestF,hist}}
+
+const CYR={a:'а','ă':'ъ','â':'ѫ','î':'ѫ',b:'б',d:'д',e:'е',f:'ф',h:'х',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'к',r:'р',s:'с','ș':'ш','ş':'ш',t:'т','ț':'ц','ţ':'ц',u:'у',v:'в',w:'в',x:'кс',y:'и',z:'з'};
+function chir(s){let o='';for(let i=0;i<s.length;i++){const c=s[i],lo=c.toLowerCase(),n=(s[i+1]||'').toLowerCase(),n2=(s[i+2]||'').toLowerCase(),fr=x=>x==='e'||x==='i';let r;
+  if(lo==='c'||lo==='g'){const hard=lo==='c'?'к':'г',soft=lo==='c'?'ч':'џ';if(n==='h'&&fr(n2)){r=hard;i++}else r=fr(n)?soft:hard}
+  else r=CYR[lo]??c;
+  o+=c!==lo?r.toUpperCase():r}return o}
+
+const BD={a:'1',b:'12',c:'14',d:'145',e:'15',f:'124',g:'1245',h:'125',i:'24',j:'245',k:'13',l:'123',m:'134',n:'1345',o:'135',p:'1234',q:'12345',r:'1235',s:'234',t:'2345',u:'136',v:'1236',w:'2456',x:'1346',y:'13456',z:'1356','ă':'16','â':'126','î':'146','ș':'156','ş':'156','ț':'246','ţ':'246',',':'2',';':'23',':':'25','.':'256','?':'26','!':'235','-':'36',' ':''};
+const cell=d=>String.fromCharCode(0x2800+[...d].reduce((s,x)=>s|1<<(x-1),0));
+function braille(s){let o='',num=false;for(const ch of s.toLowerCase()){
+  if(/\d/.test(ch)){if(!num){o+=cell('3456');num=true}o+=cell(BD['jabcdefghi'[+ch]]);continue}
+  num=false;if(ch==='\n'){o+='\n';continue}o+=ch in BD?cell(BD[ch]):ch}return o}
+
+const EPI={'L D D D':'locus datus decreto decurionum','V S L M':'votum solvit libens merito','S T T L':'sit tibi terra levis','I O M':'Iovi Optimo Maximo','H S E':'hic situs est','H F C':'heres faciendum curavit','LEG AVG':'legatus Augusti','PR PR':'pro praetore','PRO SAL':'pro salute','EX V':'ex voto','D M':'Dis Manibus','B M':'bene merenti','F C':'faciendum curavit','P F':'Pia Fidelis','D D':'decreto decurionum',
+VIX:'vixit',ANN:'annos',AN:'annos',MIL:'miles',VET:'veteranus',LEG:'legionis',GEM:'Geminae',COH:'cohortis',AVG:'Augustus',IMP:'Imperator',CAES:'Caesar',COS:'consul',DEC:'decurio',COL:'coloniae',MVN:'municipii',APVL:'Apulensis',STIP:'stipendiorum',CONI:'coniugi',LIB:'libertus',AVR:'Aurelius',VLP:'Ulpius',AEL:'Aelius',TRIB:'tribunus',PRAEF:'praefectus',DAC:'Daciae',SAC:'sacrum',P:'posuit',F:'filius',M:'Marcus',C:'Gaius',L:'Lucius',T:'Titus',Q:'Quintus'};
+function roman(s){if(!/^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s)||!s)return null;const v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let t=0;for(let i=0;i<s.length;i++){const a=v[s[i]],b=v[s[i+1]]||0;t+=a<b?-a:a}return t}
+function epi(line){const tk=line.toUpperCase().replace(/[·.•]/g,' ').split(/\s+/).filter(Boolean),o=[];
+  for(let i=0;i<tk.length;){let hit=false;
+    for(let L=4;L>=1&&!hit;L--){const k=tk.slice(i,i+L).join(' ');if(L<=tk.length-i&&EPI[k]){o.push(EPI[k]);i+=L;hit=true}}
+    if(hit)continue;const r=roman(tk[i]);o.push(r?tk[i]+' ('+r+')':tk[i][0]+tk[i].slice(1).toLowerCase());i++}
+  return o.join(' ')}
+
+/* ===================== V2: TOATE LUCRĂRILE, DE LA SIMPLU LA COMPLEX ===================== */
+const EXTRA=[['Pravila de la Govora','valeat'],['Biolingv','zipf'],['Silex','proza'],['Ciulei','cronologie'],['Voiculescu','cronologie'],['Mintea de cristal','vers'],['barbari','vers'],['Teatru românesc','scena'],['olăriei','ceramica'],['Greeks, Romans','monede'],['Crișana','calendar'],['économie','inegalitate'],['Euro-liantul','convergenta'],['populismului','discurs'],['Venituri și protecție','inegalitate'],['Procedura penală','termene'],['Contractele','clauze'],['Autoritatea părintească','program'],['Surrogacy','dezbatere'],['Democratizare','paritate'],['Coridaleu','greaca'],['Aesthetics of Weather','vreme'],['Colonizările','populatie'],['O viață sub spectrul','cronologie'],['Singing Dialogue','scari'],['Sylvester','calendar'],['Coriștii','cor'],['Incursiuni muzicale','scari'],['Drumul emigrării','drum'],['Harbachtal','aerofoto'],['Camilian','culoare'],['Tapiserie','tesatura'],['Anatomii vegetale','filotaxie'],['aromânilor','vitalitate'],['Pavilionul','proportii'],['Aprinderea cu laser','laser'],['perovskitice','perovskit'],['structură nucleară','nucleu'],['Polimeri heteroaromatici','banda'],['Chiral Spiro','chiral'],['interfețelor','udare'],['secreției','proteina'],['nanocărăuși','nano'],['ecologie vegetală','biodiv'],['Platformei Carbonatice','carbonat'],['cave guano','imbogatire'],['glaciației','ghetar'],['din oțel','otel'],['turismului rural','pensiune'],['Biologically Active','doza'],['heavy metal remediation','fito'],['Cazuri clinice','indici'],['neurodegenerative','reactie'],['obstetrică','sarcina'],['Realități Mixte','tutor'],['Analiza inteligentă','aliniere']];
+EXTRA.forEach(([k,id])=>{const w=W.find(w=>w[2].includes(k));if(w)w[4]=id});
+const LVN=['','Conversii','Calcule','Analiză de text și date','Modele și grafice','Simulări și algoritmi'];
+const LV={elasto:1,monede:1,valeat:1,greaca:1,chirilice:1,braille:1,banda:1,drum:1,proportii:1,paritate:1,doza:1,udare:1,chiral:1,carbonat:1,
+val:2,turbina:2,vermi:2,bayes:2,datare:2,ceramica:2,calendar:2,convergenta:2,termene:2,program:2,vreme:2,aerofoto:2,laser:2,perovskit:2,nucleu:2,nano:2,imbogatire:2,ghetar:2,otel:2,pensiune:2,fito:2,indici:2,sarcina:2,credit:2,vitalitate:2,
+inscriptii:3,zipf:3,proza:3,cronologie:3,vers:3,scena:3,inegalitate:3,discurs:3,clauze:3,dezbatere:3,proteina:3,biodiv:3,aliniere:3,filogenie:3,hall:3,clasa:3,
+datorie:4,populatie:4,impedanta:4,culoare:4,tesatura:4,filotaxie:4,scari:4,cor:4,decizie:4,galois:4,
+nanopor:5,zgomot:5,reactie:5,tutor:5,macara:5};
+const fl=Math.floor,LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'],dstr=a=>a[2]+' '+LUNI[a[1]-1]+' '+a[0];
+function cyrNum(n){const U=['','а','в','г','д','е','ѕ','з','и','ѳ'],Z=['','і','к','л','м','н','ѯ','о','п','ч'],S=['','р','с','т','у','ф','х','ѱ','ѡ','ц'];let o='';const th=fl(n/1000);n%=1000;if(th)o+='҂'+U[th];o+=S[fl(n/100)];const t=fl(n/10)%10,u=n%10;return o+(t===1?U[u]+Z[1]:Z[t]+U[u])}
+function g2jdn(y,m,d){const a=fl((14-m)/12),y2=y+4800-a,m2=m+12*a-3;return d+fl((153*m2+2)/5)+365*y2+fl(y2/4)-fl(y2/100)+fl(y2/400)-32045}
+function j2jdn(y,m,d){const a=fl((14-m)/12),y2=y+4800-a,m2=m+12*a-3;return d+fl((153*m2+2)/5)+365*y2+fl(y2/4)-32083}
+function jdn2g(J){const a=J+32044,b=fl((4*a+3)/146097),c=a-fl(146097*b/4),d=fl((4*c+3)/1461),e=c-fl(1461*d/4),m=fl((5*e+2)/153);return[100*b+d-4800+fl(m/10),m+3-12*fl(m/10),e-fl((153*m+2)/5)+1]}
+function jdn2j(J){const c=J+32082,d=fl((4*c+3)/1461),e=c-fl(1461*d/4),m=fl((5*e+2)/153);return[d-4800+fl(m/10),m+3-12*fl(m/10),e-fl((153*m+2)/5)+1]}
+function easterO(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7;return jdn2g(j2jdn(y,fl((d+e+114)/31),(d+e+114)%31+1))}
+function easterW(y){const a=y%19,b=fl(y/100),c=y%100,d=fl(b/4),e=b%4,f=fl((b+8)/25),g=fl((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=fl(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=fl((a+11*h+22*l)/451);return[y,fl((h+l-7*m+114)/31),(h+l-7*m+114)%31+1]}
+function gini(a){a=a.slice().sort((p,q)=>p-q);const n=a.length,s=sum(a);if(!n||!s)return 0;return 2*sum(a.map((x,i)=>(i+1)*x))/(n*s)-(n+1)/n}
+const median=a=>{a=a.slice().sort((p,q)=>p-q);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
+function nw(a,b){const n=a.length,m=b.length,D=Array.from({length:n+1},(_,i)=>Array(m+1).fill(0));for(let i=0;i<=n;i++)D[i][0]=-i;for(let j=0;j<=m;j++)D[0][j]=-j;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.max(D[i-1][j-1]+(a[i-1]===b[j-1]?1:-1),D[i-1][j]-1,D[i][j-1]-1);
+  let i=n,j=m,x='',y='',z='';while(i>0||j>0){if(i>0&&j>0&&D[i][j]===D[i-1][j-1]+(a[i-1]===b[j-1]?1:-1)){x=a[i-1]+x;y=b[j-1]+y;z=(a[i-1]===b[j-1]?'|':'·')+z;i--;j--}else if(i>0&&D[i][j]===D[i-1][j]-1){x=a[i-1]+x;y='-'+y;z=' '+z;i--}else{x='-'+x;y=b[j-1]+y;z=' '+z;j--}}
+  return{x,y,z,score:D[n][m],id:[...z].filter(c=>c==='|').length/(z.length||1)}}
+const syl=s=>(s.toLowerCase().match(/[aeiouăâîy]+/g)||[]).length;
+function semf(Z,A){const N=A-Z,d=A%2?0:(Z%2||N%2?-1:1)*11.18/Math.sqrt(A);return 15.75*A-17.8*A**(2/3)-.711*Z*(Z-1)/A**(1/3)-23.7*(A-2*Z)**2/A+d}
+const KY=[[20,1],[400,1],[500,.78],[600,.47],[700,.23],[800,.11],[900,.06],[1000,.04],[1100,.02],[1200,0]];
+function ky(T){if(T<=20)return 1;for(let i=1;i<KY.length;i++)if(T<=KY[i][0]){const[a,p]=KY[i-1],[b,q]=KY[i];return p+(q-p)*(T-a)/(b-a)}return 0}
+function kyInv(k){if(k>=1)return 400;for(let i=1;i<KY.length;i++)if(k>=KY[i][1]){const[a,p]=KY[i-1],[b,q]=KY[i];return a+(b-a)*(p-k)/(p-q)}return 1200}
+const KD={A:1.8,R:-4.5,N:-3.5,D:-3.5,C:2.5,Q:-3.5,E:-3.5,G:-.4,H:-3.2,I:4.5,L:3.8,K:-3.9,M:1.9,F:2.8,P:-1.6,S:-.8,T:-.7,W:-.9,Y:-1.3,V:4.2};
+const AAM={A:71.08,R:156.19,N:114.1,D:115.09,C:103.14,E:129.12,Q:128.13,G:57.05,H:137.14,I:113.16,L:113.16,K:128.17,M:131.19,F:147.18,P:97.12,S:87.08,T:101.1,W:186.21,Y:163.18,V:99.13};
+/* PPO-clip minimal: politică gaussiană liniară în stare, bază de referință = media pe lot la fiecare pas */
+function craneRoll(w,L,sig){let x=0,v=0,th=0,om=0;const dt=.02,S=[],A=[],R=[];
+  for(let k=0;k<400;k++){const s=[1-x,-v,th,om],a=w[0]*s[0]+w[1]*s[1]+w[2]*s[2]+w[3]*s[3]+sig*gauss(),u=Math.max(-2,Math.min(2,a)),al=-(9.81*Math.sin(th)+u*Math.cos(th))/L;
+    v+=u*dt;x+=v*dt;om+=al*dt;th+=om*dt;S.push(s);A.push(a);R.push(-(k*dt)*Math.abs(1-(x+L*Math.sin(th)))*dt-.002*u*u*dt);
+    if(Math.abs(th)>1.5){R[R.length-1]-=50;break}}
+  return{S,A,R}}
+function ppo(w0,L,iters=40,N=16){let w=w0.slice(),best=w.slice(),bestJ=craneSim(w,L);const sig=.4,clip=.2,hist=[[0,bestJ]],dot=(w,s)=>w[0]*s[0]+w[1]*s[1]+w[2]*s[2]+w[3]*s[3];
+  for(let it=0;it<iters;it++){const eps=[],base=Array(400).fill(0),cnt=Array(400).fill(0);
+    for(let n=0;n<N;n++){const e=craneRoll(w,L,sig);let g=0;e.G=[];for(let t=e.R.length-1;t>=0;t--){g+=e.R[t];e.G[t]=g}e.G.forEach((g,t)=>{base[t]+=g;cnt[t]++});e.mu0=e.S.map(s=>dot(w,s));eps.push(e)}
+    const all=[];eps.forEach(e=>{e.Ad=e.G.map((g,t)=>g-base[t]/cnt[t]);all.push(...e.Ad)});
+    const m=sum(all)/all.length,sd=Math.sqrt(sum(all.map(x=>(x-m)**2))/all.length)||1;
+    for(let ep=0;ep<4;ep++){const g=[0,0,0,0];
+      eps.forEach(e=>e.S.forEach((s,t)=>{const mu=dot(w,s),a=e.A[t],r=Math.exp(((a-e.mu0[t])**2-(a-mu)**2)/(2*sig*sig)),ad=(e.Ad[t]-m)/sd;
+        if((ad>0&&r>1+clip)||(ad<0&&r<1-clip))return;const c=r*ad*(a-mu)/(sig*sig);for(let j=0;j<4;j++)g[j]+=c*s[j]}));
+      const nr=Math.hypot(...g)||1,lr=.01+.09*(1-it/iters);for(let j=0;j<4;j++)w[j]+=lr*g[j]/nr}
+    const J=craneSim(w,L);hist.push([it+1,J]);if(J<bestJ){bestJ=J;best=w.slice()}}
+  return{w:best,J:bestJ,hist}}
+
+if(typeof document!=='undefined'){
+/* ===================== INTERFAȚĂ ===================== */
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+let uid=0;
+const CUR={id:'',forms:[],texts:[],plot:null};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+function form(host,fields,compute,o={}){
+  const st={},f=el('div','form'),key='lauri-v-'+CUR.id+'-f'+CUR.forms.length,saved=ld(key)||{},inputs={};
+  fields.forEach(([k,label,def,step])=>{const isD=typeof def==='string';st[k]=(k in saved&&typeof saved[k]===typeof def&&(isD||Number.isFinite(saved[k])))?saved[k]:def;
+    const lk=LINKS[CUR.id+'-f'+CUR.forms.length+'-'+k];let lkn='';if(lk&&!isD&&byId[lk]){const v=evalTool(lk);if(Number.isFinite(v)){st[k]=v;lkn=' ⟵ '+esc(byId[lk].n)}}
+    const l=el('label',null,'<span>'+label+lkn+'</span>'),i=el('input');i.type=isD?'date':'number';i.value=st[k];if(!isD)i.step=step||'any';i.id='f'+(++uid);l.htmlFor=i.id;inputs[k]=i;
+    i.addEventListener('input',()=>{st[k]=isD?i.value:parseFloat(i.value);sv(key,st);run()});l.appendChild(i);f.appendChild(l)});
+  host.appendChild(f);
+  if(o.button){const b=el('button','btn',o.button);b.type='button';b.onclick=run;const r=el('div','row');r.appendChild(b);host.appendChild(r)}
+  let cv=null;if(o.canvas){cv=el('canvas');cv.width=640;cv.height=o.canvas;host.appendChild(cv)}
+  const out=el('div','out');host.appendChild(out);
+  const rec={fields,st,compute,cv,inputs,out,key,heavy:!!o.button,html:'',run};
+  function run(){try{const r=compute(st,cv);if(r!=null){out.innerHTML=r;rec.html=r;if(CUR.forms[0]===rec&&evalTool.d===0){const v=num(r);if(Number.isFinite(v))sv('lauri-res-'+CUR.id,v)}}}catch(e){out.textContent='Verifică valorile introduse: '+e.message;rec.html=''}}
+  CUR.forms.push(rec);run();return{st,run}}
+function plot(cv,series,o={}){CUR.plot=series[0].pts;
+  const c=cv.getContext('2d'),Wd=cv.width,H=cv.height,pl=52,pb=26,pt=10,pr=10,cs=getComputedStyle(document.documentElement);
+  const tok=n=>cs.getPropertyValue(n).trim(),cols=[tok('--acc'),tok('--acc2'),tok('--bad')];
+  c.clearRect(0,0,Wd,H);let xs=[],ys=[];series.forEach(s=>s.pts.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));
+  let x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs),y0=o.y0??Math.min(...ys),y1=o.y1??Math.max(...ys);
+  if(x1<=x0)x1=x0+1;if(y1<=y0)y1=y0+1;
+  const X=x=>pl+(x-x0)/(x1-x0)*(Wd-pl-pr),Y=y=>H-pb-(y-y0)/(y1-y0)*(H-pb-pt);
+  c.strokeStyle=tok('--line');c.lineWidth=1;c.strokeRect(pl,pt,Wd-pl-pr,H-pb-pt);
+  c.fillStyle=tok('--mut');c.font='12px system-ui,sans-serif';
+  c.textAlign='right';c.fillText(fmt(y1,2),pl-5,pt+10);c.fillText(fmt(y0,2),pl-5,H-pb);
+  c.textAlign='left';c.fillText(fmt(x0,2),pl,H-8);c.textAlign='right';c.fillText(fmt(x1,2),Wd-pr,H-8);
+  c.textAlign='center';if(o.xl)c.fillText(o.xl,(pl+Wd-pr)/2,H-8);
+  if(o.yl){c.save();c.translate(13,(H-pb+pt)/2);c.rotate(-Math.PI/2);c.fillText(o.yl,0,0);c.restore()}
+  series.forEach((s,k)=>{c.strokeStyle=cols[k%3];c.lineWidth=s.w||2;c.beginPath();s.pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke();
+    if(s.name){c.fillStyle=cols[k%3];c.textAlign='left';c.fillText('— '+s.name,pl+8,pt+14+k*15)}})}
+function text(host,label,def,fn,cls,fields){const id='t'+(++uid),w=el('div','fld','<label for="'+id+'">'+label+'</label>'),t=el('textarea'),st={},key='lauri-v-'+CUR.id+'-t'+CUR.texts.length,old=ld(key);t.id=id;t.value=typeof old==='string'?old:def;w.appendChild(t);host.appendChild(w);
+  const out=el('div',cls||'mono'),run=()=>{try{fn(t.value,out,st)}catch(e){out.textContent='Verifică textul: '+e.message}};
+  if(fields){const f=el('div','form');fields.forEach(([k,lb,d])=>{st[k]=d;const l=el('label',null,'<span>'+lb+'</span>'),i=el('input');i.type='number';i.value=d;i.step='any';i.id='f'+(++uid);l.htmlFor=i.id;i.addEventListener('input',()=>{st[k]=parseFloat(i.value);run()});l.appendChild(i);f.appendChild(l)});host.appendChild(f)}
+  CUR.texts.push({el:t,out});host.appendChild(out);t.addEventListener('input',()=>{sv(key,t.value);run()});run()}
+
+/* ===================== LABORATOARE ===================== */
+const LABS=[
+{id:'decizie',n:'Decizie',t:'Alege corect între variante, cu patru metode',d:'Compară orice variante după mai multe criterii. Completează tabelul cu datele tale; aplicația ordonează variantele prin SAW, TOPSIS, VIKOR și COPRAS și face media rangurilor.',note:'Datele inițiale sunt un exemplu inventat: alegerea unei surse de energie pentru o comună.',fn(h){
+  const S={a:['Fotovoltaic','Eolian','Biogaz','Microhidro'],c:[{n:'Cost (mii €)',w:3,b:0},{n:'Energie (MWh/an)',w:4,b:1},{n:'CO₂ evitat (t/an)',w:2,b:1},{n:'Întreținere (1–10)',w:1,b:0}],M:[[420,610,95,3],[560,720,110,5],[380,450,140,7],[640,680,105,4]]};
+  const bar=el('div','row'),tw=el('div','scroll'),res=el('div','out');
+  [['+ variantă',()=>{S.a.push('Varianta '+(S.a.length+1));S.M.push(S.c.map(()=>1))}],['− variantă',()=>{if(S.a.length>2){S.a.pop();S.M.pop()}}],['+ criteriu',()=>{S.c.push({n:'Criteriu '+(S.c.length+1),w:1,b:1});S.M.forEach(r=>r.push(1))}],['− criteriu',()=>{if(S.c.length>1){S.c.pop();S.M.forEach(r=>r.pop())}}]]
+    .forEach(([t,f])=>{const b=el('button','btn sec',t);b.type='button';b.onclick=()=>{f();draw()};bar.appendChild(b)});
+  h.append(bar,tw,res);
+  function draw(){let s='<table><tr><th>Criteriu</th>'+S.c.map((c,j)=>`<th><input aria-label="Nume criteriu ${j+1}" data-k="n" data-j="${j}" value="${esc(c.n)}"></th>`).join('')+'</tr>';
+    s+='<tr><th>Pondere</th>'+S.c.map((c,j)=>`<td><input aria-label="Pondere ${j+1}" type="number" min="0" step="any" data-k="w" data-j="${j}" value="${c.w}"></td>`).join('')+'</tr>';
+    s+='<tr><th>Sens</th>'+S.c.map((c,j)=>`<td><select aria-label="Sens ${j+1}" data-k="b" data-j="${j}"><option value="1"${c.b?' selected':''}>mai mare = mai bine</option><option value="0"${c.b?'':' selected'}>mai mic = mai bine</option></select></td>`).join('')+'</tr>';
+    S.a.forEach((a,i)=>{s+=`<tr><td><input aria-label="Nume variantă ${i+1}" data-k="a" data-i="${i}" value="${esc(a)}"></td>`+S.c.map((c,j)=>`<td><input aria-label="${esc(a)}, ${esc(c.n)}" type="number" step="any" data-k="m" data-i="${i}" data-j="${j}" value="${S.M[i][j]}"></td>`).join('')+'</tr>'});
+    tw.innerHTML=s+'</table>';calc()}
+  function calc(){const r=mcdm(S.M.map(x=>x.map(v=>+v||0)),S.c.map(c=>Math.max(0,+c.w||0)),S.c.map(c=>c.b));const o=rankOf(r.mean,0),w=o.indexOf(1);
+    let s=`<div>Recomandare: <span class="big">${esc(S.a[w])}</span></div><div class="scroll"><table><tr><th>Variantă</th><th>SAW</th><th>TOPSIS</th><th>VIKOR Q</th><th>COPRAS</th><th>Ranguri</th><th>Rang mediu</th></tr>`;
+    S.a.map((a,i)=>i).sort((p,q)=>r.mean[p]-r.mean[q]).forEach(i=>{s+=`<tr${i===w?' class="win"':''}><td>${esc(S.a[i])}</td><td>${fmt(r.saw[i],3)}</td><td>${fmt(r.top[i],3)}</td><td>${fmt(r.vik[i],3)}</td><td>${fmt(r.cop[i],3)}</td><td>${r.rk.map(k=>k[i]).join(' · ')}</td><td>${fmt(r.mean[i],2)}</td></tr>`});
+    res.innerHTML=s+'</table></div><p class="mut">La VIKOR scorul mai mic e mai bun; la celelalte, cel mai mare. Dacă metodele dau ranguri diferite, decizia e sensibilă la metodă și merită revăzute ponderile.</p>';myc.value='P1.'+enc(S.c.map(c=>+c.w||0))}
+  const on=e=>{const t=e.target,d=t.dataset;if(!d.k)return;if(d.k==='a')S.a[d.i]=t.value;else if(d.k==='n')S.c[d.j].n=t.value;else if(d.k==='w')S.c[d.j].w=+t.value;else if(d.k==='b')S.c[d.j].b=+t.value;else S.M[d.i][d.j]=+t.value;calc()};
+  tw.addEventListener('input',on);tw.addEventListener('change',on);
+  const gp=el('div','out'),myc=area('',1),gin=area(''),gout=el('div','out'),gr=el('div','row');myc.style.minHeight='44px';gin.style.minHeight='70px';gin.placeholder='P1.…';
+  gp.append(el('h3',null,'Decizie în grup'),el('p','mut','Fiecare membru își pune ponderile în tabelul de mai sus și trimite codul lui. Lipește aici codurile tuturor, câte unul pe rând.'),lab('Codul ponderilor tale',myc),lab('Codurile grupului',gin),gr,gout);
+  btn(gr,'Arată harta dezacordului',()=>{try{const ws=gin.value.split(/\s+/).filter(Boolean).map(c=>dec(c.replace(/^P1\./,'')));if(ws.length<2)throw Error('lipește cel puțin două coduri');
+    ws.forEach((w,i)=>{if(!Array.isArray(w)||w.length!==S.c.length)throw Error('codul '+(i+1)+' nu are '+S.c.length+' ponderi, câte criterii are tabelul')});
+    const M=S.M.map(x=>x.map(v=>+v||0)),b=S.c.map(c=>c.b),nw=ws.map(w=>{const t=sum(w.map(x=>Math.max(0,+x||0)))||1;return w.map(x=>100*Math.max(0,+x||0)/t)}),cnt={};
+    ws.forEach(w=>{const r=mcdm(M,w.map(x=>Math.max(0,+x||0)),b),i=r.mean.indexOf(Math.min(...r.mean));cnt[i]=(cnt[i]||0)+1});
+    const rows=S.c.map((c,j)=>{const col=nw.map(w=>w[j]);return[esc(c.n),Math.min(...col),Math.max(...col)]}).sort((p,q)=>(q[2]-q[1])-(p[2]-p[1]));
+    gout.innerHTML=`<div>Grupul se desparte cel mai mult la: <span class="big">${rows[0][0]}</span></div>`+tbl(['Criteriu','Pondere minimă','Pondere maximă','Distanță'],rows.map(r=>[r[0],fmt(r[1],0)+' %',fmt(r[2],0)+' %',fmt(r[2]-r[1],0)+' pp']))+`<div>${Object.keys(cnt).length>1?'<span class="no">Dezacordul schimbă câștigătorul:</span> ':'<span class="ok">Dezacordul nu schimbă câștigătorul:</span> '}${Object.entries(cnt).map(([i,n])=>esc(S.a[i])+' pentru '+n+' din '+ws.length).join(', ')}.</div>`}catch(e){gout.textContent='Harta nu a putut fi făcută: '+(e.message||'un cod nu poate fi citit')+'.'}},'btn');
+  const br=el('div','row'),bo=el('div','out');gp.append(el('h3',null,'Proba oarbă a metodelor'),el('p','mut','Aplicația trage ponderi la întâmplare pentru tabelul tău și îți arată clasamentele metodelor, fără nume. Alege-l pe cel care ți se pare drept.'),br,bo);
+  btn(br,'Probă nouă',()=>{const M=S.M.map(x=>x.map(v=>+v||0)),r=mcdm(M,S.c.map(()=>.2+Math.random()),S.c.map(c=>c.b)),NM=['SAW','TOPSIS','VIKOR','COPRAS'],g={};
+    r.rk.forEach((rk,m)=>{const key=rk.map((p,i)=>[p,i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('>');(g[key]=g[key]||[]).push(NM[m])});const ks=Object.keys(g).sort(()=>Math.random()-.5);bo.innerHTML='';
+    if(ks.length<2){bo.textContent='La aceste ponderi toate cele patru metode dau același clasament. Apasă din nou „Probă nouă”.';return}
+    ks.forEach(k=>btn(bo,k.split('>').map(i=>esc(S.a[i])).join(' › '),()=>{const T=ld('lauri-orb')||{};g[k].forEach(m=>T[m]=(T[m]||0)+1);sv('lauri-orb',T);
+      bo.innerHTML=`<div>Ai ales clasamentul dat de: <span class="big">${g[k].join(', ')}</span></div>`+tbl(['Metodă','De câte ori ai ales-o'],NM.map(m=>[m,T[m]||0]))+'<p class="mut">Când două metode dau același clasament, alegerea se numără la amândouă.</p>'},'btn sec'))},'btn');
+  h.appendChild(gp);draw()}},
+
+{id:'galois',n:'Galois',t:'Cât de rar e un discriminant pătrat perfect',d:'Generează polinoame monice cu coeficienți întregi aleși la întâmplare din [−H, H] și numără câte au discriminantul pătrat perfect nenul, adică grupul Galois inclus în grupul altern Aₙ.',note:'Experiment numeric exact (aritmetică BigInt). Lucrarea premiată demonstrează margini teoretice; aici doar le vezi fenomenul.',fn(h){
+  form(h,[['n','Gradul n (2–7)',4,1],['H','Înălțimea H',10,1],['N','Polinoame per rând',2000,100]],s=>{
+    const n=Math.max(2,Math.min(7,s.n|0)),N=Math.max(100,Math.min(20000,s.N|0)),H0=Math.max(1,s.H|0);
+    let t='<div class="scroll"><table><tr><th>H</th><th>Polinoame</th><th>Disc. pătrat ≠ 0</th><th>Procent</th><th>Disc. = 0</th></tr>';
+    [H0,2*H0,4*H0].forEach(H=>{let sq=0,z=0;for(let k=0;k<N;k++){const f=[1n];for(let i=0;i<n;i++)f.push(BigInt(Math.floor(Math.random()*(2*H+1))-H));const d=disc(f);if(d===0n)z++;else if(isSq(d))sq++}
+      t+=`<tr><td>${H}</td><td>${N}</td><td>${sq}</td><td>${fmt(100*sq/N,2)} %</td><td>${z}</td></tr>`});
+    return t+'</table></div><p class="mut">Procentul scade pe măsură ce H crește: aproape toate polinoamele au grupul Galois Sₙ întreg.</p>'},{button:'Generează din nou'})}},
+
+{id:'filogenie',n:'Filogenie',t:'Arbore evolutiv din secvențe ADN',d:'Scrie secvențe aliniate, câte una pe rând, în forma „nume: SECVENȚĂ”. Aplicația calculează distanțele Jukes–Cantor și construiește arborele UPGMA.',note:'Secvențele inițiale sunt inventate pentru exemplu. Varietățile filogenetice din lucrarea premiată sunt obiecte de geometrie algebrică asociate acestor modele; aici e doar modelul de bază.',fn(h){
+  text(h,'Secvențe aliniate','Om: ATGGCCCTGTGGATGCGCCTCCTG\nCimpanzeu: ATGGCCCTGTGGATGCGCCTCCTA\nȘoarece: ATGGCCCTGTTGGTGCACTTCCTA\nGăină: ATGGCTCTCTGGATCCGATCACTG\nPește: ATGGCAGTGTGGCTTCAGGCTGGT',(v,out)=>{
+    const rows=v.split('\n').map(l=>l.split(':')).filter(p=>p.length===2&&p[1].trim()).map(p=>[p[0].trim(),p[1].trim().toUpperCase()]);
+    if(rows.length<2)throw Error('sunt necesare cel puțin două secvențe');
+    const L=Math.min(...rows.map(r=>r[1].length)),n=rows.length,D=rows.map(()=>Array(n).fill(0)),PD=rows.map(()=>Array(n).fill(0));
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let df=0;for(let k=0;k<L;k++)if(rows[i][1][k]!==rows[j][1][k])df++;const p=df/L;PD[i][j]=PD[j][i]=p;D[i][j]=D[j][i]=p<.74?-.75*Math.log(1-4*p/3):3}
+    const tr=upgma(rows.map(r=>r[0]),D),leaves=[];(function w(t){t.ch?t.ch.forEach(w):leaves.push(t)})(tr);
+    const RH=28,Wd=600,x=t=>12+(1-t.h/(tr.h||1))*(Wd-170);leaves.forEach((l,i)=>l.y=18+i*RH);let g='';
+    (function w(t){if(!t.ch)return t.y;const ys=t.ch.map(w);t.y=(ys[0]+ys[1])/2;g+=`<path d="M${x(t)} ${ys[0]}V${ys[1]}" />`;t.ch.forEach(c=>g+=`<path d="M${x(t)} ${c.y}H${x(c)}" />`);return t.y})(tr);
+    out.className='out';out.innerHTML=`<svg viewBox="0 0 ${Wd} ${leaves.length*RH+10}" role="img" aria-label="Arbore filogenetic UPGMA"><g fill="none" stroke="currentColor" stroke-width="1.6">${g}</g>${leaves.map(l=>`<text x="${x(l)+8}" y="${l.y+4}">${esc(l.n)}</text>`).join('')}</svg>
+    <div class="scroll"><table><tr><th>d (JC)</th>${rows.map(r=>'<th>'+esc(r[0])+'</th>').join('')}</tr>${rows.map((r,i)=>'<tr><td>'+esc(r[0])+'</td>'+D[i].map(d=>'<td>'+fmt(d,3)+'</td>').join('')+'</tr>').join('')}</table></div><div class="mono">${esc(newick(tr))}</div>${(()=>{let m=-1,a=0,b=1;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=D[i][j]-PD[i][j];if(d>m){m=d;a=i;b=j}}return `<div>Model rival, distanța simplă p (fără corecția pentru substituții repetate): cea mai mare diferență față de Jukes–Cantor este <b>${fmt(m,3)}</b>, la perechea ${esc(rows[a][0])}–${esc(rows[b][0])}.</div>`})()}`},'out')}},
+
+{id:'hall',n:'Hall',t:'Polinoame Hall în cazul cel mai simplu',d:'Numărul subspațiilor de dimensiune k din spațiul vectorial 𝔽_qⁿ este un polinom în q: binomialul gaussian. Este cel mai simplu exemplu de polinom Hall.',note:'Polinoamele Ringel–Hall din lucrarea premiată numără submodule pentru algebre mult mai generale (tip „tame”); principiul numărării rămâne același.',fn(h){
+  form(h,[['n','n (1–14)',4,1],['k','k',2,1],['q','q (putere de număr prim)',3,1]],s=>{const n=Math.max(1,Math.min(14,s.n|0)),k=Math.max(0,Math.min(n,s.k|0)),q=BigInt(Math.max(2,s.q|0)),c=gbin(n,k);
+    let v=0n,p=1n;c.forEach(a=>{v+=a*p;p*=q});
+    const poly=c.map((a,i)=>a?(a>1n||!i?a:'')+(i?'q'+(i>1?'<sup>'+i+'</sup>':''):''):'').filter(Boolean).reverse().join(' + ');
+    return `<div>Polinomul: <span class="mono" style="display:block;margin-top:4px">${poly}</span></div><div>Pentru q = ${q}: <span class="big">${v.toLocaleString('ro-RO')}</span> subspații de dimensiune ${k} în 𝔽<sub>${q}</sub><sup>${n}</sup></div>`})}},
+
+{id:'macara',n:'Macara',t:'Un algoritm învață să oprească balansul',d:'O macara mută sarcina 1 m. Slime Mould Algorithm caută câștigurile unui regulator care duce sarcina la țintă fără balans; compari cu un regulator simplu, fără reacție după unghi.',note:'Model 2D simplificat (cărucior cu pendul, accelerație limitată la 2 m/s²). Lucrarea premiată combină SMA cu învățare prin întărire (PPO) pe o macara reală; PPO nu este implementat aici.',fn(h){
+  form(h,[['L','Lungimea cablului (m)',1.2,.1]],(s,cv)=>{const L=Math.max(.2,s.L),r=sma(g=>craneSim(g,L),[0,0,-20,-10],[12,12,20,10]),a=craneSim(r.best,L,1),nv=[2,2.5,0,0],b=craneSim(nv,L,1);
+    plot(cv,[{pts:a.tr.map(p=>[p[0],p[1]]),name:'optimizat cu SMA'},{pts:b.tr.map(p=>[p[0],p[1]]),name:'regulator simplu'}],{xl:'timp (s)',yl:'poziția sarcinii (m)',y0:0,y1:1.4});
+    const sw=t=>Math.max(...t.tr.slice(150).map(p=>Math.abs(p[2])));
+    return `<div class="scroll"><table><tr><th>Regulator</th><th>Cost ITAE</th><th>Balans maxim după 3 s</th></tr><tr class="win"><td>SMA</td><td>${fmt(a.J,3)}</td><td>${fmt(sw(a),2)}°</td></tr><tr><td>Simplu</td><td>${fmt(b.J,3)}</td><td>${fmt(sw(b),2)}°</td></tr></table></div><p class="mut">Câștiguri găsite: kp ${fmt(r.best[0])}, kd ${fmt(r.best[1])}, kθ ${fmt(r.best[2])}, kω ${fmt(r.best[3])}. Căutarea e aleatoare, deci fiecare rulare dă valori puțin diferite.</p>`},{canvas:300,button:'Optimizează din nou'})}},
+
+{id:'impedanta',n:'Impedanță',t:'Diagrama Nyquist a unui material eterogen',d:'Un material cu grăunți și limite de grăunți se modelează prin două celule R‖C în serie. Diagrama Nyquist arată câte un semicerc pentru fiecare proces electric.',note:'Circuit echivalent clasic (Maxwell–Wagner), cu valori de exemplu.',fn(h){
+  form(h,[['R0','R₀ serie (Ω)',50],['R1','R₁ grăunți (Ω)',1000],['C1','C₁ (F)',1e-9],['R2','R₂ limite (Ω)',5000],['C2','C₂ (F)',1e-6]],(s,cv)=>{const pts=[];
+    for(let e=7;e>=-2;e-=.02){const w=2*Math.PI*10**e;let re=s.R0,im=0;[[s.R1,s.C1],[s.R2,s.C2]].forEach(([R,C])=>{const a=w*R*C;re+=R/(1+a*a);im-=R*a/(1+a*a)});pts.push([re,-im])}
+    const m=Math.max(s.R0+s.R1+s.R2,1);plot(cv,[{pts}],{xl:"Z′ (Ω)",yl:"−Z″ (Ω)",x0:0,x1:m*1.05,y0:0,y1:m*1.05*300/640});
+    const f=(R,C)=>1/(2*Math.PI*R*C);return `<div>Frecvențe caracteristice: grăunți <b>${fmt(f(s.R1,s.C1),1)} Hz</b>, limite de grăunți <b>${fmt(f(s.R2,s.C2),2)} Hz</b>. Rezistența totală în curent continuu: <b>${fmt(s.R0+s.R1+s.R2,0)} Ω</b>.</div>`},{canvas:300})}},
+
+{id:'nanopor',n:'Nanopor',t:'Numără molecule una câte una',d:'Printr-un nanopor trece un curent ionic. Fiecare moleculă care intră în por îl blochează pentru câteva milisecunde. Din numărul de blocaje pe secundă rezultă concentrația.',note:'Semnal simulat. Constanta de captură este o valoare de exemplu; în realitate se calibrează pentru fiecare por și analit.',fn(h){
+  form(h,[['c','Concentrația reală (nM)',4],['k','Rata de captură (evenimente/s per nM)',.5],['sd','Zgomot (pA)',3]],(s,cv)=>{const T=10,fs=1000,N=T*fs,y=new Float32Array(N).fill(100),rate=Math.max(1e-6,s.c*s.k);
+    let t=-Math.log(Math.random())/rate;while(t<T){const d=Math.max(.004,-Math.log(Math.random())*.015);for(let i=Math.floor(t*fs);i<Math.min(N,(t+d)*fs);i++)y[i]=40;t+=d-Math.log(Math.random())/rate}
+    const pts=[];let ev=0,low=false;for(let i=0;i<N;i++){const v=y[i]+gauss()*s.sd;pts.push([i/fs,v]);if(v<70&&!low){ev++;low=true}else if(v>85)low=false}
+    plot(cv,[{pts,w:1}],{xl:'timp (s)',yl:'curent (pA)',y0:0,y1:120});
+    return `<div>Blocaje detectate în ${T} s: <b>${ev}</b>. Concentrație estimată: <span class="big">${fmt(ev/T/s.k,2)} nM</span> (reală: ${fmt(s.c,2)} nM)</div><p class="mut">Estimarea se abate de la valoarea reală pentru că sosirea moleculelor e întâmplătoare; o înregistrare mai lungă micșorează eroarea.</p>`},{canvas:240,button:'Înregistrare nouă'})}},
+
+{id:'zgomot',n:'Zgomot seismic',t:'Viteza undelor din zgomotul ambiental',d:'Două stații înregistrează același zgomot de fond al Pământului. Corelația încrucișată a înregistrărilor are un vârf la timpul în care unda parcurge distanța dintre stații.',note:'Semnale sintetice, o singură pereche de stații. Tomografia din lucrarea premiată combină mii de astfel de perechi într-o imagine 3D a scoarței.',fn(h){
+  form(h,[['d','Distanța dintre stații (km)',120],['v','Viteza reală (km/s)',3.2,.1],['nz','Zgomot local (0–3)',1,.1]],(s,cv)=>{const fs=20,N=4000,dl=Math.round(s.d/s.v*fs),src=[];
+    if(!(dl>0&&dl<N/3))throw Error('alege o distanță și o viteză care dau o întârziere între 0 și 60 s');
+    let p=0;for(let i=0;i<N+dl;i++){p=.6*p+gauss();src.push(p)}
+    const A=[],B=[];for(let i=0;i<N;i++){A.push(src[i+dl]+s.nz*gauss());B.push(src[i]+s.nz*gauss())}
+    const Lm=Math.min(N/2,Math.max(2*dl,100)),pts=[];let bl=1,bv=-Infinity;
+    for(let l=0;l<=Lm;l++){let c=0;for(let i=0;i<N-l;i++)c+=A[i]*B[i+l];pts.push([l/fs,c]);if(l&&c>bv){bv=c;bl=l}}
+    plot(cv,[{pts,w:1.5}],{xl:'decalaj (s)',yl:'corelație'});
+    return `<div>Vârf la <b>${fmt(bl/fs,2)} s</b>. Viteză estimată: <span class="big">${fmt(s.d/(bl/fs),2)} km/s</span> (reală: ${fmt(s.v,2)} km/s)</div>`},{canvas:240,button:'Înregistrare nouă'})}},
+
+{id:'datare',n:'Datare',t:'Vârsta sedimentelor și a rocilor',d:'Două ceasuri radioactive: plumbul-210 pentru sedimente din ultimii circa 150 de ani și uraniu–plumb pentru roci vechi de milioane de ani.',note:'Formulele de bază ale dezintegrării. Pentru ²¹⁰Pb se folosește modelul cu flux și sedimentare constante (CF:CS); studiile reale aplică și corecții.',fn(h){
+  h.appendChild(el('h3',null,'Plumb-210 (sedimente de lac)'));
+  form(h,[['a0','Activitate la suprafață (Bq/kg)',200],['a','Activitate la adâncime (Bq/kg)',50],['z','Adâncimea (cm)',12]],s=>{const t=Math.log(s.a0/s.a)/(Math.LN2/22.3);if(!(t>0))throw Error('activitatea la adâncime trebuie să fie mai mică decât cea de la suprafață');
+    return `<div>Vârsta stratului: <span class="big">${fmt(t,1)} ani</span>. Rata medie de sedimentare: <b>${fmt(s.z/t*10,2)} mm/an</b>.</div>`});
+  h.appendChild(el('h3',null,'Uraniu–plumb (roci magmatice)'));
+  form(h,[['r','Raport ²⁰⁶Pb*/²³⁸U',.002,.0001]],s=>{const t=Math.log(1+s.r)/1.55125e-10/1e6;if(!(s.r>0))throw Error('raportul trebuie să fie pozitiv');
+    return `<div>Vârsta: <span class="big">${fmt(t,2)} milioane de ani</span> ${t<2.58?'(Cuaternar)':t<23.03?'(Miocen sau Pliocen)':''}</div>`})}},
+
+{id:'val',n:'Valuri',t:'Câtă energie poartă marea',d:'Puterea unui front de val depinde de pătratul înălțimii semnificative și de perioada energetică. Calculează resursa și energia anuală a unui captator.',note:'Formula pentru apă adâncă: P = ρg²Hs²Te / 64π. Valorile inițiale sunt orientative pentru o mare închisă, cu valuri mici.',fn(h){
+  form(h,[['H','Înălțime semnificativă Hs (m)',1,.1],['T','Perioadă energetică Te (s)',4.5,.1],['w','Lățimea captatorului (m)',20],['e','Randament total (%)',25],['c','Consum pe gospodărie (kWh/an)',2000]],s=>{const P=1025*9.81**2*s.H**2*s.T/(64*Math.PI)/1000,E=P*s.w*s.e/100*8760;
+    return `<div>Puterea valului: <span class="big">${fmt(P,2)} kW pe metru de front</span></div><div>Energie anuală: <b>${fmt(E/1000,1)} MWh</b>, cât pentru aproximativ <b>${fmt(E/s.c,0)}</b> gospodării.</div>`})}},
+
+{id:'turbina',n:'Turbină',t:'Ce turbină hidraulică se potrivește',d:'Din căderea și debitul unui amplasament rezultă puterea și turația specifică, iar turația specifică indică tipul de turbină.',note:'Praguri orientative de manual pentru n_q = n·√Q / H^0,75. Proiectarea reală cere analiza din tratatul premiat.',fn(h){
+  form(h,[['H','Cădere H (m)',45],['Q','Debit Q (m³/s)',6],['n','Turație n (rot/min)',500],['e','Randament (%)',90]],s=>{const P=1000*9.81*s.Q*s.H*s.e/100/1e6,nq=s.n*Math.sqrt(s.Q)/s.H**.75,t=nq<20?'Pelton':nq<120?'Francis':'Kaplan sau elicoidală';
+    return `<div>Putere: <span class="big">${fmt(P,2)} MW</span></div><div>Turație specifică n<sub>q</sub> = <b>${fmt(nq,1)}</b> → tip indicat: <b>${t}</b></div>`})}},
+
+{id:'elasto',n:'Elastografie',t:'De la viteza undei la rigiditatea țesutului',d:'Elastografia măsoară viteza undelor de forfecare în țesut. Aparatele exprimă rezultatul fie în m/s, fie în kPa; conversia este E = 3ρc².',note:'Doar conversia fizică între unități. Interpretarea clinică depinde de organ, aparat și boală și aparține medicului.',fn(h){
+  form(h,[['c','Viteza undei de forfecare (m/s)',1.5,.05],['rho','Densitatea țesutului (kg/m³)',1000]],s=>{const E=3*s.rho*s.c*s.c/1000;
+    return `<div>Modulul lui Young: <span class="big">${fmt(E,2)} kPa</span></div><div>Modulul de forfecare: <b>${fmt(E/3,2)} kPa</b></div>`})}},
+
+{id:'datorie',n:'Datorie publică',t:'Încotro merge datoria unei țări',d:'Datoria ca procent din PIB crește cu dobânda și scade cu creșterea economică, inflația și excedentul primar. Vezi traiectoria și soldul care ar stabiliza-o.',note:'Ecuația standard a dinamicii datoriei. Valorile inițiale sunt ipoteze de lucru, nu date oficiale.',fn(h){
+  form(h,[['d','Datoria inițială (% PIB)',55],['i','Dobânda nominală (%)',6.5,.1],['p','Inflația (%)',4,.1],['g','Creșterea reală (%)',2,.1],['b','Sold primar (% PIB, minus = deficit)',-3,.1],['y','Orizont (ani)',20,1]],(s,cv)=>{const k=(1+s.i/100)/((1+s.g/100)*(1+s.p/100)),pts=[[0,s.d]];let d=s.d;
+    for(let t=1;t<=Math.min(60,Math.max(1,s.y|0));t++){d=d*k-s.b;pts.push([t,d])}
+    plot(cv,[{pts}],{xl:'ani',yl:'% din PIB',y0:Math.min(0,...pts.map(p=>p[1]))});const st=s.d*(k-1);
+    return `<div>După ${pts.length-1} ani: <span class="big">${fmt(d,1)} % din PIB</span></div><div>Sold primar care menține datoria la ${fmt(s.d,0)} %: <b>${fmt(st,2)} % din PIB</b>. ${s.b>=st?'<span class="ok">Datoria se stabilizează sau scade.</span>':'<span class="no">Datoria crește.</span>'}</div>`},{canvas:240})}},
+
+{id:'credit',n:'Îndatorare',t:'Cât credit poți duce în siguranță',d:'Politica macroprudențială limitează gradul de îndatorare (rata lunară raportată la venit) și creditul raportat la valoarea locuinței. Verifică un credit, inclusiv la o dobândă cu 2 puncte mai mare.',note:'Limitele inițiale (40 % și 85 %) sunt valori de lucru pe care le poți schimba; verifică regulile în vigoare la bancă. Instrument informativ, nu consultanță financiară.',fn(h){
+  form(h,[['v','Venit net lunar',7000],['o','Alte rate lunare',500],['s','Suma împrumutată',350000],['r','Dobânda anuală (%)',6.5,.1],['y','Durata (ani)',25,1],['p','Valoarea locuinței',450000],['ld','Limită îndatorare (%)',40],['lv','Limită credit/valoare (%)',85]],s=>{
+    const pay=r=>{const m=r/1200,n=s.y*12;return m?s.s*m/(1-(1+m)**-n):s.s/n},a=pay(s.r),b=pay(s.r+2),D=x=>100*(x+s.o)/s.v,ltv=100*s.s/s.p,tag=(x,l)=>x<=l?'<span class="ok">în limită</span>':'<span class="no">peste limită</span>';
+    return `<div>Rată lunară: <span class="big">${fmt(a,0)}</span></div><div class="scroll"><table><tr><th>Indicator</th><th>Valoare</th><th>Limită</th><th>Stare</th></tr><tr><td>Grad de îndatorare</td><td>${fmt(D(a),1)} %</td><td>${s.ld} %</td><td>${tag(D(a),s.ld)}</td></tr><tr><td>La dobândă +2 pp (rată ${fmt(b,0)})</td><td>${fmt(D(b),1)} %</td><td>${s.ld} %</td><td>${tag(D(b),s.ld)}</td></tr><tr><td>Credit / valoare</td><td>${fmt(ltv,1)} %</td><td>${s.lv} %</td><td>${tag(ltv,s.lv)}</td></tr></table></div><div>Total dobânzi plătite: <b>${fmt(a*s.y*12-s.s,0)}</b></div><div>Model rival, rate descrescătoare (principal egal în fiecare lună): prima rată <b>${fmt(s.s/(s.y*12)+s.s*s.r/1200,0)}</b>, ultima <b>${fmt(s.s/(s.y*12)*(1+s.r/1200),0)}</b>, dobânzi totale <b>${fmt(s.s*s.r/1200*(s.y*12+1)/2,0)}</b>.</div>`})}},
+
+{id:'populatie',n:'Populație',t:'În câți ani se înjumătățește o comunitate',d:'Introdu natalitatea, mortalitatea și migrația netă ale unei comune sau ale unui oraș mic și vezi proiecția populației.',note:'Proiecție cu rate constante, fără structură pe vârste. Valorile inițiale sunt un exemplu inventat, nu date despre Dolj.',fn(h){
+  form(h,[['P','Populația azi',3200],['n','Natalitate (‰ pe an)',7,.1],['m','Mortalitate (‰ pe an)',17,.1],['g','Migrație netă (‰ pe an)',-8,.1],['y','Orizont (ani)',40,1]],(s,cv)=>{const r=(s.n-s.m+s.g)/1000,pts=[];
+    for(let t=0;t<=Math.min(150,Math.max(1,s.y|0));t++)pts.push([t,s.P*(1+r)**t]);plot(cv,[{pts}],{xl:'ani',yl:'locuitori',y0:0,y1:Math.max(s.P,pts[pts.length-1][1])*1.05});
+    return `<div>Peste ${pts.length-1} ani: <span class="big">${fmt(pts[pts.length-1][1],0)} locuitori</span></div><div>${r<0?'Populația se înjumătățește în <b>'+fmt(Math.log(.5)/Math.log(1+r),0)+' ani</b>.':'Populația nu scade în aceste ipoteze.'} Spor anual: <b>${fmt(r*1000,1)} ‰</b>.</div><div>Model rival, liniar (aceeași pierdere de oameni în fiecare an): <b>${fmt(Math.max(0,s.P*(1+r*(pts.length-1))),0)} locuitori</b>. Diferența dintre cele două arată cât cântărește ipoteza de model.</div>`},{canvas:220})}},
+
+{id:'vermi',n:'Vermicompost',t:'Din tescovină, îngrășământ',d:'Dimensionează o instalație de vermicompostare pentru tescovina rămasă după vinificație: câte râme, câtă suprafață, cât compost.',note:'Parametri orientativi de pornire (îi poți schimba). Tescovina proaspătă este acidă și cere precompostare sau amestec cu alt material; urmează procedura din lucrarea premiată.',fn(h){
+  form(h,[['k','Tescovină (kg pe săptămână)',100],['c','Hrană zilnică (fracție din masa râmelor)',.5,.05],['dn','Densitate râme (kg/m²)',2.5,.1],['y','Randament compost (%)',45]],s=>{const w=s.k/7/s.c;
+    return `<div>Râme necesare (<i>Eisenia fetida</i>): <span class="big">${fmt(w,1)} kg</span></div><div>Suprafața paturilor: <b>${fmt(w/s.dn,1)} m²</b>. Vermicompost obținut: <b>${fmt(s.k*s.y/100,0)} kg pe săptămână</b>, adică <b>${fmt(s.k*s.y/100*52/1000,2)} tone pe an</b>.</div>`})}},
+
+{id:'bayes',n:'Dovezi',t:'Cât ar trebui să te miște o dovadă',d:'Introdu cât de probabilă ți se părea o ipoteză, cât de probabilă e dovada dacă ipoteza e adevărată și dacă e falsă, apoi cât crezi acum. Aplicația arată unde ar trebui să ajungi.',note:'Calcul bayesian simplu. „Resistance to Evidence” este o lucrare de epistemologie despre datoria de a ține seama de dovezi; laboratorul doar ilustrează ideea cu numere.',fn(h){
+  form(h,[['p','Credința inițială (%)',30],['a','P(dovadă | ipoteză adevărată) (%)',90],['b','P(dovadă | ipoteză falsă) (%)',20],['u','Cât crezi acum (%)',40]],s=>{const p=s.p/100,po=p*s.a/(p*s.a+(1-p)*s.b)*100,gap=po-s.u,need=po-s.p;
+    const res=Math.abs(need)<.5?0:Math.max(0,Math.min(100,100*(1-(s.u-s.p)/need)));
+    return `<div>După dovadă, probabilitatea este: <span class="big">${fmt(po,1)} %</span></div><div>Raport de verosimilitate: <b>${fmt(s.a/s.b,2)}</b>. Diferența față de ce crezi: <b>${fmt(gap,1)} puncte</b>. ${res>50?'<span class="no">Ai preluat mai puțin de jumătate din ce justifică dovada.</span>':res>10?'Ai preluat cea mai mare parte din ce justifică dovada.':'<span class="ok">Credința ta urmează dovada.</span>'}</div>`})}},
+
+{id:'inscriptii',n:'Inscripții',t:'Dezleagă abrevierile epigrafice latine',d:'Inscripțiile romane sunt pline de abrevieri. Scrie textul cu spații între grupuri; aplicația întregește formulele uzuale și citește numeralele.',note:'Textul inițial este un exemplu inventat, în stilul epitafurilor militare de la Apulum (Legiunea XIII Gemina). Dicționarul are circa 60 de formule; o literă izolată poate avea mai multe lecturi.',fn(h){
+  text(h,'Text epigrafic','D M\nM AVR VALENS VET LEG XIII GEM\nVIX ANN LX STIP XXV\nAVR MARCELLA CONI B M P',(v,out)=>{out.textContent=v.split('\n').map(epi).join('\n')})}},
+
+{id:'chirilice',n:'Chirilice',t:'Scrie ca în tipăriturile vechi românești',d:'Transcrie un text românesc de azi în alfabet chirilic românesc, cum se tipărea în veacul al XVII-lea la Govora sau la Iași.',note:'Transliterare aproximativă, literă cu literă. Edițiile premiate fac drumul invers, mult mai greu: transcriere filologică, studiu și comentariu.',fn(h){
+  text(h,'Text românesc','Bine ați venit în țara cărților vechi.\nCine citește, înțelege și judecă.',(v,out)=>{out.textContent=chir(v)})}},
+
+{id:'braille',n:'Braille',t:'Etichete tactile pentru hărți',d:'Transformă un text în braille românesc, pentru etichetele unei hărți sau planșe tactile.',note:'Braille integral, fără semn de majusculă. Semnele pentru ă, â și ț au fost greșite până la versiunea a patra și sunt corectate acum după două surse. Înainte de tipărire, verifică textul cu un specialist tiflolog.',fn(h){
+  text(h,'Text','Munții Carpați\nDunărea, 2857 km\nMarea Neagră',(v,out)=>{out.textContent=braille(v)},'mono brl')}}
+];
+
+/* ===================== LABORATOARE V2 ===================== */
+let AC=null;
+function play(seq,dur=.6,gap=.45){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.05;seq.forEach((f,i)=>(Array.isArray(f)?f:[f]).forEach(q=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+i*gap;o.type='triangle';o.frequency.value=q;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.05)}))}catch(e){}}
+const btn=(h,t,f,c)=>{const b=el('button',c||'btn',t);b.type='button';b.onclick=f;h.appendChild(b);return b};
+const nums=v=>(v.match(/-?\d+([.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(',','.')));
+const words=v=>v.toLowerCase().match(/[a-zăâîșşțţéèêàçôûüöäß]+/g)||[];
+const tbl=(head,rows)=>'<div class="scroll"><table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const roDate=d=>d.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const iso=d=>d.toISOString().slice(0,10),day=864e5;
+const NOTE=['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'];
+
+LABS.push(
+/* ---------- nivelul 1: conversii ---------- */
+{id:'valeat',n:'Văleat',t:'Anul de la facerea lumii, în cifre chirilice',d:'Cărțile vechi românești își datează tiparul de la facerea lumii și scriu anii cu litere chirilice. Introdu un an și luna; primești văleatul și scrierea lui.',note:'Era bizantină: anul începe la 1 septembrie, cu 5508 sau 5509 ani înaintea erei noastre. Pravila de la Govora a ieșit de sub tipar în 1640.',fn(h){
+  form(h,[['y','Anul (era noastră)',1640,1],['m','Luna (1–12)',9,1]],s=>{const y=s.y|0,am=y+(s.m>=9?5509:5508);
+    return `<div>Văleatul: <span class="big">${am}</span> = <span class="mono" style="display:inline-block">${cyrNum(am)}</span></div><div>Anul de la Hristos, în cifre chirilice: <span class="mono" style="display:inline-block">${cyrNum(y)}</span></div>`})}},
+{id:'greaca',n:'Greacă',t:'Citește un text grecesc cu litere latine',d:'Transliterează greaca veche sau bizantină în alfabet latin, ca să poți urmări termenii unui comentariu filosofic.',note:'Transliterare literă cu literă; spiritul aspru (h inițial) nu este redat.',fn(h){
+  const G={α:'a',β:'b',γ:'g',δ:'d',ε:'e',ζ:'z',η:'ē',θ:'th',ι:'i',κ:'k',λ:'l',μ:'m',ν:'n',ξ:'x',ο:'o',π:'p',ρ:'r',σ:'s',ς:'s',τ:'t',υ:'y',φ:'ph',χ:'ch',ψ:'ps',ω:'ō'};
+  text(h,'Text grecesc','Περὶ ψυχῆς\nνοῦς · ἐντελέχεια · αἴσθησις',(v,out)=>{out.textContent=[...v.normalize('NFD').replace(/[̀-ͯ]/g,'')].map(c=>{const l=c.toLowerCase(),r=G[l];return r==null?c:c!==l?r[0].toUpperCase()+r.slice(1):r}).join('')})}},
+{id:'monede',n:'Monede',t:'Cât valora un denar',d:'Transformă o sumă în denari în celelalte monede romane din vremea Principatului și compar-o cu solda unui legionar.',note:'Sistemul lui Augustus: 1 aureus = 25 denari = 100 sesterți = 400 ași. Solda anuală de 225 de denari este cea din secolul I; prețurile reale au variat mult.',fn(h){
+  form(h,[['d','Suma (denari)',50],['s','Solda anuală a unui legionar (denari)',225]],s=>tbl(['Monedă','Valoare'],[['Aurei',fmt(s.d/25,2)],['Denari',fmt(s.d,2)],['Sesterți',fmt(s.d*4,1)],['Dupondii',fmt(s.d*8,1)],['Ași',fmt(s.d*16,0)]])+`<div>Echivalentul a <b>${fmt(s.d/s.s*365,0)} zile</b> de soldă.</div>`)}},
+{id:'banda',n:'Bandă interzisă',t:'Ce culoare emite un polimer',d:'Lărgimea benzii interzise a unui material optoelectronic hotărăște lungimea de undă a luminii emise sau absorbite.',note:'Relația λ = hc / E. Culoarea afișată este aproximativă.',fn(h){
+  form(h,[['e','Banda interzisă (eV)',2.3,.05]],s=>{const l=1239.84/s.e,reg=l<380?'ultraviolet':l>750?'infraroșu':'vizibil',hue=Math.max(0,Math.min(270,270-(l-400)/300*270));
+    return `<div>Lungime de undă: <span class="big">${fmt(l,0)} nm</span> (${reg})</div>`+(reg==='vizibil'?`<div class="sw" style="background:hsl(${hue},90%,50%)"></div>`:'')})}},
+{id:'chiral',n:'Chiralitate',t:'Mâna dreaptă și mâna stângă a moleculelor',d:'Din unghiul cu care o soluție rotește lumina polarizată rezultă rotația specifică și excesul enantiomeric.',note:'[α] = α / (l·c), cu l în dm și c în g/mL. Valorile inițiale sunt un exemplu.',fn(h){
+  form(h,[['a','Rotație măsurată (°)',6.2,.1],['l','Lungimea cuvei (dm)',1,.1],['c','Concentrație (g/mL)',.1,.01],['m','[α] al enantiomerului pur (°)',92]],s=>{const sp=s.a/(s.l*s.c),ee=100*sp/s.m;
+    return `<div>Rotație specifică: <span class="big">${fmt(sp,1)}°</span></div><div>Exces enantiomeric: <b>${fmt(ee,1)} %</b>, adică ${fmt(50+ee/2,1)} % dintr-un enantiomer și ${fmt(50-ee/2,1)} % din celălalt.</div>`})}},
+{id:'udare',n:'Udare',t:'Cât de primitoare e o suprafață',d:'Unghiul de contact al unei picături arată dacă o suprafață atrage sau respinge apa, lucru hotărâtor pentru materialele care ating țesuturi vii.',note:'Ecuația Young–Dupré: W = γ(1 + cos θ).',fn(h){
+  form(h,[['t','Unghi de contact (°)',65],['g','Tensiunea superficială a lichidului (mN/m)',72.8]],s=>{const w=s.g*(1+Math.cos(s.t*Math.PI/180)),c=s.t<10?'superhidrofilă':s.t<90?'hidrofilă':s.t<150?'hidrofobă':'superhidrofobă';
+    return `<div>Suprafață <span class="big">${c}</span></div><div>Lucrul mecanic de adeziune: <b>${fmt(w,1)} mJ/m²</b></div>`})}},
+{id:'drum',n:'Drum',t:'Distanța dintre două orașe',d:'Calculează distanța pe glob și direcția de plecare dintre două puncte, de pildă între București și Paris.',note:'Distanță pe cercul mare (formula haversin). Coordonatele inițiale: București și Paris.',fn(h){
+  form(h,[['a','Latitudine plecare',44.43],['b','Longitudine plecare',26.1],['c','Latitudine sosire',48.86],['d','Longitudine sosire',2.35]],s=>{const r=Math.PI/180,dl=(s.d-s.b)*r,p1=s.a*r,p2=s.c*r,x=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2,km=12742*Math.asin(Math.sqrt(x));
+    const br=(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))/r+360)%360;
+    return `<div>Distanță: <span class="big">${fmt(km,0)} km</span></div><div>Direcția de plecare: <b>${fmt(br,0)}°</b> față de nord. Pe jos, cu 30 km pe zi: <b>${fmt(km/30,0)} zile</b>.</div>`})}},
+{id:'proportii',n:'Proporții',t:'Dimensionează un pavilion',d:'Pornind de la lățime, vezi înălțimile care dau proporții clasice și câți vizitatori încap.',note:'Rapoarte geometrice clasice; capacitatea folosește o densitate pe care o poți schimba.',fn(h){
+  form(h,[['w','Lățime (m)',12],['d','Adâncime (m)',8],['p','Suprafață pe vizitator (m²)',1.5,.1]],s=>tbl(['Proporție','Înălțime'],[['Secțiunea de aur (1 : 1,618)',fmt(s.w/1.618)+' m'],['Rădăcina lui 2 (1 : 1,414)',fmt(s.w/1.414)+' m'],['4 : 3',fmt(s.w*.75)+' m'],['Pătrat',fmt(s.w)+' m']])+`<div>Suprafață: <b>${fmt(s.w*s.d,1)} m²</b>. Capacitate: <span class="big">${fmt(fl(s.w*s.d/s.p),0)} vizitatori</span></div>`)}},
+{id:'paritate',n:'Paritate',t:'Cât loc au femeile într-un for ales',d:'Introdu numărul de locuri și câte sunt ocupate de femei; vezi distanța până la paritate.',note:'Valorile inițiale sunt un exemplu inventat.',fn(h){
+  form(h,[['t','Locuri în total',330,1],['f','Ocupate de femei',66,1]],s=>{const p=100*s.f/s.t,need=Math.max(0,Math.ceil(s.t/2)-s.f);
+    return `<div>Femei: <span class="big">${fmt(p,1)} %</span></div><div>Raport femei/bărbați: <b>${fmt(s.f/(s.t-s.f),2)}</b>. Până la paritate lipsesc <b>${need}</b> locuri.</div>`})}},
+{id:'doza',n:'Aport',t:'Cât dintr-o substanță activă primești din hrană',d:'Din conținutul unui aliment și mărimea porției rezultă aportul și procentul din valoarea de referință.',note:'Completează conținutul și valoarea de referință din surse oficiale; valorile inițiale sunt un exemplu.',fn(h){
+  form(h,[['c','Conținut (mg la 100 g)',45],['p','Porție (g)',150],['r','Valoare zilnică de referință (mg)',80]],s=>{const a=s.c*s.p/100;return `<div>Aport: <span class="big">${fmt(a,1)} mg</span>, adică <b>${fmt(100*a/s.r,0)} %</b> din referință.</div><div>Concentrație: ${fmt(s.c*10,0)} ppm.</div>`})}},
+{id:'carbonat',n:'Carbonat',t:'Cât de repede crește o platformă de calcar',d:'Din grosimea unei succesiuni de calcare și durata în care s-a depus rezultă rata medie de acumulare.',note:'Rată medie, fără corecție de compactare. Valorile inițiale sunt un exemplu.',fn(h){
+  form(h,[['g','Grosime (m)',600],['t','Durată (milioane de ani)',12,.1]],s=>`<div>Rată de acumulare: <span class="big">${fmt(s.g/s.t,1)} m pe milion de ani</span></div><div>Adică <b>${fmt(s.g/s.t,1)} mm la o mie de ani</b>: un om n-ar vedea într-o viață nici un milimetru.</div>`)}},
+
+/* ---------- nivelul 2: calcule ---------- */
+{id:'ceramica',n:'Ceramică',t:'Reface vasul dintr-un ciob',d:'Măsoară coarda și săgeata arcului de pe buza unui fragment; afli diametrul vasului și cât din buză s-a păstrat.',note:'Geometrie clasică folosită în arheologie: r = c²/(8s) + s/2.',fn(h){
+  form(h,[['c','Coarda (cm)',9],['s','Săgeata (cm)',.8,.1]],s=>{const r=s.c*s.c/(8*s.s)+s.s/2,ang=2*Math.asin(Math.min(1,s.c/(2*r)));
+    return `<div>Diametrul gurii: <span class="big">${fmt(2*r,1)} cm</span></div><div>Fragmentul păstrează <b>${fmt(100*ang/(2*Math.PI),1)} %</b> din buză.</div>`})}},
+{id:'calendar',n:'Calendar',t:'Stil vechi, stil nou și data Paștilor',d:'Documentele vechi sunt datate pe stil vechi (calendarul iulian). Introdu o dată pe stil nou; vezi echivalentul și data Paștilor din acel an.',note:'Conversie exactă prin ziua iuliană. 15 mai 1848, ziua Adunării de la Blaj, era 3 mai pe stil vechi.',fn(h){
+  form(h,[['d','Data pe stil nou (gregorian)','1848-05-15']],s=>{const[y,m,d]=s.d.split('-').map(Number);if(!y)throw Error('alege o dată');const J=g2jdn(y,m,d);
+    return `<div>Pe stil vechi: <span class="big">${dstr(jdn2j(J))}</span></div><div>Decalaj între calendare: <b>${j2jdn(y,m,d)-J} zile</b>.</div><div>Paștile în ${y}: ortodox <b>${dstr(easterO(y))}</b>, apusean <b>${dstr(easterW(y))}</b> (ambele pe stil nou).</div>`})}},
+{id:'convergenta',n:'Convergență',t:'Cât de aproape e o țară de euro',d:'Verifică cele cinci criterii de la Maastricht pentru o țară, cu valorile pe care le introduci.',note:'Valorile inițiale sunt ipoteze, nu date oficiale. Referințele pentru inflație și dobândă se calculează din cele trei state cu inflația cea mai mică.',fn(h){
+  form(h,[['i','Inflația țării (%)',5.5,.1],['ir','Media celor 3 state cu inflația cea mai mică (%)',1.8,.1],['d','Deficit bugetar (% PIB)',7,.1],['b','Datorie publică (% PIB)',56,.1],['r','Dobânda pe termen lung (%)',6.8,.1],['rr','Dobânda medie în cele 3 state (%)',3,.1],['e','Ani în ERM II fără devalorizare',0,1]],s=>{
+    const T=(ok)=>ok?'<span class="ok">îndeplinit</span>':'<span class="no">neîndeplinit</span>',c=[s.i<=s.ir+1.5,s.d<=3,s.b<=60,s.r<=s.rr+2,s.e>=2];
+    return `<div>Criterii îndeplinite: <span class="big">${c.filter(Boolean).length} din 5</span></div>`+tbl(['Criteriu','Valoare','Prag','Stare'],[['Stabilitatea prețurilor',fmt(s.i,1)+' %','≤ '+fmt(s.ir+1.5,1)+' %',T(c[0])],['Deficit bugetar',fmt(s.d,1)+' %','≤ 3 %',T(c[1])],['Datorie publică',fmt(s.b,1)+' %','≤ 60 %',T(c[2])],['Dobânda pe termen lung',fmt(s.r,1)+' %','≤ '+fmt(s.rr+2,1)+' %',T(c[3])],['Curs de schimb (ERM II)',s.e+' ani','≥ 2 ani',T(c[4])]])})}},
+{id:'termene',n:'Termene',t:'Ultima zi a unui termen procedural',d:'Calculează când se împlinește un termen pe zile, după regula zilelor libere: nu se numără nici ziua de început, nici ziua în care termenul se împlinește.',note:'Regulă generală pentru termenele procedurale pe zile; sâmbăta și duminica prelungesc termenul, sărbătorile legale nu sunt luate în calcul aici. Verifică în cod și cu un avocat; nu este consultanță juridică.',fn(h){
+  form(h,[['d','Data comunicării',iso(new Date())],['n','Termen (zile)',10,1]],s=>{const st=new Date(s.d+'T00:00:00Z');if(isNaN(st))throw Error('alege o dată');let e=new Date(+st+(s.n+1)*day),p=0;while([0,6].includes(e.getUTCDay())){e=new Date(+e+day);p++}
+    return `<div>Ultima zi: <span class="big">${roDate(e)}</span></div>`+(p?`<div>Termenul s-a prelungit cu ${p} ${p>1?'zile':'zi'}, fiindcă se împlinea într-o zi nelucrătoare.</div>`:'')})}},
+{id:'program',n:'Program',t:'Cât timp petrece copilul cu fiecare părinte',d:'Transformă un program de legături personale în nopți pe an și procente.',note:'Simplă aritmetică de calendar. Stabilirea autorității părintești și a programului aparține instanței, în interesul copilului.',fn(h){
+  form(h,[['w','Sfârșituri de săptămână pe lună la părintele B',2,1],['z','Nopți în cursul săptămânii la B',1,1],['v','Săptămâni de vacanță pe an la B',4,1]],s=>{const sv=52-s.v,b=Math.min(365,s.w*2*sv/4.345+s.z*sv+s.v*7);
+    return `<div>Părintele B: <span class="big">${fmt(b,0)} nopți pe an</span> (${fmt(100*b/365,0)} %)</div><div>Părintele A: <b>${fmt(365-b,0)} nopți</b> (${fmt(100-100*b/365,0)} %).</div>`})}},
+{id:'vreme',n:'Vreme',t:'Cum se simte aerul',d:'Temperatura resimțită depinde de vânt și de umezeală. Vezi indicele de răcire, indicele de căldură și punctul de rouă.',note:'Formulele serviciilor meteorologice (răcire eoliană, indicele Rothfusz, Magnus).',fn(h){
+  form(h,[['t','Temperatură (°C)',-3,.5],['v','Vânt (km/h)',25],['u','Umezeală relativă (%)',70]],s=>{let f=s.t,why='nici vântul, nici umezeala nu schimbă mult senzația';
+    if(s.t<=10&&s.v>4.8){const p=s.v**.16;f=13.12+.6215*s.t-11.37*p+.3965*s.t*p;why='vântul răcește pielea'}
+    else if(s.t>=27){const T=s.t*1.8+32,R=s.u,F=-42.379+2.04901523*T+10.14333127*R-.22475541*T*R-.00683783*T*T-.05481717*R*R+.00122874*T*T*R+.00085282*T*R*R-.00000199*T*T*R*R;f=(F-32)/1.8;why='umezeala împiedică răcorirea prin transpirație'}
+    const g=Math.log(Math.max(1,s.u)/100)+17.62*s.t/(243.12+s.t),dp=243.12*g/(17.62-g);
+    return `<div>Se simte ca: <span class="big">${fmt(f,1)} °C</span> (${why})</div><div>Punct de rouă: <b>${fmt(dp,1)} °C</b>.</div>`})}},
+{id:'aerofoto',n:'Aerofoto',t:'Ce vede un aparat din zbor',d:'Din înălțimea de zbor și datele aparatului rezultă cât teren intră într-o fotografie și cât reprezintă un pixel.',note:'Geometrie de fotografie verticală. Valorile inițiale descriu un aparat cu senzor de format mic.',fn(h){
+  form(h,[['a','Înălțime deasupra solului (m)',600],['f','Distanță focală (mm)',50],['s','Lățimea senzorului (mm)',36],['p','Lățimea imaginii (pixeli)',6000]],s=>{const w=s.a*s.s/s.f;
+    return `<div>Lățimea terenului fotografiat: <span class="big">${fmt(w,0)} m</span></div><div>Un pixel acoperă <b>${fmt(100*w/s.p,1)} cm</b> pe sol.</div>`})}},
+{id:'laser',n:'Laser',t:'Poate o rază să aprindă un amestec',d:'Un impuls laser focalizat produce o scânteie de plasmă dacă intensitatea din focar depășește pragul de străpungere al gazului.',note:'Fascicul gaussian ideal, w₀ = 2λf/(πD). Pragul de străpungere este o valoare orientativă, pe care o poți schimba.',fn(h){
+  form(h,[['e','Energia impulsului (mJ)',10],['t','Durata impulsului (ns)',1,.1],['l','Lungime de undă (nm)',1064],['d','Diametrul fasciculului (mm)',5],['f','Distanță focală (mm)',25],['p','Prag de străpungere (W/cm²)',1e11]],s=>{const P=s.e*1e-3/(s.t*1e-9),w0=2*s.l*1e-9*s.f/(Math.PI*s.d),I=P/(Math.PI*(w0*100)**2);
+    return `<div>Putere de vârf: <span class="big">${fmt(P/1e6,1)} MW</span></div><div>Raza petei focale: <b>${fmt(w0*1e6,1)} µm</b>. Intensitate: <b>${I.toExponential(2)} W/cm²</b>. ${I>=s.p?'<span class="ok">Peste prag: se formează scânteia de plasmă.</span>':'<span class="no">Sub prag: nu se produce străpungerea.</span>'}</div>`})}},
+{id:'perovskit',n:'Perovskit',t:'Se leagă ionii într-un perovskit',d:'Factorul de toleranță Goldschmidt arată dacă trei ioni pot forma o rețea de tip perovskit ABX₃ și cât de deformată va fi.',note:'Raze ionice în ångström. Valorile inițiale: BaTiO₃ (Ba²⁺ 1,61; Ti⁴⁺ 0,605; O²⁻ 1,40).',fn(h){
+  form(h,[['a','Raza ionului A (Å)',1.61,.01],['b','Raza ionului B (Å)',.605,.005],['x','Raza anionului X (Å)',1.4,.01]],s=>{const t=(s.a+s.x)/(Math.SQRT2*(s.b+s.x)),c=t>1?'structură hexagonală sau tetragonală (ion A prea mare)':t>=.9?'perovskit cubic sau aproape cubic':t>=.8?'perovskit deformat, ortorombic sau romboedric':'rețeaua de perovskit nu este stabilă';
+    return `<div>Factor de toleranță: <span class="big">${fmt(t,3)}</span></div><div>${c}.</div>`})}},
+{id:'nucleu',n:'Nucleu',t:'Cât de strâns e legat un nucleu',d:'Formula semiempirică a masei estimează energia de legătură a oricărui nucleu din numărul de protoni și de nucleoni.',note:'Modelul picăturii de lichid (Bethe–Weizsäcker). Pentru nuclee ușoare sau exotice abaterile sunt mari, iar tocmai acolo lucrează experimentele premiate.',fn(h){
+  form(h,[['z','Protoni Z',26,1],['a','Nucleoni A',56,1]],s=>{const Z=s.z|0,A=s.a|0;if(!(A>=2&&Z>=1&&Z<A))throw Error('alege 1 ≤ Z < A');const B=semf(Z,A);let bz=1,bb=-1e9;for(let z=1;z<A;z++){const b=semf(z,A);if(b>bb){bb=b;bz=z}}
+    return `<div>Energie de legătură pe nucleon: <span class="big">${fmt(B/A,2)} MeV</span></div><div>Total: <b>${fmt(B,0)} MeV</b>. Pentru A = ${A}, cel mai stabil nucleu are Z = <b>${bz}</b>${bz===Z?' (chiar acesta)':Z<bz?'; nucleul tău are exces de neutroni':'; nucleul tău are exces de protoni'}.</div>`})}},
+{id:'nano',n:'Nanocărăuș',t:'Cum se mișcă o particulă care duce un medicament',d:'Din diametrul unei nanoparticule rezultă cât de repede difuzează, câte particule sunt într-un miligram și ce suprafață oferă.',note:'Relația Stokes–Einstein pentru o sferă în lichid.',fn(h){
+  form(h,[['d','Diametru (nm)',120],['r','Densitate (g/cm³)',1.1,.05],['t','Temperatură (°C)',37],['v','Vâscozitate (mPa·s)',.69,.01]],s=>{const R=s.d*1e-9/2,D=1.380649e-23*(s.t+273.15)/(6*Math.PI*s.v*1e-3*R),m=4/3*Math.PI*R**3*s.r*1000;
+    return `<div>Coeficient de difuzie: <span class="big">${fmt(D*1e12,2)} µm²/s</span></div><div>Particule într-un miligram: <b>${(1e-6/m).toExponential(2)}</b>. Suprafață specifică: <b>${fmt(3/(R*s.r*1e6),1)} m²/g</b>. Un micrometru este străbătut în medie în <b>${fmt(1e-12/(6*D)*1000,0)} ms</b>.</div>`})}},
+{id:'imbogatire',n:'Îmbogățire',t:'Urma omului în sedimente',d:'Factorul de îmbogățire compară un metal din probă cu fondul natural, raportat la un element de referință, și arată cât din el vine din activitatea umană.',note:'EF = (X/Al)probă / (X/Al)fond, cu clasele lui Sutherland. Valorile inițiale sunt un exemplu.',fn(h){
+  form(h,[['x','Metal în probă (mg/kg)',180],['a','Aluminiu în probă (mg/kg)',40000],['y','Metal în fondul natural (mg/kg)',20],['b','Aluminiu în fond (mg/kg)',80000]],s=>{const e=(s.x/s.a)/(s.y/s.b),c=e<2?'fără îmbogățire sau minimă':e<5?'moderată':e<20?'semnificativă':e<40?'foarte mare':'extremă';
+    return `<div>Factor de îmbogățire: <span class="big">${fmt(e,1)}</span></div><div>Îmbogățire <b>${c}</b>.</div>`})}},
+{id:'ghetar',n:'Ghețar',t:'Cât de rece era în epoca glaciară',d:'Din altitudinile între care se întindea un ghețar dispărut rezultă linia lui de echilibru, iar din coborârea ei, răcirea climei.',note:'Metoda raportului altitudinal (THAR) și un gradient termic constant. Valorile inițiale sunt un exemplu, nu date din lucrare.',fn(h){
+  form(h,[['a','Altitudinea frunții ghețarului (m)',1050],['b','Altitudinea circului (m)',2300],['k','Raport THAR',.4,.05],['m','Linia zăpezilor de azi (m)',2900],['g','Gradient termic (°C/km)',6.5,.1]],s=>{const ela=s.a+s.k*(s.b-s.a);
+    return `<div>Linia de echilibru de atunci: <span class="big">${fmt(ela,0)} m</span></div><div>Coborâre de <b>${fmt(s.m-ela,0)} m</b>, adică o climă mai rece cu aproximativ <b>${fmt((s.m-ela)/1000*s.g,1)} °C</b>.</div>`})}},
+{id:'otel',n:'Oțel',t:'Până la ce temperatură ține un stâlp',d:'La incendiu, oțelul își pierde treptat rezistența. Vezi cât de solicitat este un element și la ce temperatură cedează.',note:'Factorii de reducere k_y din EN 1993-1-2. Model simplificat, fără flambaj și fără reducerea rigidității; nu înlocuiește proiectarea.',fn(h){
+  form(h,[['n','Forță axială (kN)',900],['a','Aria secțiunii (cm²)',78],['f','Limită de curgere (MPa)',355],['t','Temperatura oțelului (°C)',550,10]],s=>{const R0=s.a*s.f/10,k=ky(s.t),u=s.n/(R0*k||1e-9),tc=kyInv(s.n/R0);
+    return `<div>Grad de utilizare la ${fmt(s.t,0)} °C: <span class="big">${fmt(100*u,0)} %</span> ${u<=1?'<span class="ok">rezistă</span>':'<span class="no">cedează</span>'}</div><div>Capacitate la rece: <b>${fmt(R0,0)} kN</b>; la cald: <b>${fmt(R0*k,0)} kN</b> (k<sub>y</sub> = ${fmt(k,2)}). Temperatură critică: <b>${s.n>R0?'cedează și la rece':fmt(tc,0)+' °C'}</b>.</div>`})}},
+{id:'pensiune',n:'Pensiune',t:'De la câți oaspeți trăiește o pensiune',d:'Calculează gradul de ocupare de la care o pensiune rurală își acoperă cheltuielile.',note:'Prag de rentabilitate simplu. Valorile inițiale sunt un exemplu inventat.',fn(h){
+  form(h,[['c','Camere',6,1],['p','Preț pe noapte',280],['v','Cost variabil pe noapte',70],['f','Costuri fixe pe an',160000]],s=>{const nn=s.f/(s.p-s.v),cap=s.c*365;if(!(s.p>s.v))throw Error('prețul trebuie să fie mai mare decât costul variabil');
+    return `<div>Prag de rentabilitate: <span class="big">${fmt(100*nn/cap,0)} % ocupare</span></div><div>Adică <b>${fmt(nn,0)} nopți vândute</b> din ${cap} posibile. La 50 % ocupare, rezultatul anual este <b>${fmt(cap*.5*(s.p-s.v)-s.f,0)}</b>.</div>`})}},
+{id:'fito',n:'Fitoremediere',t:'În câți ani curăță plantele un sol',d:'Din concentrațiile de metal în sol, rădăcini și tulpini rezultă strategia potrivită și durata curățării.',note:'Factori de bioconcentrare și translocare; strat de sol de 20 cm cu densitatea 1,3 t/m³. Micorizele pot schimba mult acești factori, iar despre asta e lucrarea premiată.',fn(h){
+  form(h,[['s','Metal în sol (mg/kg)',300],['r','Metal în rădăcini (mg/kg)',450],['t','Metal în partea aeriană (mg/kg)',600],['b','Biomasă recoltată (t/ha pe an)',10],['z','Țintă pentru sol (mg/kg)',100]],s=>{const bcf=s.r/s.s,tf=s.t/s.r,yrs=2.6e6*(s.s-s.z)/(s.b*1000*s.t);
+    return `<div>Strategie: <span class="big">${tf>1?'fitoextracție':'fitostabilizare'}</span></div><div>Factor de bioconcentrare <b>${fmt(bcf,2)}</b>, factor de translocare <b>${fmt(tf,2)}</b>. ${tf>1?'Planta urcă metalul în tulpini; recoltând-o, solul ajunge la țintă în aproximativ <b>'+fmt(yrs,0)+' ani</b>.':'Planta ține metalul în rădăcini și îl fixează în sol, fără să-l scoată.'}</div>`})}},
+{id:'indici',n:'Indici',t:'Cifrele unui caz clinic',d:'Din câteva măsurători de rutină rezultă indicii pe care medicii îi notează în orice caz comentat.',note:'Formule standard. Instrument de învățare; interpretarea aparține medicului.',fn(h){
+  form(h,[['g','Greutate (kg)',82],['i','Înălțime (cm)',175],['s','Tensiune sistolică (mmHg)',135],['d','Tensiune diastolică (mmHg)',85],['v','Vârstă (ani)',55,1]],s=>{const b=s.g/(s.i/100)**2,c=b<18.5?'subponderal':b<25?'normal':b<30?'supraponderal':'obezitate';
+    return tbl(['Indice','Valoare'],[['Indice de masă corporală',fmt(b,1)+' kg/m² ('+c+', clasificarea OMS)'],['Tensiune arterială medie',fmt((s.s+2*s.d)/3,0)+' mmHg'],['Presiunea pulsului',fmt(s.s-s.d,0)+' mmHg'],['Frecvență cardiacă maximă teoretică',fmt(220-s.v,0)+' bătăi/min']])})}},
+{id:'sarcina',n:'Sarcină',t:'Data probabilă a nașterii',d:'Din prima zi a ultimei menstruații rezultă vârsta sarcinii și data probabilă a nașterii.',note:'Regula lui Naegele (280 de zile). Datarea se confirmă ecografic de către medic.',fn(h){
+  form(h,[['d','Prima zi a ultimei menstruații',iso(new Date(Date.now()-70*day))]],s=>{const st=new Date(s.d+'T00:00:00Z');if(isNaN(st))throw Error('alege o dată');const ga=fl((Date.now()-st)/day);
+    return `<div>Data probabilă a nașterii: <span class="big">${roDate(new Date(+st+280*day))}</span></div>`+(ga>=0&&ga<=300?`<div>Vârsta sarcinii azi: <b>${fl(ga/7)} săptămâni și ${ga%7} zile</b> (trimestrul ${ga<98?'I':ga<196?'II':'III'}).</div>`:'')})}},
+{id:'vitalitate',n:'Vitalitate',t:'Supraviețuiește o limbă',d:'O limbă trăiește cât timp părinții o dau copiilor. Vezi câți vorbitori rămân după câteva generații.',note:'Model simplu al transmiterii între generații. Valorile inițiale sunt un exemplu inventat, nu date despre aromâni.',fn(h){
+  form(h,[['n','Vorbitori azi',8000],['p','Copii care învață limba, din 100 de părinți vorbitori',70],['g','Generații',5,1]],(s,cv)=>{const pts=[];for(let k=0;k<=Math.min(20,Math.max(1,s.g|0));k++)pts.push([k,s.n*(s.p/100)**k]);plot(cv,[{pts}],{xl:'generații',yl:'vorbitori',y0:0});
+    return `<div>După ${pts.length-1} generații: <span class="big">${fmt(pts[pts.length-1][1],0)} vorbitori</span></div>`+(s.p<100?`<div>Numărul se înjumătățește la fiecare <b>${fmt(Math.log(.5)/Math.log(s.p/100),1)} generații</b>.</div>`:'')},{canvas:200})}},
+
+/* ---------- nivelul 3: analiză de text și date ---------- */
+{id:'zipf',n:'Zipf',t:'Legea ascunsă a oricărui text',d:'În orice limbă, al doilea cuvânt ca frecvență apare cam de două ori mai rar decât primul, al treilea de trei ori mai rar. Lipește un text și verifică.',note:'Legea lui Zipf: frecvența × rangul rămâne aproape constantă. Cu cât textul e mai lung, cu atât se vede mai bine.',fn(h){
+  text(h,'Text','Limba este un organ al omului și o unealtă a minții. Omul vorbește fiindcă trupul îi îngăduie, iar mintea îi cere. Fiecare cuvânt are o formă și un rost, iar forma și rostul se schimbă cu vremea. Ce rămâne este legea: cuvintele scurte și dese duc greul, iar cele lungi și rare duc înțelesul.',(v,out)=>{const w=words(v),f={};w.forEach(x=>f[x]=(f[x]||0)+1);const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,10);if(!top.length)throw Error('scrie câteva cuvinte');
+    out.innerHTML=`<div>${w.length} cuvinte, ${Object.keys(f).length} diferite.</div>`+tbl(['Rang','Cuvânt','Apariții','Rang × apariții'],top.map((t,i)=>[i+1,esc(t[0]),t[1],(i+1)*t[1]]))},'out')}},
+{id:'proza',n:'Proză',t:'Radiografia unei pagini',d:'Măsoară ritmul unei pagini de proză: lungimea frazelor, bogăția vocabularului, cea mai lungă frază.',note:'Statistici de stil. Textul inițial este scris pentru exemplu, nu este din cartea premiată.',fn(h){
+  text(h,'Pagină de proză','Piatra stătea în palma lui, rece. O lovi de alta. Sări o scânteie, apoi încă una, și în întunericul peșterii fețele celor adunați se văzură pentru o clipă, toate, cu ochii mari. Nimeni nu spuse nimic. Focul avea să vină mai târziu.',(v,out)=>{const se=v.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean),w=words(v);if(!w.length)throw Error('scrie câteva fraze');const ls=se.map(x=>words(x).length);
+    out.innerHTML=tbl(['Măsură','Valoare'],[['Fraze',se.length],['Cuvinte',w.length],['Cuvinte pe frază (medie)',fmt(w.length/se.length,1)],['Cea mai lungă frază',Math.max(...ls)+' cuvinte'],['Cea mai scurtă frază',Math.min(...ls)+' cuvinte'],['Litere pe cuvânt (medie)',fmt(sum(w.map(x=>x.length))/w.length,1)],['Bogăția vocabularului',fmt(100*new Set(w).size/w.length,0)+' % cuvinte diferite']])},'out')}},
+{id:'vers',n:'Vers',t:'Măsura și rima unei strofe',d:'Scrie câteva versuri; aplicația numără silabele fiecăruia și găsește schema rimelor.',note:'Numărătoare aproximativă a silabelor (diftongii și eliziunile românești sunt greu de prins prin reguli). Strofa inițială este scrisă pentru exemplu.',fn(h){
+  text(h,'Versuri','Pe dealul vechi se-aprinde luna plină,\nȘi codrul tace-n umbra lui adâncă;\nDin depărtări coboară o lumină,\nIar apa cântă veșnic lângă stâncă.',(v,out)=>{const ls=v.split('\n').map(x=>x.trim()).filter(Boolean),ends={};let k=0;
+    const rows=ls.map(l=>{const ws=l.toLowerCase().replace(/-/g,'').match(/[a-zăâîșşțţ]+/g)||[],n=sum(ws.map(w=>{let c=syl(w);if(c>1&&/[^aeiouăâî]i$/.test(w)&&!/[bcdfghptv][lr]i$/.test(w))c--;return c})),e=(ws[ws.length-1]||'').slice(-3);if(!(e in ends))ends[e]=String.fromCharCode(65+k++);return[esc(l),n,ends[e]]});
+    out.innerHTML=`<div>Schema rimelor: <span class="big">${rows.map(r=>r[2]).join('')}</span></div>`+tbl(['Vers','Silabe','Rimă'],rows)},'out')}},
+{id:'scena',n:'Scenă',t:'Cine vorbește cel mai mult într-o piesă',d:'Lipește un fragment de piesă, cu replici de forma „NUME: text”. Vezi câte replici și câte cuvinte are fiecare personaj.',note:'Dialogul inițial este inventat pentru exemplu.',fn(h){
+  text(h,'Fragment de piesă','ANA: Ai adus scrisoarea?\nMIHAI: Am adus-o. Dar nu cred că vrei să o citești acum, cu toată lumea în casă.\nANA: Dă-mi-o.\nBUNICA: Copii, la masă!\nMIHAI: Vezi? Ți-am spus eu.',(v,out)=>{const p={};v.split('\n').forEach(l=>{const m=/^\s*([^:]{1,30}):\s*(.+)$/.exec(l);if(m){const k=m[1].trim();p[k]=p[k]||[0,0];p[k][0]++;p[k][1]+=words(m[2]).length}});const tot=sum(Object.values(p).map(x=>x[1]));if(!tot)throw Error('scrie replici de forma „NUME: text”');
+    out.innerHTML=tbl(['Personaj','Replici','Cuvinte','Din text'],Object.entries(p).sort((a,b)=>b[1][1]-a[1][1]).map(([k,x])=>[esc(k),x[0],x[1],fmt(100*x[1]/tot,0)+' %']))},'out')}},
+{id:'cronologie',n:'Cronologie',t:'Așază o viață pe axa timpului',d:'Scrie evenimentele unei vieți, câte unul pe rând, în forma „an: eveniment”. Aplicația le ordonează și calculează vârstele și intervalele.',note:'Exemplul inițial: repere binecunoscute din viața lui Vasile Voiculescu. Înlocuiește-le cu orice biografie.',fn(h){
+  text(h,'Evenimente','1884: se naște la Pârscov, Buzău\n1916: debutează cu volumul „Poezii”\n1958: este arestat\n1962: este eliberat\n1963: moare la București',(v,out)=>{const ev=v.split('\n').map(l=>/^\s*(-?\d{1,4})\s*[:\-–]\s*(.+)$/.exec(l)).filter(Boolean).map(m=>[+m[1],m[2]]).sort((a,b)=>a[0]-b[0]);if(!ev.length)throw Error('scrie rânduri de forma „1884: eveniment”');
+    out.innerHTML=`<div>Întindere: <span class="big">${ev[ev.length-1][0]-ev[0][0]} ani</span></div>`+tbl(['An','Vârstă','După','Eveniment'],ev.map((e,i)=>[e[0],e[0]-ev[0][0]+' ani',i?'+'+(e[0]-ev[i-1][0])+' ani':'—','<span style="white-space:normal">'+esc(e[1])+'</span>']))},'out')}},
+{id:'inegalitate',n:'Inegalitate',t:'Cât de egal se împart veniturile',d:'Scrie veniturile unei comunități, separate prin spații. Vezi coeficientul Gini, sărăcia relativă și efectul unei redistribuiri.',note:'Gini și pragul de 60 % din mediană sunt măsurile uzuale în statistica socială. Veniturile inițiale sunt inventate.',fn(h){
+  text(h,'Venituri lunare','1800 2100 2400 2600 3000 3300 3900 4800 6500 14000',(v,out,s)=>{const a=nums(v).filter(x=>x>=0);if(a.length<2)throw Error('scrie cel puțin două venituri');const t=Math.max(0,Math.min(100,s.t))/100,pool=sum(a)*t/a.length,b=a.map(x=>x*(1-t)+pool),pov=x=>{const p=.6*median(x);return 100*x.filter(y=>y<p).length/x.length};
+    const palma=x=>{x=x.slice().sort((p,q)=>p-q);const n=x.length,lo=sum(x.slice(0,Math.max(1,Math.floor(n*.4))));return lo?sum(x.slice(n-Math.max(1,Math.ceil(n*.1))))/lo:NaN};
+    out.innerHTML=tbl(['Măsură','Înainte','După redistribuire'],[['Coeficient Gini',fmt(gini(a),3),fmt(gini(b),3)],['Raport Palma (cei mai bogați 10 % față de cei mai săraci 40 %)',fmt(palma(a),2),fmt(palma(b),2)],['Venit median',fmt(median(a),0),fmt(median(b),0)],['Sub pragul de sărăcie relativă',fmt(pov(a),0)+' %',fmt(pov(b),0)+' %'],['Cel mai mic venit',fmt(Math.min(...a),0),fmt(Math.min(...b),0)],['Cel mai mare venit',fmt(Math.max(...a),0),fmt(Math.max(...b),0)]])},'out',[['t','Cotă redistribuită egal (%)',10]])}},
+{id:'discurs',n:'Discurs',t:'Recunoaște tiparele retoricii populiste',d:'Lipește un discurs; aplicația numără patru familii de cuvinte tipice retoricii populiste: poporul, elitele vinovate, dușmanul și salvarea.',note:'Numărătoare brută de cuvinte, pe un dicționar mic. Arată tipare de limbaj dintr-un text, nu judecă oameni sau partide. Textul inițial este inventat.',fn(h){
+  const C={'Poporul':['popor','neam','națiun','oamenii simpli'],'Elitele vinovate':['elit','sistem','oligarh','corup','politicieni'],'Dușmanul':['trădăt','străin','dușman','vândut'],'Salvarea':['salv','mântui','renașt','deștept','curăț']};
+  text(h,'Discurs','Poporul acesta a fost mințit prea mult. Elitele corupte și sistemul lor au vândut țara străinilor. Dar neamul se va deștepta, iar noi îl vom salva de trădători.',(v,out)=>{const l=v.toLowerCase(),n=words(v).length||1;let tot=0;const rows=Object.entries(C).map(([k,st])=>{const c=sum(st.map(x=>l.split(x).length-1));tot+=c;return[k,c,fmt(1000*c/n,0)]});
+    out.innerHTML=`<div>Marcaje: <span class="big">${fmt(1000*tot/n,0)} la mia de cuvinte</span></div>`+tbl(['Familie','Apariții','La mia de cuvinte'],rows)},'out')}},
+{id:'clauze',n:'Clauze',t:'Găsește dezechilibrele dintr-un contract',d:'Lipește un contract; aplicația semnalează formulările care, de obicei, avantajează o singură parte.',note:'Căutare după expresii tipice. Semnalează locuri de recitit, nu stabilește că o clauză este abuzivă. Nu este consultanță juridică. Textul inițial este inventat.',fn(h){
+  const P=[[/unilateral/,'Modificare sau încetare unilaterală: verifică dacă dreptul este reciproc.'],[/fără (nicio |vreo )?(notificare|preaviz|justificare)/,'Fără preaviz sau justificare: cealaltă parte nu se poate pregăti.'],[/exclusiv/,'Exclusivitate: verifică durata și contraprestația.'],[/renunț/,'Renunțare la drepturi: verifică la ce anume se renunță.'],[/penalit/,'Penalități: verifică dacă se aplică ambelor părți și dacă au plafon.'],[/irevocabil/,'Angajament irevocabil: verifică posibilitățile de ieșire.'],[/în orice moment/,'„În orice moment”: drept discreționar.'],[/nu răspunde|exonerat|nicio răspundere/,'Limitare de răspundere: verifică dacă e simetrică.'],[/prelungește (automat|de drept)|tacit/,'Prelungire automată: notează termenul de denunțare.']];
+  text(h,'Text de contract','Furnizorul poate modifica unilateral prețul, în orice moment, fără notificare prealabilă. Beneficiarul renunță la orice pretenții și datorează penalități de 1 % pe zi. Contractul se prelungește automat cu câte un an.',(v,out)=>{const hits=v.split(/(?<=[.;!?])\s+/).flatMap(se=>P.filter(p=>p[0].test(se.toLowerCase())).map(p=>[esc(se.trim()),p[1]]));
+    out.innerHTML=`<div>Locuri de recitit: <span class="big">${hits.length}</span></div>`+(hits.length?tbl(['Formulare','De ce merită recitită'],hits.map(x=>x.map(y=>'<span style="white-space:normal">'+y+'</span>'))):'<div>Nicio expresie din listă nu apare în text.</div>')},'out')}},
+{id:'dezbatere',n:'Dezbatere',t:'Cântărește argumentele pro și contra',d:'Scrie argumentele unei dezbateri, câte unul pe rând, cu greutatea lor: „+3” pentru un argument puternic pro, „−2” pentru unul contra.',note:'Unealta pune ordine în argumente; greutățile sunt ale tale. Subiectul inițial este inventat și neutru.',fn(h){
+  text(h,'Argumente','+3 Aerul din centru devine mai curat\n+2 Străzile sunt mai sigure pentru copii\n-3 Locuitorii vârstnici ajung mai greu la medic\n-1 Comercianții pierd o parte din clienți\n+1 Crește valoarea locuințelor',(v,out)=>{const a=v.split('\n').map(l=>/^\s*([+\-−]?\d+)\s+(.+)$/.exec(l)).filter(Boolean).map(m=>[+m[1].replace('−','-'),m[2]]);if(!a.length)throw Error('scrie rânduri de forma „+2 argument”');const p=sum(a.filter(x=>x[0]>0).map(x=>x[0])),c=-sum(a.filter(x=>x[0]<0).map(x=>x[0]));
+    out.innerHTML=`<div>Pro <b>${p}</b> · Contra <b>${c}</b> · Balanță: <span class="big">${p-c>0?'+':''}${p-c}</span></div>`+tbl(['Greutate','Argument'],a.sort((x,y)=>Math.abs(y[0])-Math.abs(x[0])).map(x=>[(x[0]>0?'+':'')+x[0],'<span style="white-space:normal">'+esc(x[1])+'</span>']))+`<p class="mut">Argumentul cel mai greu de fiecare parte merită verificat primul: dacă el cade, balanța se schimbă.</p>`},'out')}},
+{id:'proteina',n:'Proteină',t:'Are proteina bilet de ieșire din celulă',d:'Lipește secvența de aminoacizi a unei proteine. Aplicația îi calculează masa și caută la capătul N regiunea hidrofobă a unui peptid semnal clasic.',note:'Criteriu foarte simplificat (scala Kyte–Doolittle, fereastră de 9 aminoacizi). Secvența inițială este inventată. Proteinele secretate fără peptid semnal folosesc căile neconvenționale studiate în lucrările premiate.',fn(h){
+  text(h,'Secvență (cod cu o literă)','MKWVTFISLLLLFSSAYSRGVFRRDTHKSEIAHRFKDLGEEHFKGLVLIAFSQYLQQCPF',(v,out)=>{const q=v.toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY]/g,'');if(q.length<10)throw Error('secvența trebuie să aibă cel puțin 10 aminoacizi');let mx=-9;for(let i=0;i+9<=Math.min(30,q.length);i++)mx=Math.max(mx,sum([...q.slice(i,i+9)].map(c=>KD[c]))/9);
+    out.innerHTML=tbl(['Măsură','Valoare'],[['Lungime',q.length+' aminoacizi'],['Masă moleculară',fmt((sum([...q].map(c=>AAM[c]))+18.02)/1000,2)+' kDa'],['Hidrofobicitate medie (GRAVY)',fmt(sum([...q].map(c=>KD[c]))/q.length,2)],['Vârf hidrofob în primii 30 de aminoacizi',fmt(mx,2)]])+`<div>${mx>=2?'<span class="ok">Regiune hidrofobă la capătul N: posibil peptid semnal, deci secreție pe calea clasică.</span>':'Fără peptid semnal evident: dacă proteina ajunge totuși în afara celulei, o face pe o cale neconvențională.'}</div>`},'out')}},
+{id:'biodiv',n:'Biodiversitate',t:'Cât de bogată e o pajiște',d:'Scrie câți indivizi ai numărat din fiecare specie. Vezi bogăția, indicii Shannon și Simpson și echitatea.',note:'Indicii clasici ai ecologiei. Numerele inițiale sunt un releveu inventat.',fn(h){
+  text(h,'Indivizi pe specie','42 31 18 9 6 4 2 1 1',(v,out)=>{const a=nums(v).filter(x=>x>0),N=sum(a);if(a.length<1)throw Error('scrie cel puțin un număr');const H=-sum(a.map(x=>x/N*Math.log(x/N))),D=1-sum(a.map(x=>(x/N)**2));
+    out.innerHTML=tbl(['Măsură','Valoare'],[['Specii',a.length],['Indivizi',N],['Indice Shannon H′',fmt(H,3)],['Indice Simpson (1 − D)',fmt(D,3)],['Echitate Pielou',a.length>1?fmt(H/Math.log(a.length),3):'—'],['Număr efectiv de specii',fmt(Math.exp(H),1)]])},'out')}},
+{id:'aliniere',n:'Aliniere',t:'Compară două secvențe sau două cuvinte',d:'Scrie două șiruri, pe două rânduri: gene, proteine sau cuvinte. Aplicația le aliniază optim și arată unde diferă.',note:'Algoritmul Needleman–Wunsch (potrivire +1, nepotrivire −1, gol −1), același în bioinformatică și în compararea textelor.',fn(h){
+  text(h,'Două secvențe','ATGGCCCTGTGGATGCGC\nATGCCCTTGTGGTGCGA',(v,out)=>{const l=v.split('\n').map(x=>x.trim()).filter(Boolean);if(l.length<2)throw Error('scrie două rânduri');if(l[0].length*l[1].length>4e6)throw Error('secvențele sunt prea lungi');const r=nw(l[0],l[1]);
+    out.innerHTML=`<div>Identitate: <span class="big">${fmt(100*r.id,0)} %</span> · scor ${r.score}</div><div class="mono scroll" style="white-space:pre">${esc(r.x)}\n${esc(r.z)}\n${esc(r.y)}</div>`},'out')}},
+
+{id:'clasa',n:'Clasă',t:'Distribuția măsurătorilor unui grup',d:'Fiecare participant face o măsurătoare (un timp de reacție, o estimare, o lungime) și o spune cu voce tare sau o scrie pe tablă. Lipește toate valorile aici și privește distribuția grupului.',note:'Fără rețea: valorile se adună de mână. Legarea directă a telefoanelor la proiector cere un server și nu încape într-o pagină offline. Valorile inițiale sunt inventate.',fn(h){
+  text(h,'Valorile grupului','312 287 345 298 276 401 265 330 291 318 355 284 302 269 377',(v,out)=>{const a=nums(v);if(a.length<3)throw Error('scrie cel puțin trei valori');const m=sum(a)/a.length,sd=Math.sqrt(sum(a.map(x=>(x-m)**2))/(a.length-1)),lo=Math.min(...a),hi=Math.max(...a),k=Math.min(10,Math.max(3,Math.round(Math.sqrt(a.length)))),w=(hi-lo)/k||1,c=Array(k).fill(0);a.forEach(x=>c[Math.min(k-1,Math.floor((x-lo)/w))]++);const mx=Math.max(...c);
+    out.innerHTML=`<div>Media grupului: <span class="big">${fmt(m,1)}</span></div><div>${a.length} valori · mediană <b>${fmt(median(a),1)}</b> · abatere standard <b>${fmt(sd,1)}</b> · de la ${fmt(lo,1)} la ${fmt(hi,1)}</div>`+tbl(['Interval','Câți','Distribuție'],c.map((n,i)=>[fmt(lo+i*w,1)+' – '+fmt(lo+(i+1)*w,1),n,'<span style="float:left;color:var(--acc)">'+'█'.repeat(Math.round(20*n/mx))+'</span>']))},'out')}},
+
+/* ---------- nivelul 4: modele și grafice ---------- */
+{id:'culoare',n:'Culoare',t:'Armonii pornind de la o nuanță',d:'Alege o culoare; vezi complementara, triada și vecinele ei, cum le-ar așeza un pictor pe paletă.',note:'Armonii pe cercul cromatic HSL.',fn(h){
+  form(h,[['h','Nuanță (0–360)',210,1],['s','Saturație (%)',60,1],['l','Luminozitate (%)',45,1]],s=>'<div class="sws">'+[['Culoarea ta',0],['Complementară',180],['Triadă',120],['Triadă',240],['Vecină',30],['Vecină',-30]].map(([n,o])=>{const c=`hsl(${((s.h+o)%360+360)%360},${s.s}%,${s.l}%)`;return `<div><div class="sw" style="background:${c}"></div><span class="mut">${n}<br>${c}</span></div>`}).join('')+'</div>')}},
+{id:'tesatura',n:'Țesătură',t:'Desenează un motiv de scoarță',d:'Generează un motiv geometric simetric, ca pe o scoarță sau o tapiserie. Schimbă sămânța pentru alt model.',note:'Motiv generat aleator, cu simetrie în patru; nu reproduce lucrările artistei.',fn(h){
+  form(h,[['k','Sămânță',7,1],['n','Mărime (4–14)',9,1]],(s,cv)=>{const c=cv.getContext('2d'),n=Math.max(4,Math.min(14,s.n|0)),sz=cv.height/(2*n),x0=(cv.width-cv.height)/2,pal=['#7a1f1f','#1d2d50','#e9dfc4','#c79a2b'];let r=(Math.abs(s.k|0)*2654435761+1)%2147483647||7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+    c.fillStyle='#e9dfc4';c.fillRect(0,0,cv.width,cv.height);for(let i=0;i<n;i++)for(let j=0;j<=i;j++){c.fillStyle=pal[fl(rnd()*4)];[[i,j],[j,i]].forEach(([a,b])=>[[a,b],[2*n-1-a,b],[a,2*n-1-b],[2*n-1-a,2*n-1-b]].forEach(([p,q])=>c.fillRect(x0+p*sz,q*sz,sz+.5,sz+.5)))}return ''},{canvas:320})}},
+{id:'filotaxie',n:'Filotaxie',t:'Unghiul de aur din floarea-soarelui',d:'Plantele își așază semințele și frunzele la un unghi constant. La 137,5° apar spiralele din floarea-soarelui; schimbă puțin unghiul și ordinea dispare.',note:'Modelul lui Vogel: r = c·√n, θ = n·unghi.',fn(h){
+  form(h,[['n','Semințe',700,10],['a','Unghi (°)',137.508,.001]],(s,cv)=>{const c=cv.getContext('2d'),N=Math.max(1,Math.min(4000,s.n|0)),R=cv.height/2-8,cs=getComputedStyle(document.documentElement);c.clearRect(0,0,cv.width,cv.height);
+    for(let i=1;i<=N;i++){const r=R*Math.sqrt(i/N),t=i*s.a*Math.PI/180;c.fillStyle=cs.getPropertyValue(i%2?'--acc':'--acc2');c.beginPath();c.arc(cv.width/2+r*Math.cos(t),cv.height/2+r*Math.sin(t),Math.max(1.5,R/Math.sqrt(N)*.45),0,7);c.fill()}return ''},{canvas:380})}},
+{id:'scari',n:'Scări',t:'Aceeași gamă, patru acordaje',d:'Ascultă aceeași scară în temperamentul egal de azi, în acordajul pitagoreic, în cel mezotonic al orgilor vechi și în diatonicul muzicii psaltice.',note:'Trepte în cenți. Diatonicul psaltic urmează împărțirea în 72 de secțiuni (12–10–8) a Comisiei patriarhale din 1881.',fn(h){
+  const S={'Temperament egal':[0,200,400,500,700,900,1100,1200],'Pitagoreic':[0,203.9,407.8,498,702,905.9,1109.8,1200],'Mezotonic (sfert de comă)':[0,193.2,386.3,503.4,696.6,889.7,1082.9,1200],'Diatonic psaltic':[0,200,366.7,500,700,900,1066.7,1200]},row=el('div','row');
+  Object.entries(S).forEach(([k,c])=>btn(row,'Ascultă: '+k,()=>play(c.map(x=>261.63*2**(x/1200)),.5,.38),'btn sec'));h.appendChild(row);
+  h.appendChild(el('div','out',tbl(['Treapta',...Object.keys(S)],[0,1,2,3,4,5,6,7].map(i=>[i+1,...Object.values(S).map(c=>fmt(c[i],1))]))+'<p class="mut">Diferențele sunt de câțiva cenți, dar se aud: treapta a treia și a șaptea sunt mai joase în diatonicul psaltic și în cel mezotonic.</p>'))}},
+{id:'cor',n:'Cor',t:'Patru voci, o cadență',d:'Ascultă o cadență simplă pentru cor mixt, în tonalitatea pe care o alegi, și vezi nota fiecărei voci.',note:'Cadența I–IV–V–I, scrisă pentru exemplu; nu este un fragment din lucrarea premiată.',fn(h){
+  const CH=[['I',[48,64,67,72]],['IV',[53,65,69,72]],['V',[55,62,67,71]],['I',[48,64,67,72]]],out=el('div','out');
+  const f=form(h,[['k','Tonalitate: semitonuri peste Do (0–11)',0,1]],s=>{const k=((s.k|0)%12+12)%12;return `<div>Tonalitatea <span class="big">${NOTE[k]} major</span></div>`+tbl(['Acord','Bas','Tenor','Alto','Sopran'],CH.map(([n,v])=>[n,...v.map(m=>NOTE[(m+k)%12])]))});
+  btn(h,'Cântă cadența',()=>{const k=((f.st.k|0)%12+12)%12;play(CH.map(([n,v])=>v.map(m=>440*2**((m+k-69)/12))),1.1,.9)});h.appendChild(out)}},
+
+/* ---------- nivelul 5: simulări și algoritmi ---------- */
+{id:'reactie',n:'Reacție',t:'Cât de iute răspunde creierul',d:'Apasă când se schimbă culoarea. Timpul de reacție simplu este una dintre măsurile cu care se urmărește viteza de procesare a creierului.',note:'Joc de măsurare, influențat de ecran, de deget și de oboseală. Nu este un test medical și nu spune nimic despre vreo boală.',fn(h){
+  const pad=btn(h,'Apasă ca să începi',null,'pad'),out=el('div','out');h.appendChild(out);let st=0,t0=0,tm=null;const res=[];
+  pad.onclick=()=>{if(st===0||st===3){st=1;pad.textContent='Așteaptă culoarea…';pad.dataset.s='w';tm=setTimeout(()=>{st=2;t0=performance.now();pad.textContent='Acum!';pad.dataset.s='g'},1200+Math.random()*2500)}
+    else if(st===1){clearTimeout(tm);st=0;pad.dataset.s='';pad.textContent='Prea devreme. Apasă ca să reiei'}
+    else{res.push(performance.now()-t0);st=3;pad.dataset.s='';pad.textContent=fmt(res[res.length-1],0)+' ms · apasă pentru încă o încercare';const r=res.slice(-5);out.innerHTML=`<div>Media ultimelor ${r.length} încercări: <span class="big">${fmt(sum(r)/r.length,0)} ms</span></div><div>Cea mai bună: <b>${fmt(Math.min(...res),0)} ms</b> din ${res.length} încercări.</div>`}}}},
+{id:'tutor',n:'Tutor',t:'Un profesor care se adaptează la tine',d:'Rezolvă exerciții de calcul. După fiecare răspuns, dificultatea urcă sau coboară, ca să rămâi mereu la limita a ceea ce știi.',note:'Adaptare simplă în trepte, principiul de bază al sistemelor inteligente de instruire. Lucrările premiate folosesc inteligență artificială și realitate mixtă, care nu încap într-o pagină offline.',fn(h){
+  let L=1,ok=0,n=0,ans=0;const q=el('div','big'),row=el('div','row'),i=el('input'),out=el('div','out');i.type='number';i.id='tutor-r';i.setAttribute('aria-label','Răspunsul tău');i.style.width='8em';
+  const nx=()=>{const k=Math.max(1,Math.round(L)),m=10**Math.min(3,Math.ceil(k/2)),a=1+fl(Math.random()*m*.9),b=1+fl(Math.random()*m*.9);if(k%2){ans=a+b;q.textContent=a+' + '+b+' = ?'}else{const c=2+fl(Math.random()*(3+k));ans=a*c;q.textContent=a+' × '+c+' = ?'}i.value=''};
+  const chk=()=>{if(i.value==='')return;n++;const g=+i.value===ans;if(g){ok++;L=Math.min(8,L+.5)}else L=Math.max(1,L-.5);out.innerHTML=(g?'<span class="ok">Corect.</span>':'<span class="no">Răspunsul era '+ans+'.</span>')+`<div>Dificultate: <b>${fmt(L,1)}</b> din 8 · ${ok} corecte din ${n}</div>`;nx()};
+  i.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});row.appendChild(i);btn(row,'Verifică',chk);h.append(q,row,out);nx()}}
+);
+
+/* macaraua primește și învățarea prin întărire */
+{const m=LABS.find(l=>l.id==='macara');
+m.d='O macara mută sarcina 1 m. Trei regulatoare se întrec: unul simplu, unul reglat de Slime Mould Algorithm și unul care învață prin întărire (PPO), singur sau pornind de la soluția SMA.';
+m.note='Model 2D simplificat (cărucior cu pendul, accelerație limitată la 2 m/s²). PPO este aici în forma lui minimă: politică gaussiană liniară, obiectiv cu tăiere la 0,2, fără rețea neuronală. Lucrarea premiată folosește rețele și o macara reală.';
+m.fn=function(h){form(h,[['L','Lungimea cablului (m)',1.2,.1]],(s,cv)=>{const L=Math.max(.2,s.L),nv=[2,2.5,0,0],r=sma(g=>craneSim(g,L),[0,0,-20,-10],[12,12,20,10]),p1=ppo(nv,L),p2=ppo(r.best,L);
+  const T=[['Regulator simplu',nv],['PPO pornit de la cel simplu',p1.w],['SMA',r.best],['SMA, apoi PPO',p2.w]].map(([n,g])=>({n,g,...craneSim(g,L,1)})),sw=t=>Math.max(...t.tr.slice(150).map(p=>Math.abs(p[2]))),best=Math.min(...T.map(t=>t.J));
+  plot(cv,[T[3],T[1],T[0]].map(t=>({pts:t.tr.map(p=>[p[0],p[1]]),name:t.n})),{xl:'timp (s)',yl:'poziția sarcinii (m)',y0:0,y1:1.4});
+  return tbl(['Regulator','Cost ITAE','Balans maxim după 3 s','kp · kd · kθ · kω'],T.map(t=>[t.J===best?'<b>'+t.n+'</b>':t.n,fmt(t.J,3),fmt(sw(t),2)+'°',t.g.map(x=>fmt(x,1)).join(' · ')]))+`<p class="mut">PPO a rulat 40 de iterații a câte 16 episoade. Căutarea și învățarea sunt aleatoare, deci fiecare rulare dă valori puțin diferite.</p>`},{canvas:300,button:'Antrenează din nou'})}}
+
+/* ===================== V5: OPT LIMBI PENTRU NAVIGARE ȘI NUMELE UNELTELOR ===================== */
+const UIK=['Premiile Academiei Române pentru anul 2024, făcute unelte pe care le poți folosi azi.','Conținutul uneltelor (câmpuri, rezultate, explicații) este deocamdată doar în română.','Unelte, de la simplu la complex','Conversii','Calcule','Analiză de text și date','Modele și grafice','Simulări și algoritmi','Atelierul tău','Unelte','Misiuni','Axa timpului','Universul tău','Pecetea autorului','Ediția','Jurnal','Atelier','Catalog','Lanțul viu','Foaia de calcul','Caută invers','Incertitudine','Pune pe raft','Motiv muzical','Ascultă graficul','Grafic braille','Ce contează','Valabilitate','Leagă un câmp','În jurnal','Capsulă de prognoză','Valori inițiale','Caută după titlu, autor sau premiu','Nivelul'];
+const I18N={
+en:{ui:["Romanian Academy prizes for 2024, turned into tools you can use today.","Tool contents (fields, results, explanations) are in Romanian only for now.","Tools, from simple to complex","Conversions","Calculations","Text and data analysis","Models and charts","Simulations and algorithms","Your workshop","Tools","Missions","Timeline","Your universe","Author's seal","Edition","Journal","Workshop","Catalogue","Living chain","Calculation sheet","Solve backwards","Uncertainty","Put on shelf","Musical motif","Listen to chart","Braille chart","What matters","Validity","Link a field","To journal","Forecast capsule","Reset values","Search by title, author or prize","Level"],
+t:{decizie:"Decision|Choose well among options, with four methods",galois:"Galois|How rare is a perfect-square discriminant",filogenie:"Phylogeny|Evolutionary tree from DNA sequences",hall:"Hall|Hall polynomials in the simplest case",macara:"Crane|An algorithm learns to stop the sway",impedanta:"Impedance|Nyquist plot of a heterogeneous material",nanopor:"Nanopore|Count molecules one by one",zgomot:"Seismic noise|Wave speed from ambient noise",datare:"Dating|Age of sediments and rocks",val:"Waves|How much energy the sea carries",turbina:"Turbine|Which hydraulic turbine fits",elasto:"Elastography|From wave speed to tissue stiffness",datorie:"Public debt|Where a country's debt is heading",credit:"Indebtedness|How much credit you can safely carry",populatie:"Population|In how many years a community halves",vermi:"Vermicompost|From grape pomace to fertiliser",bayes:"Evidence|How far a piece of evidence should move you",inscriptii:"Inscriptions|Expand Latin epigraphic abbreviations",chirilice:"Cyrillic|Write as in old Romanian prints",braille:"Braille|Tactile labels for maps",valeat:"Year of the world|Byzantine-era year in Cyrillic numerals",greaca:"Greek|Read a Greek text in Latin letters",monede:"Coins|What a denarius was worth",banda:"Band gap|What colour a polymer emits",chiral:"Chirality|The right and left hand of molecules",udare:"Wetting|How welcoming a surface is",drum:"Route|Distance between two cities",proportii:"Proportions|Size a pavilion",paritate:"Parity|How much room women have in an elected body",doza:"Intake|How much of an active substance food gives you",carbonat:"Carbonate|How fast a limestone platform grows",ceramica:"Pottery|Rebuild the vessel from a sherd",calendar:"Calendar|Old style, new style and the date of Easter",convergenta:"Convergence|How close a country is to the euro",termene:"Deadlines|Last day of a procedural time limit",program:"Schedule|How much time the child spends with each parent",vreme:"Weather|What the air feels like",aerofoto:"Aerial photo|What a camera sees from the air",laser:"Laser|Can a beam ignite a mixture",perovskit:"Perovskite|Do the ions fit into a perovskite",nucleu:"Nucleus|How tightly a nucleus is bound",nano:"Nanocarrier|How a drug-carrying particle moves",imbogatire:"Enrichment|The human trace in sediments",ghetar:"Glacier|How cold the ice age was",otel:"Steel|Up to what temperature a column holds",pensiune:"Guesthouse|How many guests a guesthouse needs",fito:"Phytoremediation|How many years plants need to clean a soil",indici:"Indices|The numbers of a clinical case",sarcina:"Pregnancy|Estimated due date",vitalitate:"Vitality|Will a language survive",zipf:"Zipf|The hidden law of any text",proza:"Prose|X-ray of a page",vers:"Verse|Metre and rhyme of a stanza",scena:"Stage|Who speaks most in a play",cronologie:"Chronology|Lay a life on the time axis",inegalitate:"Inequality|How evenly incomes are shared",discurs:"Speech|Spot the patterns of populist rhetoric",clauze:"Clauses|Find the imbalances in a contract",dezbatere:"Debate|Weigh the arguments for and against",proteina:"Protein|Does the protein have an exit ticket from the cell",biodiv:"Biodiversity|How rich a meadow is",aliniere:"Alignment|Compare two sequences or two words",clasa:"Class|Distribution of a group's measurements",culoare:"Colour|Harmonies from one hue",tesatura:"Weave|Draw a carpet motif",filotaxie:"Phyllotaxis|The golden angle in the sunflower",scari:"Scales|One scale, four tunings",cor:"Choir|Four voices, one cadence",reactie:"Reaction|How fast the brain responds",tutor:"Tutor|A teacher that adapts to you"}},
+fr:{ui:["Les prix de l'Académie roumaine pour 2024, transformés en outils utilisables dès aujourd'hui.","Le contenu des outils (champs, résultats, explications) n'existe pour l'instant qu'en roumain.","Outils, du simple au complexe","Conversions","Calculs","Analyse de texte et de données","Modèles et graphiques","Simulations et algorithmes","Votre atelier","Outils","Missions","Axe du temps","Votre univers","Sceau de l'auteur","Édition","Journal","Atelier","Catalogue","Chaîne vivante","Feuille de calcul","Recherche inverse","Incertitude","Mettre sur l'étagère","Motif musical","Écouter le graphique","Graphique braille","Ce qui compte","Validité","Lier un champ","Au journal","Capsule de prévision","Valeurs initiales","Chercher par titre, auteur ou prix","Niveau"],
+t:{decizie:"Décision|Bien choisir entre des options, avec quatre méthodes",galois:"Galois|La rareté d'un discriminant carré parfait",filogenie:"Phylogénie|Arbre évolutif à partir de séquences d'ADN",hall:"Hall|Polynômes de Hall dans le cas le plus simple",macara:"Grue|Un algorithme apprend à arrêter le balancement",impedanta:"Impédance|Diagramme de Nyquist d'un matériau hétérogène",nanopor:"Nanopore|Compter les molécules une à une",zgomot:"Bruit sismique|Vitesse des ondes à partir du bruit ambiant",datare:"Datation|Âge des sédiments et des roches",val:"Vagues|L'énergie que porte la mer",turbina:"Turbine|Quelle turbine hydraulique convient",elasto:"Élastographie|De la vitesse de l'onde à la rigidité du tissu",datorie:"Dette publique|Où va la dette d'un pays",credit:"Endettement|Quel crédit on peut porter sans risque",populatie:"Population|En combien d'années une communauté diminue de moitié",vermi:"Lombricompost|Du marc de raisin à l'engrais",bayes:"Preuves|De combien une preuve doit vous faire bouger",inscriptii:"Inscriptions|Développer les abréviations épigraphiques latines",chirilice:"Cyrillique|Écrire comme dans les vieux imprimés roumains",braille:"Braille|Étiquettes tactiles pour les cartes",valeat:"An du monde|L'année byzantine en chiffres cyrilliques",greaca:"Grec|Lire un texte grec en lettres latines",monede:"Monnaies|Ce que valait un denier",banda:"Bande interdite|La couleur qu'émet un polymère",chiral:"Chiralité|La main droite et la main gauche des molécules",udare:"Mouillage|Une surface est-elle accueillante",drum:"Route|Distance entre deux villes",proportii:"Proportions|Dimensionner un pavillon",paritate:"Parité|La place des femmes dans une assemblée élue",doza:"Apport|Quelle quantité de substance active apporte un aliment",carbonat:"Carbonate|À quelle vitesse croît une plate-forme calcaire",ceramica:"Céramique|Reconstituer le vase à partir d'un tesson",calendar:"Calendrier|Ancien style, nouveau style et date de Pâques",convergenta:"Convergence|À quelle distance un pays est de l'euro",termene:"Délais|Dernier jour d'un délai de procédure",program:"Programme|Le temps que l'enfant passe avec chaque parent",vreme:"Météo|Comment l'air est ressenti",aerofoto:"Photo aérienne|Ce que voit un appareil en vol",laser:"Laser|Un faisceau peut-il enflammer un mélange",perovskit:"Pérovskite|Les ions forment-ils une pérovskite",nucleu:"Noyau|La force de liaison d'un noyau",nano:"Nanovecteur|Comment se déplace une particule porteuse de médicament",imbogatire:"Enrichissement|La trace de l'homme dans les sédiments",ghetar:"Glacier|Le froid de l'époque glaciaire",otel:"Acier|Jusqu'à quelle température tient un poteau",pensiune:"Pension|À partir de combien d'hôtes vit une pension",fito:"Phytoremédiation|En combien d'années les plantes nettoient un sol",indici:"Indices|Les chiffres d'un cas clinique",sarcina:"Grossesse|Date probable de l'accouchement",vitalitate:"Vitalité|Une langue survivra-t-elle",zipf:"Zipf|La loi cachée de tout texte",proza:"Prose|Radiographie d'une page",vers:"Vers|Mètre et rime d'une strophe",scena:"Scène|Qui parle le plus dans une pièce",cronologie:"Chronologie|Placer une vie sur l'axe du temps",inegalitate:"Inégalité|Le partage des revenus",discurs:"Discours|Reconnaître les motifs de la rhétorique populiste",clauze:"Clauses|Trouver les déséquilibres d'un contrat",dezbatere:"Débat|Peser le pour et le contre",proteina:"Protéine|La protéine a-t-elle un billet de sortie de la cellule",biodiv:"Biodiversité|La richesse d'une prairie",aliniere:"Alignement|Comparer deux séquences ou deux mots",clasa:"Classe|Distribution des mesures d'un groupe",culoare:"Couleur|Harmonies à partir d'une teinte",tesatura:"Tissage|Dessiner un motif de tapis",filotaxie:"Phyllotaxie|L'angle d'or du tournesol",scari:"Gammes|Une gamme, quatre accords",cor:"Chœur|Quatre voix, une cadence",reactie:"Réaction|La vitesse de réponse du cerveau",tutor:"Tuteur|Un professeur qui s'adapte à vous"}},
+it:{ui:["I premi dell'Accademia Romena per il 2024, trasformati in strumenti da usare oggi.","Il contenuto degli strumenti (campi, risultati, spiegazioni) è per ora solo in romeno.","Strumenti, dal semplice al complesso","Conversioni","Calcoli","Analisi di testo e dati","Modelli e grafici","Simulazioni e algoritmi","Il tuo laboratorio","Strumenti","Missioni","Asse del tempo","Il tuo universo","Sigillo dell'autore","Edizione","Diario","Laboratorio","Catalogo","Catena viva","Foglio di calcolo","Ricerca inversa","Incertezza","Metti sullo scaffale","Motivo musicale","Ascolta il grafico","Grafico braille","Che cosa conta","Validità","Collega un campo","Nel diario","Capsula di previsione","Valori iniziali","Cerca per titolo, autore o premio","Livello"],
+t:{decizie:"Decisione|Scegliere bene tra le opzioni, con quattro metodi",galois:"Galois|Quanto è raro un discriminante quadrato perfetto",filogenie:"Filogenesi|Albero evolutivo da sequenze di DNA",hall:"Hall|Polinomi di Hall nel caso più semplice",macara:"Gru|Un algoritmo impara a fermare l'oscillazione",impedanta:"Impedenza|Diagramma di Nyquist di un materiale eterogeneo",nanopor:"Nanoporo|Contare le molecole una a una",zgomot:"Rumore sismico|Velocità delle onde dal rumore ambientale",datare:"Datazione|Età di sedimenti e rocce",val:"Onde|Quanta energia porta il mare",turbina:"Turbina|Quale turbina idraulica è adatta",elasto:"Elastografia|Dalla velocità dell'onda alla rigidità del tessuto",datorie:"Debito pubblico|Dove va il debito di un paese",credit:"Indebitamento|Quanto credito si può sostenere in sicurezza",populatie:"Popolazione|In quanti anni una comunità si dimezza",vermi:"Vermicompost|Dalle vinacce al fertilizzante",bayes:"Prove|Quanto dovrebbe smuoverti una prova",inscriptii:"Iscrizioni|Sciogliere le abbreviazioni epigrafiche latine",chirilice:"Cirillico|Scrivere come nelle antiche stampe romene",braille:"Braille|Etichette tattili per le mappe",valeat:"Anno del mondo|L'anno bizantino in cifre cirilliche",greaca:"Greco|Leggere un testo greco in lettere latine",monede:"Monete|Quanto valeva un denario",banda:"Banda proibita|Che colore emette un polimero",chiral:"Chiralità|La mano destra e la sinistra delle molecole",udare:"Bagnabilità|Quanto è accogliente una superficie",drum:"Percorso|Distanza tra due città",proportii:"Proporzioni|Dimensionare un padiglione",paritate:"Parità|Quanto spazio hanno le donne in un organo eletto",doza:"Apporto|Quanta sostanza attiva si riceve dal cibo",carbonat:"Carbonato|Quanto in fretta cresce una piattaforma calcarea",ceramica:"Ceramica|Ricostruire il vaso da un coccio",calendar:"Calendario|Vecchio stile, nuovo stile e data della Pasqua",convergenta:"Convergenza|Quanto è vicino un paese all'euro",termene:"Termini|Ultimo giorno di un termine processuale",program:"Programma|Quanto tempo passa il bambino con ciascun genitore",vreme:"Meteo|Come si percepisce l'aria",aerofoto:"Foto aerea|Che cosa vede una fotocamera in volo",laser:"Laser|Un raggio può accendere una miscela",perovskit:"Perovskite|Gli ioni formano una perovskite",nucleu:"Nucleo|Quanto è legato un nucleo",nano:"Nanovettore|Come si muove una particella che porta un farmaco",imbogatire:"Arricchimento|La traccia dell'uomo nei sedimenti",ghetar:"Ghiacciaio|Quanto era freddo nell'era glaciale",otel:"Acciaio|Fino a quale temperatura regge un pilastro",pensiune:"Pensione|Da quanti ospiti vive una pensione",fito:"Fitorimedio|In quanti anni le piante puliscono un suolo",indici:"Indici|I numeri di un caso clinico",sarcina:"Gravidanza|Data presunta del parto",vitalitate:"Vitalità|Sopravviverà una lingua",zipf:"Zipf|La legge nascosta di ogni testo",proza:"Prosa|Radiografia di una pagina",vers:"Verso|Metro e rima di una strofa",scena:"Scena|Chi parla di più in un dramma",cronologie:"Cronologia|Disporre una vita sull'asse del tempo",inegalitate:"Disuguaglianza|Quanto equamente si dividono i redditi",discurs:"Discorso|Riconoscere gli schemi della retorica populista",clauze:"Clausole|Trovare gli squilibri di un contratto",dezbatere:"Dibattito|Pesare gli argomenti pro e contro",proteina:"Proteina|La proteina ha un biglietto d'uscita dalla cellula",biodiv:"Biodiversità|Quanto è ricco un prato",aliniere:"Allineamento|Confrontare due sequenze o due parole",clasa:"Classe|Distribuzione delle misure di un gruppo",culoare:"Colore|Armonie a partire da una tinta",tesatura:"Tessitura|Disegnare un motivo di tappeto",filotaxie:"Fillotassi|L'angolo aureo del girasole",scari:"Scale|Una scala, quattro accordature",cor:"Coro|Quattro voci, una cadenza",reactie:"Reazione|Quanto in fretta risponde il cervello",tutor:"Tutor|Un insegnante che si adatta a te"}},
+es:{ui:["Los premios de la Academia Rumana de 2024, convertidos en herramientas que puedes usar hoy.","El contenido de las herramientas (campos, resultados, explicaciones) está por ahora solo en rumano.","Herramientas, de lo simple a lo complejo","Conversiones","Cálculos","Análisis de texto y datos","Modelos y gráficos","Simulaciones y algoritmos","Tu taller","Herramientas","Misiones","Eje del tiempo","Tu universo","Sello del autor","Edición","Diario","Taller","Catálogo","Cadena viva","Hoja de cálculo","Búsqueda inversa","Incertidumbre","Poner en el estante","Motivo musical","Escuchar el gráfico","Gráfico braille","Qué importa","Validez","Enlazar un campo","Al diario","Cápsula de pronóstico","Valores iniciales","Buscar por título, autor o premio","Nivel"],
+t:{decizie:"Decisión|Elegir bien entre opciones, con cuatro métodos",galois:"Galois|Qué raro es un discriminante cuadrado perfecto",filogenie:"Filogenia|Árbol evolutivo a partir de secuencias de ADN",hall:"Hall|Polinomios de Hall en el caso más simple",macara:"Grúa|Un algoritmo aprende a detener el balanceo",impedanta:"Impedancia|Diagrama de Nyquist de un material heterogéneo",nanopor:"Nanoporo|Contar moléculas una a una",zgomot:"Ruido sísmico|Velocidad de las ondas a partir del ruido ambiental",datare:"Datación|Edad de sedimentos y rocas",val:"Olas|Cuánta energía lleva el mar",turbina:"Turbina|Qué turbina hidráulica conviene",elasto:"Elastografía|De la velocidad de la onda a la rigidez del tejido",datorie:"Deuda pública|Hacia dónde va la deuda de un país",credit:"Endeudamiento|Cuánto crédito puedes sostener con seguridad",populatie:"Población|En cuántos años se reduce a la mitad una comunidad",vermi:"Vermicompost|Del orujo de uva al abono",bayes:"Pruebas|Cuánto debería moverte una prueba",inscriptii:"Inscripciones|Desarrollar las abreviaturas epigráficas latinas",chirilice:"Cirílico|Escribir como en los antiguos impresos rumanos",braille:"Braille|Etiquetas táctiles para mapas",valeat:"Año del mundo|El año bizantino en cifras cirílicas",greaca:"Griego|Leer un texto griego en letras latinas",monede:"Monedas|Cuánto valía un denario",banda:"Banda prohibida|Qué color emite un polímero",chiral:"Quiralidad|La mano derecha y la izquierda de las moléculas",udare:"Mojado|Qué tan acogedora es una superficie",drum:"Ruta|Distancia entre dos ciudades",proportii:"Proporciones|Dimensionar un pabellón",paritate:"Paridad|Cuánto espacio tienen las mujeres en un órgano electo",doza:"Aporte|Cuánta sustancia activa recibes de un alimento",carbonat:"Carbonato|Con qué rapidez crece una plataforma caliza",ceramica:"Cerámica|Reconstruir la vasija a partir de un fragmento",calendar:"Calendario|Estilo antiguo, estilo nuevo y fecha de la Pascua",convergenta:"Convergencia|Qué tan cerca está un país del euro",termene:"Plazos|Último día de un plazo procesal",program:"Programa|Cuánto tiempo pasa el niño con cada progenitor",vreme:"Tiempo|Cómo se siente el aire",aerofoto:"Foto aérea|Qué ve una cámara desde el aire",laser:"Láser|Puede un rayo encender una mezcla",perovskit:"Perovskita|Encajan los iones en una perovskita",nucleu:"Núcleo|Qué tan ligado está un núcleo",nano:"Nanotransportador|Cómo se mueve una partícula que lleva un fármaco",imbogatire:"Enriquecimiento|La huella humana en los sedimentos",ghetar:"Glaciar|Cuánto frío hacía en la edad de hielo",otel:"Acero|Hasta qué temperatura aguanta un pilar",pensiune:"Pensión|Con cuántos huéspedes vive una pensión",fito:"Fitorremediación|En cuántos años limpian las plantas un suelo",indici:"Índices|Las cifras de un caso clínico",sarcina:"Embarazo|Fecha probable de parto",vitalitate:"Vitalidad|Sobrevivirá una lengua",zipf:"Zipf|La ley oculta de cualquier texto",proza:"Prosa|Radiografía de una página",vers:"Verso|Medida y rima de una estrofa",scena:"Escena|Quién habla más en una obra",cronologie:"Cronología|Colocar una vida en el eje del tiempo",inegalitate:"Desigualdad|Qué tan parejo se reparten los ingresos",discurs:"Discurso|Reconocer los patrones de la retórica populista",clauze:"Cláusulas|Encontrar los desequilibrios de un contrato",dezbatere:"Debate|Pesar los argumentos a favor y en contra",proteina:"Proteína|Tiene la proteína billete de salida de la célula",biodiv:"Biodiversidad|Qué tan rica es una pradera",aliniere:"Alineamiento|Comparar dos secuencias o dos palabras",clasa:"Clase|Distribución de las mediciones de un grupo",culoare:"Color|Armonías a partir de un matiz",tesatura:"Tejido|Dibujar un motivo de alfombra",filotaxie:"Filotaxis|El ángulo áureo del girasol",scari:"Escalas|Una escala, cuatro afinaciones",cor:"Coro|Cuatro voces, una cadencia",reactie:"Reacción|Qué tan rápido responde el cerebro",tutor:"Tutor|Un profesor que se adapta a ti"}},
+pt:{ui:["Os prémios da Academia Romena de 2024, transformados em ferramentas que pode usar hoje.","O conteúdo das ferramentas (campos, resultados, explicações) está por agora apenas em romeno.","Ferramentas, do simples ao complexo","Conversões","Cálculos","Análise de texto e dados","Modelos e gráficos","Simulações e algoritmos","A sua oficina","Ferramentas","Missões","Eixo do tempo","O seu universo","Selo do autor","Edição","Diário","Oficina","Catálogo","Cadeia viva","Folha de cálculo","Procura inversa","Incerteza","Pôr na prateleira","Motivo musical","Ouvir o gráfico","Gráfico braille","O que conta","Validade","Ligar um campo","Para o diário","Cápsula de previsão","Valores iniciais","Procurar por título, autor ou prémio","Nível"],
+t:{decizie:"Decisão|Escolher bem entre opções, com quatro métodos",galois:"Galois|Quão raro é um discriminante quadrado perfeito",filogenie:"Filogenia|Árvore evolutiva a partir de sequências de ADN",hall:"Hall|Polinómios de Hall no caso mais simples",macara:"Grua|Um algoritmo aprende a parar a oscilação",impedanta:"Impedância|Diagrama de Nyquist de um material heterogéneo",nanopor:"Nanoporo|Contar moléculas uma a uma",zgomot:"Ruído sísmico|Velocidade das ondas a partir do ruído ambiente",datare:"Datação|Idade de sedimentos e rochas",val:"Ondas|Quanta energia o mar transporta",turbina:"Turbina|Que turbina hidráulica serve",elasto:"Elastografia|Da velocidade da onda à rigidez do tecido",datorie:"Dívida pública|Para onde vai a dívida de um país",credit:"Endividamento|Quanto crédito se pode suportar em segurança",populatie:"População|Em quantos anos uma comunidade se reduz a metade",vermi:"Vermicomposto|Do bagaço de uva ao adubo",bayes:"Provas|Quanto deve uma prova fazê-lo mudar",inscriptii:"Inscrições|Desdobrar as abreviaturas epigráficas latinas",chirilice:"Cirílico|Escrever como nos antigos impressos romenos",braille:"Braille|Etiquetas táteis para mapas",valeat:"Ano do mundo|O ano bizantino em algarismos cirílicos",greaca:"Grego|Ler um texto grego em letras latinas",monede:"Moedas|Quanto valia um denário",banda:"Banda proibida|Que cor emite um polímero",chiral:"Quiralidade|A mão direita e a esquerda das moléculas",udare:"Molhabilidade|Quão acolhedora é uma superfície",drum:"Rota|Distância entre duas cidades",proportii:"Proporções|Dimensionar um pavilhão",paritate:"Paridade|Quanto espaço têm as mulheres num órgão eleito",doza:"Aporte|Quanta substância ativa se recebe de um alimento",carbonat:"Carbonato|A que ritmo cresce uma plataforma calcária",ceramica:"Cerâmica|Reconstituir o vaso a partir de um caco",calendar:"Calendário|Estilo antigo, estilo novo e data da Páscoa",convergenta:"Convergência|Quão perto está um país do euro",termene:"Prazos|Último dia de um prazo processual",program:"Programa|Quanto tempo passa a criança com cada progenitor",vreme:"Tempo|Como se sente o ar",aerofoto:"Foto aérea|O que vê uma câmara em voo",laser:"Laser|Pode um feixe inflamar uma mistura",perovskit:"Perovskita|Os iões formam uma perovskita",nucleu:"Núcleo|Quão ligado está um núcleo",nano:"Nanotransportador|Como se move uma partícula que leva um fármaco",imbogatire:"Enriquecimento|A marca humana nos sedimentos",ghetar:"Glaciar|Quão frio era na idade do gelo",otel:"Aço|Até que temperatura aguenta um pilar",pensiune:"Pensão|A partir de quantos hóspedes vive uma pensão",fito:"Fitorremediação|Em quantos anos as plantas limpam um solo",indici:"Índices|Os números de um caso clínico",sarcina:"Gravidez|Data provável do parto",vitalitate:"Vitalidade|Sobreviverá uma língua",zipf:"Zipf|A lei escondida de qualquer texto",proza:"Prosa|Radiografia de uma página",vers:"Verso|Métrica e rima de uma estrofe",scena:"Cena|Quem fala mais numa peça",cronologie:"Cronologia|Colocar uma vida no eixo do tempo",inegalitate:"Desigualdade|Quão igual é a partilha dos rendimentos",discurs:"Discurso|Reconhecer os padrões da retórica populista",clauze:"Cláusulas|Encontrar os desequilíbrios de um contrato",dezbatere:"Debate|Pesar os argumentos a favor e contra",proteina:"Proteína|Tem a proteína bilhete de saída da célula",biodiv:"Biodiversidade|Quão rico é um prado",aliniere:"Alinhamento|Comparar duas sequências ou duas palavras",clasa:"Turma|Distribuição das medições de um grupo",culoare:"Cor|Harmonias a partir de um tom",tesatura:"Tecelagem|Desenhar um motivo de tapete",filotaxie:"Filotaxia|O ângulo de ouro do girassol",scari:"Escalas|Uma escala, quatro afinações",cor:"Coro|Quatro vozes, uma cadência",reactie:"Reação|Quão depressa responde o cérebro",tutor:"Tutor|Um professor que se adapta a si"}},
+de:{ui:["Die Preise der Rumänischen Akademie für 2024, verwandelt in Werkzeuge, die man heute nutzen kann.","Der Inhalt der Werkzeuge (Felder, Ergebnisse, Erklärungen) ist vorerst nur auf Rumänisch.","Werkzeuge, vom Einfachen zum Komplexen","Umrechnungen","Berechnungen","Text- und Datenanalyse","Modelle und Diagramme","Simulationen und Algorithmen","Deine Werkstatt","Werkzeuge","Missionen","Zeitachse","Dein Universum","Siegel des Autors","Ausgabe","Journal","Werkstatt","Katalog","Lebendige Kette","Rechenblatt","Rückwärts suchen","Unsicherheit","Ins Regal legen","Musikalisches Motiv","Diagramm anhören","Braille-Diagramm","Was zählt","Gültigkeit","Feld verknüpfen","Ins Journal","Prognosekapsel","Anfangswerte","Nach Titel, Autor oder Preis suchen","Stufe"],
+t:{decizie:"Entscheidung|Gut zwischen Optionen wählen, mit vier Methoden",galois:"Galois|Wie selten eine Diskriminante ein Quadrat ist",filogenie:"Phylogenie|Stammbaum aus DNA-Sequenzen",hall:"Hall|Hall-Polynome im einfachsten Fall",macara:"Kran|Ein Algorithmus lernt, das Pendeln zu stoppen",impedanta:"Impedanz|Nyquist-Diagramm eines heterogenen Materials",nanopor:"Nanopore|Moleküle einzeln zählen",zgomot:"Seismisches Rauschen|Wellengeschwindigkeit aus dem Umgebungsrauschen",datare:"Datierung|Alter von Sedimenten und Gesteinen",val:"Wellen|Wie viel Energie das Meer trägt",turbina:"Turbine|Welche Wasserturbine passt",elasto:"Elastographie|Von der Wellengeschwindigkeit zur Gewebesteifigkeit",datorie:"Staatsschulden|Wohin die Schulden eines Landes laufen",credit:"Verschuldung|Wie viel Kredit man sicher tragen kann",populatie:"Bevölkerung|In wie vielen Jahren sich eine Gemeinde halbiert",vermi:"Wurmkompost|Vom Traubentrester zum Dünger",bayes:"Belege|Wie weit ein Beleg dich bewegen sollte",inscriptii:"Inschriften|Lateinische epigraphische Abkürzungen auflösen",chirilice:"Kyrillisch|Schreiben wie in alten rumänischen Drucken",braille:"Braille|Tastbare Beschriftungen für Karten",valeat:"Weltjahr|Das byzantinische Jahr in kyrillischen Ziffern",greaca:"Griechisch|Einen griechischen Text in lateinischen Buchstaben lesen",monede:"Münzen|Was ein Denar wert war",banda:"Bandlücke|Welche Farbe ein Polymer aussendet",chiral:"Chiralität|Die rechte und die linke Hand der Moleküle",udare:"Benetzung|Wie einladend eine Oberfläche ist",drum:"Strecke|Entfernung zwischen zwei Städten",proportii:"Proportionen|Einen Pavillon bemessen",paritate:"Parität|Wie viel Platz Frauen in einem gewählten Gremium haben",doza:"Zufuhr|Wie viel Wirkstoff man aus der Nahrung erhält",carbonat:"Karbonat|Wie schnell eine Kalkplattform wächst",ceramica:"Keramik|Das Gefäß aus einer Scherbe rekonstruieren",calendar:"Kalender|Alter Stil, neuer Stil und das Osterdatum",convergenta:"Konvergenz|Wie nah ein Land dem Euro ist",termene:"Fristen|Letzter Tag einer Verfahrensfrist",program:"Zeitplan|Wie viel Zeit das Kind bei jedem Elternteil verbringt",vreme:"Wetter|Wie sich die Luft anfühlt",aerofoto:"Luftbild|Was eine Kamera aus der Luft sieht",laser:"Laser|Kann ein Strahl ein Gemisch zünden",perovskit:"Perowskit|Passen die Ionen in einen Perowskit",nucleu:"Kern|Wie fest ein Kern gebunden ist",nano:"Nanoträger|Wie sich ein wirkstofftragendes Teilchen bewegt",imbogatire:"Anreicherung|Die Spur des Menschen in Sedimenten",ghetar:"Gletscher|Wie kalt die Eiszeit war",otel:"Stahl|Bis zu welcher Temperatur eine Stütze hält",pensiune:"Pension|Ab wie vielen Gästen eine Pension trägt",fito:"Phytosanierung|In wie vielen Jahren Pflanzen einen Boden reinigen",indici:"Indizes|Die Zahlen eines klinischen Falls",sarcina:"Schwangerschaft|Voraussichtlicher Geburtstermin",vitalitate:"Vitalität|Überlebt eine Sprache",zipf:"Zipf|Das verborgene Gesetz jedes Textes",proza:"Prosa|Röntgenbild einer Seite",vers:"Vers|Versmaß und Reim einer Strophe",scena:"Bühne|Wer in einem Stück am meisten spricht",cronologie:"Chronologie|Ein Leben auf die Zeitachse legen",inegalitate:"Ungleichheit|Wie gleich die Einkommen verteilt sind",discurs:"Rede|Muster populistischer Rhetorik erkennen",clauze:"Klauseln|Ungleichgewichte in einem Vertrag finden",dezbatere:"Debatte|Argumente dafür und dagegen abwägen",proteina:"Protein|Hat das Protein eine Ausreisekarte aus der Zelle",biodiv:"Biodiversität|Wie reich eine Wiese ist",aliniere:"Alignment|Zwei Sequenzen oder zwei Wörter vergleichen",clasa:"Klasse|Verteilung der Messungen einer Gruppe",culoare:"Farbe|Harmonien aus einem Farbton",tesatura:"Gewebe|Ein Teppichmotiv zeichnen",filotaxie:"Phyllotaxis|Der Goldene Winkel der Sonnenblume",scari:"Tonleitern|Eine Tonleiter, vier Stimmungen",cor:"Chor|Vier Stimmen, eine Kadenz",reactie:"Reaktion|Wie schnell das Gehirn antwortet",tutor:"Tutor|Ein Lehrer, der sich dir anpasst"}},
+hu:{ui:["A Román Akadémia 2024-es díjai, ma is használható eszközökké alakítva.","Az eszközök tartalma (mezők, eredmények, magyarázatok) egyelőre csak románul érhető el.","Eszközök, az egyszerűtől az összetettig","Átváltások","Számítások","Szöveg- és adatelemzés","Modellek és grafikonok","Szimulációk és algoritmusok","A te műhelyed","Eszközök","Küldetések","Időtengely","A te univerzumod","A szerző pecsétje","Kiadás","Napló","Műhely","Katalógus","Élő lánc","Számítási lap","Visszafelé keresés","Bizonytalanság","Polcra tesz","Zenei motívum","Grafikon meghallgatása","Braille-grafikon","Mi számít","Érvényesség","Mező összekapcsolása","Naplóba","Előrejelzési kapszula","Kezdőértékek","Keresés cím, szerző vagy díj szerint","Szint"],
+t:{decizie:"Döntés|Jó választás a lehetőségek közül, négy módszerrel",galois:"Galois|Milyen ritka a négyzetszám diszkrimináns",filogenie:"Filogenetika|Evolúciós fa DNS-szekvenciákból",hall:"Hall|Hall-polinomok a legegyszerűbb esetben",macara:"Daru|Egy algoritmus megtanulja megállítani a lengést",impedanta:"Impedancia|Egy heterogén anyag Nyquist-diagramja",nanopor:"Nanopórus|Molekulák számlálása egyenként",zgomot:"Szeizmikus zaj|Hullámsebesség a környezeti zajból",datare:"Kormeghatározás|Üledékek és kőzetek kora",val:"Hullámok|Mennyi energiát hordoz a tenger",turbina:"Turbina|Melyik vízturbina illik ide",elasto:"Elasztográfia|A hullámsebességtől a szövet merevségéig",datorie:"Államadósság|Merre tart egy ország adóssága",credit:"Eladósodás|Mennyi hitelt bírsz el biztonságosan",populatie:"Népesség|Hány év alatt feleződik egy közösség",vermi:"Gilisztakomposzt|Szőlőtörkölyből trágya",bayes:"Bizonyítékok|Mennyire mozdítson el egy bizonyíték",inscriptii:"Feliratok|Latin epigráfiai rövidítések feloldása",chirilice:"Cirill|Írj úgy, mint a régi román nyomtatványokban",braille:"Braille|Tapintható címkék térképekhez",valeat:"Világév|A bizánci év cirill számjegyekkel",greaca:"Görög|Görög szöveg olvasása latin betűkkel",monede:"Érmék|Mennyit ért egy dénár",banda:"Tiltott sáv|Milyen színt bocsát ki egy polimer",chiral:"Kiralitás|A molekulák jobb és bal keze",udare:"Nedvesítés|Mennyire befogadó egy felület",drum:"Útvonal|Két város távolsága",proportii:"Arányok|Egy pavilon méretezése",paritate:"Paritás|Mennyi hely jut a nőknek egy választott testületben",doza:"Bevitel|Mennyi hatóanyagot kapsz az ételből",carbonat:"Karbonát|Milyen gyorsan nő egy mészkőplatform",ceramica:"Kerámia|Az edény helyreállítása egy cserépből",calendar:"Naptár|Régi stílus, új stílus és a húsvét dátuma",convergenta:"Konvergencia|Milyen közel van egy ország az euróhoz",termene:"Határidők|Egy eljárási határidő utolsó napja",program:"Beosztás|Mennyi időt tölt a gyermek az egyes szülőknél",vreme:"Időjárás|Milyennek érződik a levegő",aerofoto:"Légi fotó|Mit lát egy kamera a levegőből",laser:"Lézer|Meggyújthat-e egy sugár egy keveréket",perovskit:"Perovszkit|Összeállnak-e az ionok perovszkittá",nucleu:"Atommag|Milyen erősen kötött egy atommag",nano:"Nanohordozó|Hogyan mozog egy gyógyszert szállító részecske",imbogatire:"Dúsulás|Az ember nyoma az üledékekben",ghetar:"Gleccser|Milyen hideg volt a jégkorszakban",otel:"Acél|Milyen hőmérsékletig bír ki egy oszlop",pensiune:"Panzió|Hány vendégtől él meg egy panzió",fito:"Fitoremediáció|Hány év alatt tisztítják meg a növények a talajt",indici:"Mutatók|Egy klinikai eset számai",sarcina:"Terhesség|A szülés várható időpontja",vitalitate:"Életerő|Fennmarad-e egy nyelv",zipf:"Zipf|Minden szöveg rejtett törvénye",proza:"Próza|Egy oldal röntgenképe",vers:"Vers|Egy versszak mértéke és ríme",scena:"Színpad|Ki beszél a legtöbbet egy darabban",cronologie:"Kronológia|Egy élet az időtengelyen",inegalitate:"Egyenlőtlenség|Mennyire egyenlően oszlanak meg a jövedelmek",discurs:"Beszéd|A populista retorika mintáinak felismerése",clauze:"Kikötések|Egy szerződés egyensúlyhiányainak megkeresése",dezbatere:"Vita|Az érvek és ellenérvek mérlegelése",proteina:"Fehérje|Van-e a fehérjének kilépőjegye a sejtből",biodiv:"Biodiverzitás|Milyen gazdag egy rét",aliniere:"Illesztés|Két szekvencia vagy két szó összehasonlítása",clasa:"Osztály|Egy csoport méréseinek eloszlása",culoare:"Szín|Harmóniák egy árnyalatból",tesatura:"Szövés|Szőnyegminta rajzolása",filotaxie:"Fillotaxis|A napraforgó aranyszöge",scari:"Skálák|Egy skála, négy hangolás",cor:"Kórus|Négy szólam, egy kadencia",reactie:"Reakció|Milyen gyorsan válaszol az agy",tutor:"Tutor|Egy tanár, aki hozzád igazodik"}}};
+let LANG=ld('lauri-lang')||'ro';
+const TR=s=>{const L=I18N[LANG],i=UIK.indexOf(s);return L&&i>=0?L.ui[i]:s},tn=l=>{const L=I18N[LANG];return L&&L.t[l.id]?L.t[l.id].split('|')[0]:l.n},tt=l=>{const L=I18N[LANG];return L&&L.t[l.id]?L.t[l.id].split('|')[1]:l.t};
+let buildNav=()=>{};
+/* ===================== V3: IDEILE DIN RECENZIE ===================== */
+const SEAL={}; // unealtă → {de:'nume', data:'AAAA-LL-ZZ'}; se completează doar după verificarea făcută de autor
+function num(h){const m=/class="big"[^>]*>([^<]*)/.exec(h||'');if(!m)return NaN;const t=/-?\d[\d.]*(,\d+)?/.exec(m[1].replace(/ /g,''));return t?parseFloat(t[0].replace(/\./g,'').replace(',','.')):NaN}
+const strip=h=>String(h).replace(/<[^>]+>/g,'');
+const txt=h=>String(h).replace(/<\/(td|th)>/g,' | ').replace(/<\/(tr|div|p|h3)>/g,'\n').replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/[ \t]+\n/g,'\n').replace(/\n{2,}/g,'\n').trim();
+const lab=(t,c)=>{const l=el('label',null,'<span>'+t+'</span>');l.htmlFor=c.id;l.appendChild(c);return l};
+const area=(v,ro)=>{const t=el('textarea');t.value=v;t.id='a'+(++uid);if(ro)t.readOnly=true;t.setAttribute('aria-label','Text de copiat');return t};
+const copyBtn=(h,t)=>btn(h,'Copiază',e=>{try{navigator.clipboard.writeText(t.value).then(()=>{e.target.textContent='Copiat'},()=>{t.select()})}catch(x){t.select()}},'btn sec');
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+let SHELF=ld('lauri-raft')||[],lastNum=null;const MOT=[];
+function brailleGraph(pts){const Wd=64,H=24,g=Array.from({length:H},()=>Array(Wd).fill(0)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=x=>Math.round((x-x0)/((x1-x0)||1)*(Wd-1)),Y=y=>Math.round((1-(y-y0)/((y1-y0)||1))*(H-1));
+  for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[Math.min(i+1,pts.length-1)],n=Math.max(1,Math.abs(X(b[0])-X(a[0])),Math.abs(Y(b[1])-Y(a[1])));for(let k=0;k<=n;k++){const t=k/n;g[Y(a[1]+(b[1]-a[1])*t)][X(a[0]+(b[0]-a[0])*t)]=1}}
+  const bit=[[1,8],[2,16],[4,32],[64,128]];let o='';for(let r=0;r<H;r+=4){for(let c=0;c<Wd;c+=2){let v=0;for(let dy=0;dy<4;dy++)for(let dx=0;dx<2;dx++)if(g[r+dy][c+dx])v|=bit[dy][dx];o+=String.fromCharCode(0x2800+v)}o+='\n'}return o}
+function drawShelf(host){host.innerHTML='';if(!SHELF.length)return;host.appendChild(el('span','mut','Raft: apasă o valoare ca s-o pui în ultimul câmp numeric atins.'));const r=el('div','chips');
+  SHELF.forEach((s,i)=>{const b=btn(r,esc(s.l)+': '+fmt(s.v,4),()=>{if(lastNum&&labEl.contains(lastNum)){lastNum.value=s.v;lastNum.dispatchEvent(new Event('input',{bubbles:true}))}},'c');b.title='Pune în câmp';btn(r,'×',()=>{SHELF.splice(i,1);sv('lauri-raft',SHELF);drawShelf(host)},'c').setAttribute('aria-label','Scoate de pe raft '+s.l)});host.appendChild(r)}
+function sheet(l,pan){pan.innerHTML='';const res=CUR.forms.map(f=>txt(f.html)).concat(CUR.texts.map(t=>txt(t.out.innerHTML))).filter(Boolean).join('\n')||txt(labEl.querySelector('.out').innerHTML).slice(0,900);
+  const ins=CUR.forms.flatMap(f=>f.fields.map(x=>'  '+strip(x[1])+': '+f.st[x[0]])).concat(CUR.texts.map(t=>'  Text:\n'+t.el.value.split('\n').map(x=>'    '+x).join('\n')));
+  const code='L1.'+enc({i:l.id,f:CUR.forms.map(f=>f.st),t:CUR.texts.map(t=>t.el.value)});
+  const t=area('LAURI · '+l.n+' — '+l.t+'\n'+prizeOf(l.id).map(w=>'Inspirat de: Premiul „'+w[1]+'” · '+w[2]+' · '+w[3]).join('\n')+'\nData: '+new Date().toLocaleDateString('ro-RO')+'\n\nIntrări:\n'+ins.join('\n')+'\n\nRezultat:\n'+res+'\n\nLimitele modelului: '+l.note+'\n\nCod pentru refacerea calculului:\n'+code,1);t.style.minHeight='200px';
+  pan.appendChild(t);const r=el('div','row');copyBtn(r,t);pan.appendChild(r);
+  const i=el('input');i.id='cod-in';i.placeholder='L1.…';const msg=el('div','mut');pan.append(lab('Ai primit un cod? Lipește-l aici',i));const r2=el('div','row');
+  btn(r2,'Reface calculul din cod',()=>{try{const o=dec(i.value.trim().replace(/^L1\./,''));if(!byId[o.i])throw 0;(o.f||[]).forEach((s,k)=>sv('lauri-v-'+o.i+'-f'+k,s));(o.t||[]).forEach((s,k)=>sv('lauri-v-'+o.i+'-t'+k,s));open(o.i)}catch(e){msg.textContent='Codul nu poate fi citit. Verifică dacă l-ai copiat întreg, începând cu „L1.”.'}},'btn sec');pan.append(r2,msg)}
+function inverse(F,pan){pan.innerHTML='';const nf=F.fields.filter(x=>typeof x[2]==='number'),sel=el('select'),tg=el('input'),msg=el('div');sel.id='inv-k';tg.id='inv-t';tg.type='number';tg.step='any';tg.value=num(F.html);
+  nf.forEach(x=>{const o=el('option',null,esc(strip(x[1])));o.value=x[0];sel.appendChild(o)});const f=el('div','form');f.append(lab('Câmpul care se poate schimba',sel),lab('Rezultatul dorit',tg));pan.appendChild(f);const r=el('div','row');
+  btn(r,'Caută valoarea',()=>{const k=sel.value,v0=F.st[k],T=parseFloat(tg.value),g=x=>{try{return num(F.compute({...F.st,[k]:x},F.cv)||'')-T}catch(e){return NaN}},xs=[];
+    if(v0)for(let i=0;i<=80;i++)xs.push(v0/50*50**(i/40));else for(let i=-40;i<=40;i++)xs.push(i/4);
+    let best=null,bd=Infinity,br=null,py=NaN,px=0;xs.forEach(x=>{const y=g(x);if(Number.isFinite(y)){if(Math.abs(y)<bd){bd=Math.abs(y);best=x}if(!br&&Number.isFinite(py)&&py*y<=0)br=[px,x]}py=y;px=x});
+    if(br){let a=br[0],b=br[1],fa=g(a);for(let i=0;i<60;i++){const m=(a+b)/2,fm=g(m);if(!Number.isFinite(fm))break;if(fa*fm<=0)b=m;else{a=m;fa=fm}}best=(a+b)/2;bd=0}
+    if(best==null){F.run();msg.textContent='Nu am găsit nicio valoare valabilă pentru acest câmp. Alege alt câmp.';return}
+    F.st[k]=+best.toPrecision(6);F.inputs[k].value=F.st[k];sv(F.key,F.st);F.run();
+    msg.innerHTML=bd===0?`<span class="ok">Găsit:</span> ${esc(strip(nf.find(x=>x[0]===k)[1]))} = <b>${fmt(F.st[k],4)}</b>. Am pus valoarea în formular.`:`<span class="no">Rezultatul dorit nu se poate atinge</span> schimbând doar acest câmp între ${fmt(xs[0],3)} și ${fmt(xs[xs.length-1],3)}. Cea mai apropiată valoare: <b>${fmt(F.st[k],4)}</b>.`},'btn');
+  pan.append(r,msg,el('p','mut','Căutarea schimbă un singur câmp, de la o cincizecime până la de cincizeci de ori valoarea lui de acum, și lucrează cu rezultatul rotunjit, așa cum este afișat.'))}
+function monte(F,pan){pan.innerHTML='';const p=el('input'),msg=el('div');p.id='mc-p';p.type='number';p.value=5;p.step='any';const f=el('div','form');f.append(lab('Incertitudinea fiecărei intrări (± %)',p));pan.appendChild(f);const r=el('div','row');
+  btn(r,'Simulează',()=>{const s=Math.abs(parseFloat(p.value)||0)/100,v=[];for(let i=0;i<400;i++){const st={...F.st};F.fields.forEach(x=>{if(typeof x[2]==='number')st[x[0]]=F.st[x[0]]*(1+s*gauss())});try{const y=num(F.compute(st,F.cv)||'');if(Number.isFinite(y))v.push(y)}catch(e){}}
+    F.run();if(v.length<20){msg.textContent='Prea puține simulări valabile; micșorează incertitudinea.';return}v.sort((a,b)=>a-b);const q=t=>v[Math.floor(t*(v.length-1))];
+    msg.innerHTML=`<div>Rezultat median: <span class="big">${fmt(q(.5),3)}</span></div><div>În 90 % din simulări rezultatul stă între <b>${fmt(q(.05),3)}</b> și <b>${fmt(q(.95),3)}</b>, adică o împrăștiere de ±${fmt(q(.5)?100*(q(.95)-q(.05))/2/Math.abs(q(.5)):0,1)} % (${v.length} simulări valabile din 400).</div>`},'btn');
+  pan.append(r,msg,el('p','mut','Simulare Monte Carlo: fiecare intrare numerică variază independent, după o distribuție normală.'))}
+function toolbar(l){const bar=el('div','row tb'),pan=el('div','out'),sh=el('div','out');
+  const ok=f=>Number.isFinite(num(f.html)),F=CUR.forms.find(f=>!f.heavy&&ok(f)&&f.fields.some(x=>typeof x[2]==='number')),A=CUR.forms.find(ok);
+  btn(bar,TR('Foaia de calcul'),()=>sheet(l,pan),'btn sec');
+  if(F){btn(bar,TR('Caută invers'),()=>inverse(F,pan),'btn sec');btn(bar,TR('Incertitudine'),()=>monte(F,pan),'btn sec')}
+  if(A){btn(bar,TR('Pune pe raft'),()=>{SHELF.push({l:l.n,v:num(A.html)});SHELF=SHELF.slice(-8);sv('lauri-raft',SHELF);drawShelf(sh)},'btn sec');
+    btn(bar,TR('Motiv muzical'),()=>{const d=(String(Math.abs(num(A.html))).replace(/\D/g,'').slice(0,6)||'0'),P=[0,2,4,7,9],s=[...d].map(c=>262*2**((P[c%5]+12*Math.floor(c/5))/12));MOT.push(s);play(s,.4,.22);pan.innerHTML=`<div>Motivul rezultatului ${fmt(num(A.html),4)}: cifrele ${[...d].join(' ')} cântate pe o gamă pentatonică. Sesiunea are ${MOT.length} ${MOT.length===1?'motiv':'motive'}.</div>`;const r=el('div','row');btn(r,'Ascultă toată sesiunea',()=>play(MOT.flat(),.4,.22),'btn sec');pan.appendChild(r)},'btn sec')}
+  if(CUR.plot){btn(bar,TR('Ascultă graficul'),()=>{const p=CUR.plot,ys=p.map(q=>q[1]),a=Math.min(...ys),b=Math.max(...ys),s=[];for(let i=0;i<32;i++)s.push(220*4**((p[Math.floor(i*(p.length-1)/31)][1]-a)/((b-a)||1)));play(s,.2,.1);pan.innerHTML='<div>Prima curbă a graficului, de la stânga la dreapta: sunet mai înalt înseamnă valoare mai mare.</div>'},'btn sec');
+    btn(bar,TR('Grafic braille'),()=>{pan.innerHTML='';const t=area(brailleGraph(CUR.plot),1);t.className='brl';t.style.cssText='font-size:1.05rem;line-height:1.05;min-height:150px;letter-spacing:0';pan.append(t,el('p','mut','Prima curbă a graficului, ca matrice de 64 × 24 de puncte braille. Poate fi copiată într-un program de imprimare în relief; verifică rezultatul cu un specialist.'));const r=el('div','row');copyBtn(r,t);pan.appendChild(r)},'btn sec')}
+  if(F){btn(bar,TR('Ce contează'),()=>sens(F,pan),'btn sec');btn(bar,TR('Valabilitate'),()=>valid(F,pan),'btn sec')}
+  if(CUR.forms[0]&&CUR.forms[0].fields.some(x=>typeof x[2]==='number'))btn(bar,TR('Leagă un câmp'),()=>linkPan(l,pan),'btn sec');
+  btn(bar,TR('În jurnal'),()=>{const A2=CUR.forms.find(ok);JR.unshift({d:new Date().toISOString(),i:l.id,n:l.n,r:A2?num(A2.html):null,c:codeNow(l)});JR=JR.slice(0,60);sv('lauri-jurnal',JR);drawJournal();pan.innerHTML='<div>Calculul a fost trecut în jurnal ('+JR.length+(JR.length===1?' însemnare).':' însemnări).')+'</div>'},'btn sec');
+  if(A)btn(bar,TR('Capsulă de prognoză'),()=>{pan.innerHTML='';const d=el('input');d.type='date';d.id='cp-d';d.value=iso(new Date(Date.now()+365*day));pan.appendChild(lab('Data la care prognoza poate fi verificată',d));const r=el('div','row');btn(r,'Sigilează prognoza',()=>{if(!d.value)return;CP.unshift({d:iso(new Date()),i:l.id,n:l.n,v:num(A.html),due:d.value,c:codeNow(l)});sv('lauri-capsule',CP);drawJournal();pan.innerHTML='<div>Prognoza '+fmt(num(A.html),4)+' a fost sigilată până la '+esc(d.value)+'. O găsești în secțiunea Jurnal.</div>'},'btn');pan.appendChild(r)},'btn sec');
+  btn(bar,TR('Valori inițiale'),()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('lauri-v-'+l.id+'-')).forEach(k=>localStorage.removeItem(k))}catch(e){}open(l.id)},'btn sec');
+  labEl.append(bar,pan,sh);drawShelf(sh);drawChain()}
+
+/* ---------- misiuni ---------- */
+const MIS=[
+{n:'Salvează un sat',s:'O comună de munte pierde locuitori și are bani pentru un singur proiect.',st:[['populatie','Proiectează populația pe 30 de ani și notează în câți ani se înjumătățește.'],['pensiune','Află de la ce grad de ocupare trăiește o pensiune cu 6 camere.'],['vermi','Dimensionează vermicompostarea pentru resturile din livezi și vii.'],['turbina','Calculează puterea unei microhidrocentrale pe pârâul comunei.'],['decizie','Pune cele trei proiecte în tabel, cu cifrele tale, și vezi ce recomandă cele patru metode.']]},
+{n:'Citește o carte veche',s:'Ai în față o tipăritură românească din veacul al XVII-lea.',st:[['valeat','Transformă văleatul de pe foaia de titlu în an de la Hristos.'],['chirilice','Scrie titlul cu litere chirilice, ca să-l recunoști pe pagină.'],['calendar','Mută data tiparului pe stil nou și află când a căzut Paștile în acel an.'],['cronologie','Așază cartea între alte evenimente ale veacului.']]},
+{n:'Sănătatea unui lac de munte',s:'Un lac alpin a primit două veacuri de praf, minerit și ploi.',st:[['datare','Datează un strat de sediment cu plumb-210.'],['imbogatire','Calculează factorul de îmbogățire al unui metal din același strat.'],['fito','Vezi în câți ani ar curăța plantele malul.'],['biodiv','Compară biodiversitatea a două relevee de pe mal.']]},
+{n:'De la ciob la muzeu',s:'O săpătură a scos la lumină cioburi, monede și o piatră cu litere.',st:[['ceramica','Refă diametrul vasului din cel mai mare ciob.'],['monede','Află cât valorau monedele găsite, în zile de soldă.'],['inscriptii','Dezleagă abrevierile de pe piatră.'],['aerofoto','Plănuiește fotografierea sitului din aer.'],['proportii','Dimensionează pavilionul expoziției.']]},
+{n:'Un semnal din zgomot',s:'Trei măsurători în care adevărul iese doar din multe încercări.',st:[['nanopor','Estimează o concentrație din blocajele unui nanopor și repetă de cinci ori.'],['zgomot','Află viteza undelor din zgomotul a două stații.'],['reactie','Măsoară-ți timpul de reacție de zece ori.'],['clasa','Adună timpii întregului grup și privește distribuția.']]}];
+/* ---------- axa timpului adânc: [ani în urmă, reper, fragment din titlul lucrării, datare] ---------- */
+const AXA=[[1.38e10,'Începutul universului','','acum 13,8 miliarde de ani'],[4.54e9,'Formarea Pământului','','acum 4,5 miliarde de ani'],[1.5e8,'Platforma Carbonatică Getică','Platformei Carbonatice','Jurasic–Cretacic'],[1.2e7,'Vulcanii din Apusenii de Sud','South Apuseni','Miocen'],[2e4,'Ghețarii din Carpați','glaciației','ultimul maxim glaciar'],[3700,'Olăria bronzului mijlociu','olăriei','mileniul II î.Hr.'],[2100,'Monede între Dunăre și mare','Greeks, Romans','sec. II î.Hr.–I d.Hr.'],[1800,'Inscripțiile de la Apulum','Apullum','sec. II–III'],[386,'Pravila de la Govora','Pravila','1640'],[345,'Molităvnicul lui Dosoftei','Dosoftei','1681'],[276,'Patriarhul Silvestru al Antiohiei','Sylvester','sec. al XVIII-lea'],[178,'Revoluția în Crișana','Crișana','1848'],[148,'Colonizările din Dobrogea','Colonizările','după 1878'],[142,'Se naște Vasile Voiculescu','Voiculescu','1884'],[103,'Se naște Liviu Ciulei','Ciulei','1923'],[100,'Sedimentele lacurilor alpine','high-altitude lakes','ultimele două secole'],[2,'Lucrările și expozițiile premiate','','2024']];
+
+/* ===================== V4: RUNDA A DOUA ===================== */
+/* semaforul încrederii: 1 = din cunoștințe generale, 2 = comparată cu o sursă, 3 = verificată de autor (SEAL) */
+const TRUST={convergenta:{lv:2,src:'https://www.ecb.europa.eu/ecb/orga/escb/html/convergence-criteria.en.html',t:'Pragurile (1,5 pp la inflație, 3 % deficit, 60 % datorie, 2 ani în ERM II, 2 pp la dobândă) au fost comparate cu pagina BCE pe 11.12.2026. Tratatul admite excepții la deficit și datorie, pe care unealta nu le modelează.'},
+termene:{lv:2,src:'https://e-juridic.manager.ro/codul-procedura-penala/legislatie-calcul/',t:'Regula zilelor libere și prelungirea până la prima zi lucrătoare au fost comparate cu art. 269 alin. (2) și (4) din Codul de procedură penală pe 11.12.2026. La măsurile preventive (art. 271) ziua de început și cea de sfârșit intră în durată, deci regula de aici nu li se aplică. Sărbătorile legale nu sunt luate în calcul.'},
+braille:{lv:2,src:'https://www.wikiwand.com/en/articles/Romanian_Braille',t:'Semnele pentru ă (16), â (126), î (146), ș (156) și ț (246) au fost comparate pe 11.12.2026 cu pagina despre braille-ul românesc și cu tabela liblouis ro.ctb. Punctuația și cifrele nu au fost comparate.'},
+otel:{lv:1,t:'Am căutat tabelul 3.1 din EN 1993-1-2 pe 11.12.2026 și nu am găsit valorile într-o sursă deschisă; factorii rămân scriși din memorie.'}};
+function trustOf(id){if(SEAL[id])return{c:'ok',h:'Verificată de autor: '+esc(SEAL[id].de)+', '+esc(SEAL[id].data)};const t=TRUST[id];
+  if(LV[id]===6)return{c:'no',h:'Definită de tine în atelier; nimeni nu a verificat-o.'};
+  if(t&&t.lv===2)return{c:'ok',h:'Comparată cu sursa. '+esc(t.t)+' <a href="'+t.src+'">Sursa</a>'};
+  return{c:'no',h:'Din cunoștințe generale, necomparată cu o sursă. '+(t?esc(t.t):'')}}
+function evalTool(id){if(evalTool.d>4)return ld('lauri-res-'+id);evalTool.d++;const keep={id:CUR.id,forms:CUR.forms,texts:CUR.texts,plot:CUR.plot};let v=NaN;
+  try{CUR.id=id;CUR.forms=[];CUR.texts=[];byId[id].fn(el('div'));const f=CUR.forms.find(f=>Number.isFinite(num(f.html)));if(f)v=num(f.html)}catch(e){}
+  CUR.id=keep.id;CUR.forms=keep.forms;CUR.texts=keep.texts;CUR.plot=keep.plot;evalTool.d--;return v}
+evalTool.d=0;
+/* limbajul mic al atelierului: numere, nume de câmpuri, + − × ÷ ^, paranteze și câteva funcții */
+const XFN={sqrt:Math.sqrt,ln:Math.log,log:Math.log10,exp:Math.exp,sin:Math.sin,cos:Math.cos,tan:Math.tan,abs:Math.abs,min:Math.min,max:Math.max,round:Math.round},XC={pi:Math.PI,e:Math.E},own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function evalExpr(src,env){const re=/\s*(?:(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([A-Za-z_ăâîșțĂÂÎȘȚ][\wăâîșțĂÂÎȘȚ]*)|([-+*\/^(),;]))/y,tk=[];let m,p=0;re.lastIndex=0;
+  while((m=re.exec(src))){tk.push(m[1]?{n:+m[1]}:m[2]?{i:m[2]}:{o:m[3]});p=re.lastIndex}
+  if(src.slice(p).trim())throw Error('nu înțeleg „'+src.slice(p).trim().slice(0,12)+'”');let k=0;
+  const op=c=>tk[k]&&tk[k].o===c&&(k++,true),need=c=>{if(!op(c))throw Error('lipsește „'+c+'”')};
+  const expr=()=>{let v=term();for(;;){if(op('+'))v+=term();else if(op('-'))v-=term();else return v}};
+  const term=()=>{let v=un();for(;;){if(op('*'))v*=un();else if(op('/'))v/=un();else return v}};
+  const un=()=>op('-')?-un():pow(),pow=()=>{const b=atom();return op('^')?b**un():b};
+  const atom=()=>{const t=tk[k++];if(!t)throw Error('formula se termină prea devreme');if('n' in t)return t.n;if(t.o==='('){const v=expr();need(')');return v}
+    if(t.i){if(tk[k]&&tk[k].o==='('){k++;if(!own(XFN,t.i))throw Error('funcție necunoscută: '+t.i);const a=[expr()];while(op(',')||op(';'))a.push(expr());need(')');return XFN[t.i](...a)}
+      if(own(env,t.i))return+env[t.i];if(own(XC,t.i))return XC[t.i];throw Error('câmp necunoscut: '+t.i)}throw Error('semn neașteptat: '+t.o)};
+  const v=expr();if(k<tk.length)throw Error('semn neașteptat după formulă');return v}
+function parseTool(text){const d={n:'',u:'',f:[],x:''};text.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{let m;
+    if((m=/^nume\s*:\s*(.+)$/i.exec(l)))d.n=m[1].slice(0,40);else if((m=/^unitate\s*:\s*(.*)$/i.exec(l)))d.u=m[1].slice(0,20);
+    else if((m=/^rezultat\s*=\s*(.+)$/i.exec(l)))d.x=m[1];else if((m=/^([A-Za-z_ăâîșțĂÂÎȘȚ][\wăâîșțĂÂÎȘȚ]*)\s*=\s*(-?\d+(?:[.,]\d+)?)$/.exec(l)))d.f.push([m[1],parseFloat(m[2].replace(',','.'))]);
+    else throw Error('nu înțeleg rândul „'+l.slice(0,30)+'”')});
+  if(!d.n)throw Error('lipsește rândul „nume: …”');if(!d.f.length)throw Error('lipsește cel puțin un câmp, de forma „distanta = 120”');if(!d.x)throw Error('lipsește rândul „rezultat = …”');
+  const v=evalExpr(d.x,Object.fromEntries(d.f));if(!Number.isFinite(v))throw Error('formula nu dă un număr pentru valorile de pornire');return d}
+let ATL=(ld('lauri-atelier')||[]).filter(a=>a&&/^at[a-z]+$/.test(a.id)&&typeof a.text==='string');
+function mkTool(a){const d=parseTool(a.text);LV[a.id]=6;return{id:a.id,n:d.n,t:'Unealtă din atelierul tău',d:'Formula: rezultat = '+d.x,note:'Unealtă definită de utilizator; nimeni nu a verificat-o.',fn(h){form(h,d.f.map(f=>[f[0],esc(f[0]),f[1]]),s=>`<div>Rezultat: <span class="big">${fmt(evalExpr(d.x,s),4)}</span> ${esc(d.u)}</div>`)}}}
+if(LVN.length<7)LVN.push('Atelierul tău');
+ATL=ATL.filter(a=>{try{LABS.push(mkTool(a));return true}catch(e){return false}});
+let JR=ld('lauri-jurnal')||[],CP=ld('lauri-capsule')||[],LINKS=ld('lauri-fire')||{};
+function restore(code){const o=dec(code.trim().replace(/^L1\./,''));if(!byId[o.i])throw 0;(o.f||[]).forEach((s,k)=>sv('lauri-v-'+o.i+'-f'+k,s));(o.t||[]).forEach((s,k)=>sv('lauri-v-'+o.i+'-t'+k,s));open(o.i);labEl.scrollIntoView({block:'start'})}
+const codeNow=l=>'L1.'+enc({i:l.id,f:CUR.forms.map(f=>f.st),t:CUR.texts.map(t=>t.el.value)});
+function sens(F,pan){pan.innerHTML='';const base=num(F.html),rows=[];F.fields.forEach(x=>{if(typeof x[2]!=='number'||!F.st[x[0]])return;let y=NaN;try{y=num(F.compute({...F.st,[x[0]]:F.st[x[0]]*1.1},F.cv)||'')}catch(e){}if(Number.isFinite(y))rows.push([strip(x[1]),base?100*(y-base)/Math.abs(base):y-base])});F.run();
+  if(!rows.length){pan.textContent='Nu am putut măsura efectul niciunui câmp.';return}rows.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));const top=rows[0],low=rows[rows.length-1];
+  pan.innerHTML=`<div>Cel mai mult contează: <span class="big">${esc(top[0])}</span></div>`+tbl(['Câmp mărit cu 10 %','Rezultatul se schimbă cu'],rows.map(r=>[esc(r[0]),(r[1]>0?'+':'')+fmt(r[1],1)+(base?' %':'')]))+
+    `<ol class="mut"><li>Schimbă doar „${esc(top[0])}” și privește rezultatul: aici se joacă totul.</li>${rows.length>1?`<li>Schimbă apoi „${esc(low[0])}”: rezultatul abia se mișcă${Math.abs(low[1])<.05?', deci câmpul nu intră în rezultatul principal':''}.</li>`:''}<li>Dacă un efect e mai mare de 10 %, rezultatul crește mai repede decât câmpul; măsoară acel câmp cu cea mai mare grijă.</li></ol>`}
+function valid(F,pan){pan.innerHTML='';const rows=[];F.fields.forEach(x=>{const k=x[0],v0=F.st[k];if(typeof x[2]!=='number'||!v0)return;const g=i=>{try{return Number.isFinite(num(F.compute({...F.st,[k]:v0/50*50**(i/40)},F.cv)||''))}catch(e){return false}};
+    let a=40,b=40;while(a>0&&g(a-1))a--;while(b<80&&g(b+1))b++;const X=i=>v0/50*50**(i/40),ea=[X(a),a===0],eb=[X(b),b===80],L=ea[0]<=eb[0]?ea:eb,H=L===ea?eb:ea;
+    rows.push([esc(strip(x[1])),fmt(L[0],3)+(L[1]?' sau dincolo':''),fmt(H[0],3)+(H[1]?' sau dincolo':''),a===0&&b===80?'fără limită găsită':'<span class="no">modelul se oprește</span>'])});F.run();
+  pan.innerHTML=tbl(['Câmp','De la','Până la','Stare'],rows)+'<p class="mut">Am mișcat fiecare câmp, singur, de la o cincizecime până la de cincizeci de ori valoarea lui. Tabelul arată unde formula mai dă un rezultat; nu arată unde modelul mai este și adevărat în natură. Limitele științifice sunt în nota uneltei.</p>'}
+function linkPan(l,pan){pan.innerHTML='';const F=CUR.forms[0],nf=F.fields.filter(x=>typeof x[2]==='number'),src=LABS.filter(t=>t.id!==l.id&&Number.isFinite(ld('lauri-res-'+t.id))),sf=el('select'),ss=el('select');sf.id='ln-f';ss.id='ln-s';
+  nf.forEach(x=>{const o=el('option',null,esc(strip(x[1])));o.value=x[0];sf.appendChild(o)});src.forEach(t=>{const o=el('option',null,esc(t.n)+' ('+fmt(ld('lauri-res-'+t.id),4)+')');o.value=t.id;ss.appendChild(o)});
+  const mine=Object.keys(LINKS).filter(k=>k.startsWith(l.id+'-f0-'));
+  if(mine.length)pan.appendChild(el('div',null,'Fire existente: '+mine.map(k=>'„'+esc(strip((nf.find(x=>x[0]===k.split('-f0-')[1])||['',k])[1]))+'” ⟵ '+esc((byId[LINKS[k]]||{n:'?'}).n)).join('; ')));
+  if(!src.length){pan.appendChild(el('p','mut','Nicio altă unealtă nu are încă un rezultat numeric. Deschide întâi unealta-sursă, apoi revino aici.'))}
+  else{const f=el('div','form');f.append(lab('Câmpul care primește valoarea',sf),lab('Unealta din care vine',ss));pan.appendChild(f)}
+  const r=el('div','row');if(src.length)btn(r,'Leagă',()=>{LINKS[l.id+'-f0-'+sf.value]=ss.value;sv('lauri-fire',LINKS);open(l.id)},'btn');
+  if(mine.length)btn(r,'Dezleagă toate firele acestei unelte',()=>{mine.forEach(k=>delete LINKS[k]);sv('lauri-fire',LINKS);open(l.id)},'btn sec');
+  pan.append(r,el('p','mut','Un câmp legat ia, la fiecare deschidere, rezultatul proaspăt al uneltei-sursă. Dacă și sursa are câmpuri legate, lanțul se recalculează până la capăt, pe cel mult cinci verigi.'))}
+
+/* ===================== NAVIGARE ===================== */
+const grid=$('#grid'),labEl=$('#lab'),byId=Object.fromEntries(LABS.map(l=>[l.id,l]));
+const prizeOf=id=>W.filter(w=>w[4]===id);
+function buildGrid(){grid.innerHTML='';for(let v=1;v<=6;v++){if(!LABS.some(l=>LV[l.id]===v))continue;grid.appendChild(el('div','lvh',TR('Nivelul')+' '+v+' · '+TR(LVN[v])));LABS.filter(l=>LV[l.id]===v).forEach(l=>{const b=el('button',null,'<b>'+esc(tn(l))+'</b><span>'+esc(tt(l))+'</span>');b.type='button';b.dataset.id=l.id;b.onclick=()=>{open(l.id);try{location.hash='lab-'+l.id}catch(e){}labEl.scrollIntoView({block:'start'})};grid.appendChild(b)})}}
+buildGrid();
+function open(id){const l=byId[id]||LABS[0];[...grid.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===l.id));
+  labEl.innerHTML='';labEl.appendChild(el('h3',null,esc(tn(l))+' · '+esc(tt(l))));labEl.appendChild(el('span','mut',TR('Nivelul')+' '+LV[l.id]+' · '+TR(LVN[LV[l.id]])));{const t=trustOf(l.id);labEl.appendChild(el('div','src','<span class="'+t.c+'">●</span> '+t.h))}labEl.appendChild(el('p',null,l.d));
+  labEl.appendChild(el('div','src',prizeOf(l.id).map(w=>'Inspirat de: Premiul „'+esc(w[1])+'” · <i>'+esc(w[2])+'</i> · '+esc(w[3])).join('<br>')+'<br>'+l.note));
+  const body=el('div','out');labEl.appendChild(body);CUR.id=l.id;CUR.forms=[];CUR.texts=[];CUR.plot=null;try{l.fn(body)}catch(e){body.textContent='Laboratorul nu a putut porni: '+e.message}try{toolbar(l)}catch(e){}}
+function route(){const m=/^#lab-([a-z]+)$/.exec(location.hash);open(m&&byId[m[1]]?m[1]:LABS[0].id);if(m)labEl.scrollIntoView({block:'nearest'})}
+window.addEventListener('hashchange',route);
+
+/* ===================== CATALOG ===================== */
+let fsec='';const chips=$('#chips'),cat=$('#cat'),q=$('#q');
+[['','Toate'],...Object.entries(SEC)].forEach(([k,v])=>{const b=el('button',null,esc(v));b.type='button';b.setAttribute('aria-pressed',k==='');b.onclick=()=>{fsec=k;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c===b));drawCat()};chips.appendChild(b)});
+function drawCat(){const s=q.value.trim().toLowerCase();let h='',n=0;
+  Object.keys(SEC).forEach(k=>{if(fsec&&fsec!==k)return;const it=W.filter(w=>w[0]===k&&(!s||(w[1]+' '+w[2]+' '+w[3]).toLowerCase().includes(s)));if(!it.length)return;n+=it.length;
+    h+='<h3>'+esc(SEC[k])+'</h3>'+it.map(w=>'<div class="it"><span class="pz">Premiul „'+esc(w[1])+'”</span><span class="tt">'+esc(w[2])+'</span><span class="au">'+esc(w[3])+'</span>'+(w[4]?'<a href="#lab-'+w[4]+'">Deschide unealta „'+byId[w[4]].n+'” →</a>':'')+'</div>').join('')});
+  cat.innerHTML=h||'<p class="mut">Nicio lucrare nu corespunde căutării. Șterge textul sau alege „Toate”.</p>'}
+q.addEventListener('input',drawCat);
+const stats=()=>$('#stats').innerHTML=`<span><b>${W.length}</b> lucrări premiate</span><span><b>${Object.keys(SEC).length}</b> secții</span><span><b>${LABS.length}</b> unelte</span><span><b>5</b> niveluri</span>`;
+/* ---------- secțiunile V3 ---------- */
+const W0=W.map(w=>w.slice()),setEd=a=>{W.length=0;a.forEach(w=>W.push(w.slice()));stats();drawCat()};
+{const ed=ld('lauri-editie');if(Array.isArray(ed)&&ed.length&&ed.every(w=>Array.isArray(w)&&w.length>=4&&SEC[w[0]])){W.length=0;ed.forEach(w=>W.push(w))}}
+labEl.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[type=number]'))lastNum=e.target});
+{const nav=$('#nav');buildNav=()=>{nav.innerHTML='';[['laboratoare','Unelte'],['misiuni','Misiuni'],['timp','Axa timpului'],['univers','Universul tău'],['pecete','Pecetea autorului'],['editie','Ediția'],['lant','Lanțul viu'],['jurnal','Jurnal'],['atelier','Atelier'],['catalog','Catalog']].forEach(([id,t])=>btn(nav,TR(t),()=>document.getElementById(id).scrollIntoView({block:'start'}),'c'))};
+// misiuni
+const done=ld('lauri-mis')||{},mis=$('#mis');
+MIS.forEach((m,a)=>{const c=el('div','it'),h=el('span','tt');c.append(h,el('span','au',m.s));
+  const upd=()=>{h.textContent=m.n+' · '+m.st.filter((_,b)=>done[a+'-'+b]).length+' din '+m.st.length};
+  m.st.forEach(([id,task],b)=>{const r=el('label','mrow'),x=el('input');x.type='checkbox';x.id='m'+a+'-'+b;x.checked=!!done[a+'-'+b];x.onchange=()=>{done[a+'-'+b]=x.checked;sv('lauri-mis',done);upd()};
+    const s=el('span',null,esc(task)+' ');const go=el('a',null,'„'+byId[id].n+'” →');go.href='#lab-'+id;s.appendChild(go);r.append(x,s);c.appendChild(r)});upd();mis.appendChild(c)});
+// axa timpului
+const L0=Math.log10(2),L1=Math.log10(1.38e10);
+$('#axa').innerHTML=AXA.map(([y,n,k,d])=>{const w=k&&W.find(w=>w[2].includes(k)),p=100*(L1-Math.log10(y))/(L1-L0);
+  return `<div class="axr"><div class="axb"><i style="left:${p.toFixed(1)}%"></i></div><div><b>${esc(n)}</b> <span class="mut">· ${esc(d)}</span>${w&&w[4]?` <a href="#lab-${w[4]}">„${byId[w[4]].n}” →</a>`:''}</div></div>`}).join('');
+// universul tău
+const uni=$('#uni'),uf=el('div','form'),U={};
+[['h','Culoarea stelelor: nuanță (0–360)',210],['s','Gama muzicii (0 egal, 1 pitagoreic, 2 mezotonic, 3 psaltic)',0],['a','Unghiul constelațiilor (°)',137.508],['k','Sămânța planetei',7]].forEach(([k,t,d])=>{const i=el('input');i.type='number';i.step='any';i.id='u-'+k;i.value=d;U[k]=i;i.addEventListener('input',mk);uf.appendChild(lab(t,i))});
+const ut=area('',1);ut.style.minHeight='48px';const ur=el('div','row');
+btn(ur,'Ia valorile din uneltele mele',()=>{const b=ld('lauri-v-banda-f0'),f=ld('lauri-v-filotaxie-f0'),t=ld('lauri-v-tesatura-f0'),c=ld('lauri-v-culoare-f0');
+  if(c&&Number.isFinite(c.h))U.h.value=c.h;else if(b&&b.e>0){const l=1239.84/b.e;U.h.value=Math.round(Math.max(0,Math.min(270,270-(l-400)/300*270)))}
+  if(f&&Number.isFinite(f.a))U.a.value=f.a;if(t&&Number.isFinite(t.k))U.k.value=t.k;mk()},'btn sec');copyBtn(ur,ut);
+function mk(){const v=k=>parseFloat(U[k].value)||0;ut.value='U1-'+Math.round(((v('h')%360)+360)%360)+'-'+Math.max(0,Math.min(3,Math.round(v('s'))))+'-'+Math.round(Math.abs(v('a'))*1000)+'-'+Math.abs(Math.round(v('k')))}
+uni.append(uf,ur,ut);mk();
+// pecetea autorului
+const pec=$('#pec'),ps=el('select');ps.id='pec-w';W.forEach((w,i)=>{const o=el('option',null,esc(w[2].slice(0,70)+' · '+w[3].split(',')[0]));o.value=i;ps.appendChild(o)});
+const pt=area('',1);pt.style.minHeight='260px';const pr=el('div','row');
+const letter=()=>{const w=W[ps.value],t=byId[w[4]];pt.value=`Stimați autori,\n\nVă scriu în legătură cu lucrarea „${w[2]}”, distinsă cu Premiul „${w[1]}” al Academiei Române.\n\nAm construit LAURI, o aplicație gratuită, cu sursă deschisă, care așază lângă fiecare lucrare premiată o unealtă interactivă pentru publicul larg.${t?` Lângă lucrarea dumneavoastră se află unealta „${t.n}” (${t.t.toLowerCase()}).`:''} Unealta este un model didactic simplificat și nu a fost verificată de un specialist.\n\nV-aș fi recunoscător dacă ați putea:\n1. să îmi spuneți dacă unealta este corectă și potrivită cu tema lucrării;\n2. să îmi indicați ce ar trebui schimbat sau adăugat;\n3. să îmi trimiteți două-trei rânduri de prezentare și un DOI sau o legătură către lucrare.\n\nDacă sunteți de acord, unealta va purta mențiunea „verificată de autor”, cu numele dumneavoastră și data.\n\nCu respect,\nAlexandru-Ionuț Chiuță (Alexio)\nalexio@trom.tf`};
+ps.onchange=letter;pec.append(lab('Lucrarea',ps),pt,pr);copyBtn(pr,pt);letter();
+const nS=Object.keys(SEAL).length;pec.appendChild(el('p','mut','Unelte verificate de autori până acum: '+nS+' din '+LABS.length+'. Scrisoarea este o ciornă; adresele autorilor nu sunt în aplicație.'));
+// ediția
+const edi=$('#edi'),et=area('');et.style.minHeight='120px';et.placeholder='[["MAT","Numele premiului","Titlul lucrării","Autorii","decizie"], …]';const er=el('div','row'),em=el('div','mut');
+btn(er,'Arată ediția curentă (JSON)',()=>{et.value=JSON.stringify(W.map(w=>w.slice(0,5)))},'btn sec');
+btn(er,'Încarcă ediția din casetă',()=>{try{const a=JSON.parse(et.value);if(!Array.isArray(a)||!a.length)throw Error('lista este goală');a.forEach((w,i)=>{if(!Array.isArray(w)||w.length<4)throw Error('rândul '+(i+1)+' trebuie să aibă secție, premiu, titlu și autori');if(!SEC[w[0]])throw Error('rândul '+(i+1)+' are o secție necunoscută: '+w[0]);if(w[4]&&!byId[w[4]])throw Error('rândul '+(i+1)+' cere o unealtă care nu există: '+w[4])});sv('lauri-editie',a);setEd(a);em.textContent='Ediția a fost încărcată: '+a.length+' lucrări. Misiunile, axa timpului și scrisorile rămân cele ale ediției 2024.'}catch(e){em.textContent='Ediția nu a fost încărcată: '+e.message+'. Secțiile acceptate: '+Object.keys(SEC).join(', ')+'.'}},'btn sec');
+btn(er,'Revino la premiile pentru 2024',()=>{try{localStorage.removeItem('lauri-editie')}catch(e){}setEd(W0);em.textContent='Catalogul este din nou cel al premiilor pentru 2024.'},'btn sec');copyBtn(er,et);edi.append(et,er,em)}
+
+/* ---------- secțiunile V4 ---------- */
+function drawJournal(){const j=$('#jur');j.innerHTML='';
+  if(!JR.length&&!CP.length){j.appendChild(el('p','mut','Jurnalul este gol. Apasă „În jurnal” sau „Capsulă de prognoză” sub orice unealtă.'));return}
+  if(CP.length){j.appendChild(el('h3',null,'Capsule de prognoză'));const done=CP.filter(c=>Number.isFinite(c.real)&&c.v);
+    if(done.length)j.appendChild(el('div',null,'Calibrarea ta: eroare medie de <b>'+fmt(sum(done.map(c=>Math.abs(c.real-c.v)/Math.abs(c.v)))/done.length*100,1)+' %</b> pe '+done.length+(done.length===1?' prognoză verificată.':' prognoze verificate.')));
+    CP.forEach((c,k)=>{const it=el('div','it'),ripe=c.due<=iso(new Date());it.append(el('span','pz',esc(c.n)+' · sigilată '+esc(c.d)+' · se verifică la '+esc(c.due)),el('span','tt','Prognoză: '+fmt(c.v,4)+(Number.isFinite(c.real)?' · real: '+fmt(c.real,4)+' · eroare '+fmt(c.v?100*Math.abs(c.real-c.v)/Math.abs(c.v):0,1)+' %':'')));
+      const r=el('div','row');if(ripe&&!Number.isFinite(c.real)){const i=el('input');i.type='number';i.step='any';i.id='cp-r'+k;i.style.width='9em';i.setAttribute('aria-label','Valoarea reală');r.appendChild(i);btn(r,'Notează valoarea reală',()=>{const v=parseFloat(i.value);if(Number.isFinite(v)){c.real=v;sv('lauri-capsule',CP);drawJournal()}},'btn sec')}
+      else if(!ripe)r.appendChild(el('span','mut','Încă sigilată.'));
+      btn(r,'Șterge',()=>{CP.splice(k,1);sv('lauri-capsule',CP);drawJournal()},'btn sec');it.appendChild(r);j.appendChild(it)})}
+  if(JR.length){j.appendChild(el('h3',null,'Calcule'));JR.forEach((e,k)=>{const it=el('div','it');it.append(el('span','pz',new Date(e.d).toLocaleString('ro-RO')),el('span','tt',esc(e.n)+(Number.isFinite(e.r)?' · '+fmt(e.r,4):'')));const r=el('div','row');
+      btn(r,'Refă calculul',()=>{try{restore(e.c)}catch(x){}},'btn sec');btn(r,'Șterge',()=>{JR.splice(k,1);sv('lauri-jurnal',JR);drawJournal()},'btn sec');it.appendChild(r);j.appendChild(it)});
+    const t=area(JR.map(e=>new Date(e.d).toLocaleString('ro-RO')+' · '+e.n+(Number.isFinite(e.r)?' · '+e.r:'')+'\n'+e.c).join('\n\n'),1),r=el('div','row');copyBtn(r,t);j.append(lab('Tot jurnalul, de copiat',t),r)}}
+drawJournal();
+{const at=$('#atl'),ta=area('nume: Viteza medie\ndistanta = 120\ntimp = 1.5\nrezultat = distanta / timp\nunitate: km/h'),msg=el('div','mut'),lst=el('div','cat'),r=el('div','row'),ci=el('input');ta.style.minHeight='120px';ci.id='atl-c';ci.placeholder='A1.…';
+  const add=text=>{mkTool({id:'atx',text});delete LV.atx;const id='at'+Array.from({length:6},()=>String.fromCharCode(97+Math.floor(Math.random()*26))).join(''),a={id,text},t=mkTool(a);ATL.push(a);sv('lauri-atelier',ATL);LABS.push(t);byId[id]=t;buildGrid();stats();list();return t};
+  const list=()=>{lst.innerHTML='';ATL.forEach((a,k)=>{const t=byId[a.id],it=el('div','it');it.append(el('span','tt',esc(t.n)),el('span','au',esc(t.d)));const rr=el('div','row');
+      btn(rr,'Deschide',()=>{open(a.id);labEl.scrollIntoView({block:'start'})},'btn sec');btn(rr,'Arată codul de trimis',()=>{it.appendChild(area('A1.'+enc(a.text),1))},'btn sec');
+      btn(rr,'Șterge',()=>{ATL.splice(k,1);sv('lauri-atelier',ATL);LABS.splice(LABS.indexOf(t),1);delete byId[a.id];delete LV[a.id];buildGrid();stats();list()},'btn sec');it.appendChild(rr);lst.appendChild(it)})};
+  btn(r,'Adaugă unealta',()=>{try{const t=add(ta.value);msg.textContent='Unealta „'+t.n+'” a fost adăugată la nivelul 6, cu căutare inversă, incertitudine și toate celelalte butoane.'}catch(e){msg.textContent='Unealta nu a fost adăugată: '+e.message+'.'}},'btn');
+  btn(r,'Adaugă din cod',()=>{try{const t=add(dec(ci.value.trim().replace(/^A1\./,'')));msg.textContent='Unealta „'+t.n+'” a fost adăugată din cod.'}catch(e){msg.textContent='Codul nu a putut fi folosit: '+(e.message||'nu poate fi citit')+'.'}},'btn sec');
+  at.append(lab('Definiția uneltei',ta),lab('Sau lipește codul unei unelte primite',ci),r,msg,lst);list()}
+{const a=el('input'),b=el('input'),o=area('',1),m=el('div','mut'),r=el('div','row');a.id='ux-a';b.id='ux-b';a.placeholder=b.placeholder='U1-…';o.style.minHeight='44px';
+  btn(r,'Încrucișează',()=>{const re=/^U1-(\d{1,3})-([0-3])-(\d{1,7})-(\d{1,9})$/,x=re.exec(a.value.trim()),y=re.exec(b.value.trim());if(!x||!y){m.textContent='Ambele coduri trebuie să arate ca U1-210-0-137508-7.';return}o.value='U1-'+x[1]+'-'+y[2]+'-'+x[3]+'-'+y[4];m.textContent='Universul-copil moștenește culoarea stelelor și unghiul constelațiilor de la primul părinte, iar gama muzicii și planeta de la al doilea.'},'btn sec');
+  $('#uni').append(el('h3',null,'Universuri încrucișate'),lab('Codul primului părinte',a),lab('Codul celui de-al doilea părinte',b),r,o,m)}
+
+function drawChain(){const host=$('#lan');if(!host)return;const E=Object.entries(LINKS).map(([k,s])=>{const m=/^(.+)-f0-(.+)$/.exec(k);return m&&byId[m[1]]&&byId[s]?{s,d:m[1],f:m[2]}:null}).filter(Boolean);
+  if(!E.length){host.innerHTML='<p class="mut">Niciun fir încă. Deschide o unealtă, apasă „Leagă un câmp” și alege unealta din care vine valoarea.</p>';return}
+  const ids=[...new Set(E.flatMap(e=>[e.s,e.d]))],dep={},cols={},pos={};ids.forEach(i=>dep[i]=0);for(let r=0;r<5;r++)E.forEach(e=>{dep[e.d]=Math.min(5,Math.max(dep[e.d],dep[e.s]+1))});
+  ids.forEach(i=>{const c=dep[i];cols[c]=(cols[c]||0)+1;pos[i]=[16+c*190,14+(cols[c]-1)*58]});
+  const Wd=Math.max(...ids.map(i=>pos[i][0]))+170,Hh=Math.max(...ids.map(i=>pos[i][1]))+56;let g='';
+  E.forEach(e=>{const a=pos[e.s],b=pos[e.d];g+=`<path d="M${a[0]+150} ${a[1]+18}L${b[0]} ${b[1]+18}" stroke="var(--acc2)" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>`});
+  ids.forEach(i=>{const p=pos[i],v=ld('lauri-res-'+i);g+=`<a href="#lab-${i}"><rect x="${p[0]}" y="${p[1]}" width="150" height="36" rx="6" fill="var(--card)" stroke="var(--acc)"/><text x="${p[0]+8}" y="${p[1]+15}" style="font-weight:600">${esc(tn(byId[i]))}</text><text x="${p[0]+8}" y="${p[1]+30}">${Number.isFinite(v)?fmt(v,4):''}</text></a>`});
+  host.innerHTML=`<div class="scroll"><svg viewBox="0 0 ${Wd} ${Hh}" width="${Wd}" height="${Hh}" role="img" aria-label="Lanțul uneltelor legate"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs>${g}</svg></div><p class="mut">${E.map(e=>esc(byId[e.s].n)+' → '+esc(byId[e.d].n)+' ('+esc(e.f)+')').join(' · ')}</p>`}
+function applyLang(){document.documentElement.lang=LANG;buildNav();buildGrid();
+  Object.entries({laboratoare:2,misiuni:10,timp:11,univers:12,pecete:13,editie:14,jurnal:15,atelier:16,catalog:17,lant:18}).forEach(([id,i])=>{const h=document.querySelector('#'+id+' h2');if(!h)return;h.dataset.ro=h.dataset.ro||h.textContent;h.textContent=LANG==='ro'?h.dataset.ro:TR(UIK[i])});
+  const sub=$('#sub');sub.dataset.ro=sub.dataset.ro||sub.innerHTML;sub.innerHTML=LANG==='ro'?sub.dataset.ro:esc(TR(UIK[0]));
+  $('#langnote').hidden=LANG==='ro';$('#langnote').textContent=TR(UIK[1]);q.placeholder=TR(UIK[32])}
+{const ls=el('select');ls.id='lang';ls.setAttribute('aria-label','Limbă');[['ro','Română'],['en','English'],['fr','Français'],['it','Italiano'],['es','Español'],['pt','Português'],['de','Deutsch'],['hu','Magyar']].forEach(([k,n])=>{const o=el('option',null,n);o.value=k;ls.appendChild(o)});ls.value=I18N[LANG]?LANG:'ro';ls.style.width='auto';
+  ls.onchange=()=>{LANG=ls.value;sv('lauri-lang',LANG);applyLang();open(CUR.id)};$('.aa').appendChild(ls)}
+drawChain();
+stats();drawCat();route();applyLang();
+/* accesibilitate, săgeată sus, cafea */
+let fs=100;const root=document.documentElement,setF=d=>{fs=Math.max(80,Math.min(160,fs+d));root.style.fontSize=fs+'%';try{localStorage.setItem('lauri-fs',fs)}catch(e){}};
+try{const v=+localStorage.getItem('lauri-fs');if(v){fs=v;root.style.fontSize=fs+'%'}const t=localStorage.getItem('lauri-th');if(t)root.dataset.theme=t}catch(e){}
+$('#am').onclick=()=>setF(-10);$('#ap').onclick=()=>setF(10);
+$('#at').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('lauri-th',root.dataset.theme)}catch(e){}open((/^#lab-([a-z]+)$/.exec(location.hash)||[])[1])};
+const up=$('#up');window.addEventListener('scroll',()=>{up.hidden=window.scrollY<700},{passive:true});up.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+const today=new Date().toDateString();let seen='';try{seen=localStorage.getItem('lauri-bmc')||''}catch(e){}
+if(seen!==today)setTimeout(()=>{$('#bmc').hidden=false},180000);
+$('#bmca').addEventListener('click',()=>{$('#bmc').hidden=true;try{localStorage.setItem('lauri-bmc',today)}catch(e){}});
+}
+if(typeof module!=='undefined')module.exports={mcdm,disc,isSq,gbin,upgma,newick,craneSim,sma,chir,braille,epi,roman};
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+// Test de fum: deschide fiecare unealtă LAURI, apasă butoanele comune și verifică câteva rezultate cunoscute.
+import {openPage} from './dom.mjs';
+let fail=0;const ok=(c,m)=>{if(!c){fail++;console.error('EȘEC: '+m)}};
+const {w,d,errors,q,qa}=openPage('app/index.html');
+const tools=qa('#grid button');ok(tools.length===70,'70 de unelte în grilă, găsite '+tools.length);
+ok(qa('#cat .it').length===77,'77 de lucrări în catalog');ok(qa('#cat .it a').length===77,'fiecare lucrare are o unealtă');
+const tb=t=>qa('#lab .tb button').find(b=>b.textContent===t);
+for(const b of tools){b.click();const t=q('#lab').textContent;
+  ok(!/nu a putut porni|Verifică valorile|Verifică textul|NaN|undefined/.test(t),'unealta '+b.dataset.id+' pornește curat');
+  for(const n of ['Foaia de calcul','Caută invers','Incertitudine','Ce contează','Valabilitate','Grafic braille']){const x=tb(n);if(x){x.click();qa('#lab .out .row button').filter(y=>['Caută valoarea','Simulează'].includes(y.textContent)).forEach(y=>y.click());
+    ok(!/NaN|undefined/.test(q('#lab').textContent),'butonul „'+n+'” la '+b.dataset.id)}}}
+// căutarea inversă de mai sus a schimbat câmpuri; verificările de valori pornesc de la valorile inițiale
+const open=id=>{q('#grid button[data-id='+id+']').click();tb('Valori inițiale').click()},big=()=>q('#lab .big').textContent;
+open('calendar');ok(big()==='3 mai 1848','15 mai 1848 pe stil nou este 3 mai pe stil vechi, obținut: '+big());
+ok(/12 aprilie 2026|23 aprilie 1848/.test(q('#lab').textContent),'Paștile ortodox din 1848 cade pe 23 aprilie');
+open('valeat');ok(/7149/.test(big()),'septembrie 1640 este văleatul 7149');
+open('braille');{const ta=q('#lab textarea');ta.value='ăâîșț';ta.dispatchEvent(new w.Event('input'));
+  ok([...q('#lab .brl').textContent].map(c=>c.codePointAt(0)-0x2800).join()==='33,35,41,49,42','braille: ă=16, â=126, î=146, ș=156, ț=246')}
+open('nucleu');ok(/8,8/.test(big()),'energia de legătură a ⁵⁶Fe este circa 8,8 MeV pe nucleon, obținut: '+big());
+open('elasto');ok(/6,75/.test(big()),'1,5 m/s înseamnă 6,75 kPa');
+for(const L of ['en','fr','it','es','pt','de','hu','ro']){const s=q('#lang');s.value=L;s.onchange();ok(qa('#grid button').length===70&&!/undefined/.test(q('#grid').textContent),'limba '+L)}
+ok(errors.length===0,'fără erori de script: '+errors.join('; '));
+const g=openPage('univers/index.html');g.q('#ucode').value='U1-30-3-137508-42';g.q('#go').click();ok(g.q('#start').hidden,'jocul pornește cu un cod de univers');ok(g.errors.length===0,'jocul nu are erori de script: '+g.errors.join('; '));
+const p=openPage('index.html');for(const L of ['en','fr','it','es','pt','de','hu','ro']){const s=p.q('#lang');s.value=L;s.onchange();ok(p.qa('[data-t]').every(e=>e.textContent&&e.textContent!=='undefined')&&p.qa('.card').length===6,'pagina de prezentare în '+L)}
+ok(p.errors.length===0,'pagina de prezentare nu are erori: '+p.errors.join('; '));
+console.log(fail?fail+' verificări au eșuat':'Toate verificările au trecut: 70 de unelte, 8 limbi, joc, pagină de prezentare.');process.exit(fail?1:0);
