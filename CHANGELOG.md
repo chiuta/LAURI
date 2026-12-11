@@ -2,6 +2,13 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.6.2 — 2026-12-11
+Al doilea audit adversarial.
+- **Secțiuni și legături din prototip:** o ediție cu secțiunea `constructor`, `toString` sau `__proto__` (sau cu o legătură către o unealtă cu astfel de nume) era acceptată în aplicație și în joc; acum se verifică proprietatea proprie. Același lucru pentru `#lab-constructor` în adresă: `byId` nu mai moștenește din `Object`.
+- **Verificate fără defecte:** unelte din atelier cu nume sau unitate HTML, câmpuri `__proto__`/`constructor`, paranteze imbricate de 20 000 de ori, formule de 50 000 de termeni și `x^x^x^x`; 552 de coduri de partajare `L1.` ostile (HTML, `__proto__`, valori uriașe, tipuri greșite) în fiecare unealtă; coduri rupte.
+- **Formule:** 15 unelte (distanță, rată, turbină, valuri, paritate, ceramică, Bayes, perovskit, răcirea vântului, rotație optică, difuzie, fotogrametrie, carbonat, doză, proporții) sunt recalculate independent în `tests/valori-cunoscute.mjs`; toate se potrivesc.
+- Teste noi: `hostil-ed2`, `hostil-cod`, `hostil-atelier`, `valori-cunoscute`.
+
 ## 1.6.1 — 2026-12-11
 Audit adversarial; reparații.
 - **Aplicația nu mai cade la date corupte în localStorage:** o valoare de tip greșit (obiect în loc de listă, `null` în listă, JSON invalid) la `lauri.raft`, `lauri.jurnal`, `lauri.capsule`, `lauri.atelier`, `lauri.fire`, `lauri.orb` sau `lauri.mis` oprea întregul script; acum sunt ignorate.
