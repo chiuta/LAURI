@@ -2,6 +2,10 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.5.0 — 2026-12-11
+- Jocul „Universul laurilor" este tradus în toate cele 27 de limbi: interfața, textele din canvas, metaforele lucrărilor, jurnalul și cele patru fragmente cu formatare. Alegerea limbii se face din ecranul de început și se împarte cu aplicația (`lauri.lang`). Titlurile, autorii și premiile celor 77 de lucrări rămân cum sunt în lista oficială.
+- Dicționarele sunt în `i18n/gt/`, injectate cu `tools/build-gt.mjs`; omoglifele amestecate au fost corectate cu `tools/fix-homoglyphs.py`. Traducerile în limbile minoritare nu au fost revizuite de vorbitori nativi.
+
 ## 1.4.0 — 2026-12-11
 - Conținutul celor 70 de unelte este tradus în toate cele 27 de limbi (în plus față de 1.3.0: ucraineană, romani, turcă, tătară crimeeană, rusă, sârbă, slovacă, bulgară, croată, greacă, idiș, cehă, poloneză, armeană, rusină, albaneză, macedoneană, esperanto, latină). Dicționarele sunt în `i18n/ct/`, aplicate cu `tools/build-ct.mjs`; omoglifele amestecate se corectează cu `tools/fix-homoglyphs.py`.
 - Textele calculate în timpul folosirii (numere în propoziții) și jocul rămân în română. Traducerile în limbile minoritare nu au fost revizuite de vorbitori nativi.

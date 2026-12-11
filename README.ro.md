@@ -12,7 +12,7 @@
 
 77 de lucrări premiate, 70 de unelte interactive pe cinci niveluri și un joc în care fiecare lucrare adaugă un strat universului. Două aplicații într-un singur fișier fiecare, offline, fără cont.
 
-Navigarea și numele uneltelor: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Conținutul uneltelor (câmpuri, rezultate, explicații): **în toate cele 27 de limbi**; textele calculate în timp ce folosești o unealtă (numerele din interiorul propozițiilor) și jocul rămân în română.
+Navigarea și numele uneltelor: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Conținutul uneltelor (câmpuri, rezultate, explicații) și jocul: **în toate cele 27 de limbi**; doar textele calculate în timp ce folosești o unealtă (numerele din interiorul propozițiilor) rămân **în română**.
 
 ## Ce cuprinde
 

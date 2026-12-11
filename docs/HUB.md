@@ -1,8 +1,8 @@
 # Pachet pentru cardul din chiuta.ro
 
-Starea la 1.4.0: LAURI respectă regulile tehnice din `docs/GHID-AUTORI.md` § 0, cu o excepție declarată. Cardul poate fi lipit în hub; fișierele de mai jos sunt pregătite.
+Starea la 1.5.0: LAURI respectă regulile tehnice din `docs/GHID-AUTORI.md` § 0, cu o excepție declarată. Cardul poate fi lipit în hub; fișierele de mai jos sunt pregătite.
 
-| Regulă | Starea LAURI 1.4.0 |
+| Regulă | Starea LAURI 1.5.0 |
 |---|---|
 | Offline cu service worker și manifest | da (`sw.js`, `manifest.webmanifest`, pictograme); paginile `app/` și `univers/` intră în cache la prima vizită |
 | CSP strict cu hash-uri | da, în toate cele trei pagini (`build.mjs check`: ok) |

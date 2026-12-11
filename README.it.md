@@ -12,7 +12,7 @@
 
 77 opere premiate, 70 strumenti interattivi su cinque livelli e un gioco in cui ogni opera aggiunge uno strato all'universo. Due applicazioni di un solo file ciascuna, offline, senza account.
 
-Navigazione e nomi degli strumenti: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenuto degli strumenti (campi, risultati, spiegazioni): **in tutte le 27 lingue**; i testi calcolati mentre usi uno strumento (numeri all'interno delle frasi) e il gioco restano in romeno.
+Navigazione e nomi degli strumenti: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Contenuto degli strumenti (campi, risultati, spiegazioni) e il gioco: **in tutte le 27 lingue**; solo i testi calcolati mentre usi uno strumento (numeri all'interno delle frasi) restano **in romeno**.
 
 ## Che cosa contiene
 

@@ -26,6 +26,10 @@ for(const L of ['en','fr','it','es','pt','de','hu','uk','rmy','tr','crh','ru','s
 ok(f.length===ct.length,'dicționar conținut '+L+': lungime');sl.value=L;sl.onchange();q2.q('#grid button').click();await new Promise(r=>setTimeout(r,30));
 const t=q2.q('#lab').textContent;ok(!/Nivelul \d|Inspirat de|Din cunoștințe generale/.test(t),'conținutul uneltei este tradus în '+L)}
 ok(q2.errors.length===0,'fără erori la conținut tradus: '+q2.errors.join('; '))}
+{const gk=JSON.parse(readFileSync(new URL('../i18n/gt/keys.json',import.meta.url),'utf8'));
+for(const L of LANGS.filter(l=>l!=='ro')){const g2=openPage('univers/index.html');const sel=g2.q('#glang');ok(sel&&sel.options.length===27,'selector de limbă în joc');sel.value=L;sel.onchange();await new Promise(r=>setTimeout(r,20));
+const t=g2.q('#start').textContent;ok(!/Un univers gol te așteaptă|Cum zbori|Fără ecran/.test(t),'începutul jocului este tradus în '+L);ok(g2.errors.length===0,'joc fără erori în '+L+': '+g2.errors.join('; '))}
+ok(gk.length>300,'dicționarul jocului')}
 ok(errors.length===0,'fără erori de script: '+errors.join('; '));
 const g=openPage('univers/index.html');g.q('#ucode').value='U1-30-3-137508-42';g.q('#go').click();ok(g.q('#start').hidden,'jocul pornește cu un cod de univers');ok(g.errors.length===0,'jocul nu are erori de script: '+g.errors.join('; '));
 const p=openPage('index.html');for(const L of LANGS){const s=p.q('#lang');s.value=L;s.onchange();ok(p.qa('[data-t]').every(e=>e.textContent&&e.textContent!=='undefined')&&p.qa('.card').length===6,'pagina de prezentare în '+L)}

@@ -12,7 +12,7 @@
 
 77 nagrodzonych dzieł, 70 interaktywnych narzędzi na pięciu poziomach oraz gra, w której każde dzieło dodaje warstwę do wszechświata. Dwie aplikacje w jednym pliku, offline, bez konta.
 
-Nawigacja i nazwy narzędzi: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Zawartość narzędzi (pola, wyniki, objaśnienia): **we wszystkich 27 językach**; teksty obliczane podczas korzystania z narzędzia (liczby w zdaniach) oraz gra pozostają **tylko po rumuńsku**.
+Nawigacja i nazwy narzędzi: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Zawartość narzędzi (pola, wyniki, objaśnienia) i gra: **we wszystkich 27 językach**; tylko teksty obliczane podczas korzystania z narzędzia (liczby w zdaniach) pozostają **po rumuńsku**.
 
 ## Co jest w środku
 

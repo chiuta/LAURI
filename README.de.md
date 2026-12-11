@@ -12,7 +12,7 @@
 
 77 preisgekrönte Arbeiten, 70 interaktive Werkzeuge auf fünf Stufen und ein Spiel, in dem jede Arbeit dem Universum eine Schicht hinzufügt. Zwei Anwendungen aus je einer Datei, offline, ohne Konto.
 
-Navigation und Werkzeugnamen: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Inhalt der Werkzeuge (Felder, Ergebnisse, Erklärungen): **in allen 27 Sprachen**; Texte, die während der Nutzung eines Werkzeugs berechnet werden (Zahlen innerhalb von Sätzen), und das Spiel bleiben auf Rumänisch.
+Navigation und Werkzeugnamen: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Inhalt der Werkzeuge (Felder, Ergebnisse, Erklärungen) und das Spiel: **in allen 27 Sprachen**; nur Texte, die während der Nutzung eines Werkzeugs berechnet werden (Zahlen innerhalb von Sätzen), bleiben **auf Rumänisch**.
 
 ## Inhalt
 

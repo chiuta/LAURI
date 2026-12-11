@@ -12,7 +12,7 @@
 
 Ödüllü 77 eser, beş düzeyde 70 etkileşimli araç ve her eserin evrene bir katman eklediği bir oyun. İki tek dosyalı uygulama, çevrimdışı, hesapsız.
 
-Gezinme ve araç adları: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Araç içerikleri (alanlar, sonuçlar, açıklamalar): **27 dilin hepsinde**; bir aracı kullanırken hesaplanan metinler (cümle içindeki sayılar) ve oyun Rumanca kalır.
+Gezinme ve araç adları: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Araç içerikleri (alanlar, sonuçlar, açıklamalar) ve oyun: **27 dilin hepsinde**; yalnızca bir aracı kullanırken hesaplanan metinler (cümle içindeki sayılar) **Rumanca** kalır.
 
 ## İçinde neler var
 

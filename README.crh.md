@@ -12,7 +12,7 @@
 
 Mükâfat alğan 77 eser, beş seviyede 70 interaktiv areket ve er eserniñ kainatqa bir qat ilâve etken oyun. İki bir dosyalı uygulama, oflayn, hesapsız.
 
-Navigatsiya ve areket adları: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Areket mündericesi (saalar, netijeler, izaatlar): **barlıq 27 tilde**; areketni qullanğanda esaplanğan metinler (cümleler içindeki sanlar) ve oyun romanca qalır.
+Navigatsiya ve areket adları: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Areket mündericesi (saalar, netijeler, izaatlar) ve oyun: **barlıq 27 tilde**; yalnız areketni qullanğanda esaplanğan metinler (cümleler içindeki sanlar) **romanca** qalır.
 
 ## İçinde neler bar
 

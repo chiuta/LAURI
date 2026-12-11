@@ -12,7 +12,7 @@
 
 77 premiitaj verkoj, 70 interagaj iloj sur kvin niveloj, kaj ludo en kiu ĉiu verko aldonas tavolon al la universo. Du unudosieraj aplikaĵoj, nekonekte, sen konto.
 
-Navigado kaj nomoj de iloj: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Enhavo de iloj (kampoj, rezultoj, klarigoj): **en ĉiuj 27 lingvoj**; tekstoj kalkulataj dum la uzo de ilo (nombroj en frazoj) kaj la ludo restas **nur en la rumana**.
+Navigado kaj nomoj de iloj: **English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Українська, Romani čhib, Türkçe, Qırımtatarca, Русский, Српски, Slovenčina, Български, Hrvatski, Ελληνικά, ייִדיש, Čeština, Polski, Հայերեն, Русиньскый язык, Shqip, Македонски, Esperanto, Latina** (27). Enhavo de iloj (kampoj, rezultoj, klarigoj) kaj la ludo: **en ĉiuj 27 lingvoj**; nur tekstoj kalkulataj dum la uzo de ilo (nombroj en frazoj) restas **en la rumana**.
 
 ## Kio estas interne
 
