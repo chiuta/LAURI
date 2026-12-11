@@ -13,8 +13,8 @@
   "storageKeys": [
     "lauri.site-lang"
   ],
-  "sizeBytes": 373902,
-  "sha256": "17399f496863728c4926c021756ae50d35d53844221e5e7f2a21860fce7b5752",
+  "sizeBytes": 373892,
+  "sha256": "6f9094f7f4dc4d93895cab16c67d97a7dba5270176d4c2f7cf3ecb2f2210de76",
   "csp": {
     "present": true,
     "directives": {

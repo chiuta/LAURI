@@ -58,6 +58,12 @@ Sunt admise `+ - * / ^`, paranteze, `pi`, `e` și funcțiile `sqrt ln log exp si
 - „După sunet” redă lumina cea mai apropiată în căști: stânga–dreapta după poziție, mai sus sau mai jos după înălțime, tot mai des pe măsură ce se apropie. Modul este experimental.
 - Pe ecranul de start poți lipi un cod de univers din LAURI sau o altă ediție a catalogului.
 - „Harta cerului” dă constelațiile tale ca SVG, de copiat și tipărit.
+- „Universul zilei” pune în câmpul de cod un univers care se schimbă în fiecare zi și e același pentru toți jucătorii.
+- Jocul este tradus în cele 27 de limbi ale aplicației; limba aleasă în aplicație se păstrează și aici.
+
+## Tipărirea fișei
+
+În orice unealtă, butonul „Tipărește fișa” trimite la imprimantă (sau la PDF) doar fișa de calcul: fără meniuri, fără celelalte unelte.
 
 ## Datele tale
 
