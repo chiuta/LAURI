@@ -1,7 +1,7 @@
 {
  "ui": [
   "Çmimet e Akademisë Rumune për vitin 2024, të kthyera në mjete që mund t'i përdorësh sot.",
-  "Përmbajtja e mjeteve (fushat, rezultatet, shpjegimet) është tani për tani vetëm në rumanisht.",
+  "Përmbajtja e mjeteve (fushat, rezultatet, shpjegimet) është në gjuhën tuaj; vetëm tekstet e llogaritura gjatë përdorimit të një mjeti (numrat brenda fjalive) mbeten në rumanisht.",
   "Mjete, nga të thjeshtat te të ndërlikuarat",
   "Konvertime",
   "Llogaritje",
@@ -33,7 +33,8 @@
   "Kapsulë parashikimi",
   "Vlerat fillestare",
   "Kërko sipas titullit, autorit ose çmimit",
-  "Niveli"
+  "Niveli",
+  "Printo fletën"
  ],
  "tools": {
   "decizie": "Vendim|Zgjidh mirë mes opsioneve, me katër metoda",

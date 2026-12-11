@@ -1,7 +1,7 @@
 {
  "ui": [
   "Les prix de l'Académie roumaine pour 2024, transformés en outils utilisables dès aujourd'hui.",
-  "Le contenu des outils (champs, résultats, explications) n'existe pour l'instant qu'en roumain.",
+  "Le contenu des outils (champs, résultats, explications) est dans votre langue ; seuls les textes calculés pendant l'usage d'un outil (les nombres dans les phrases) restent en roumain.",
   "Outils, du simple au complexe",
   "Conversions",
   "Calculs",
@@ -33,7 +33,8 @@
   "Capsule de prévision",
   "Valeurs initiales",
   "Chercher par titre, auteur ou prix",
-  "Niveau"
+  "Niveau",
+  "Imprimer la fiche"
  ],
  "tools": {
   "decizie": "Décision|Bien choisir entre des options, avec quatre méthodes",

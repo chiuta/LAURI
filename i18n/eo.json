@@ -1,7 +1,7 @@
 {
  "ui": [
   "La premioj de la Rumana Akademio por 2024, igitaj iloj, kiujn vi povas uzi hodiaŭ.",
-  "La enhavo de la iloj (kampoj, rezultoj, klarigoj) estas provizore nur en la rumana.",
+  "La enhavo de la iloj (kampoj, rezultoj, klarigoj) estas en via lingvo; nur tekstoj komputitaj dum vi uzas ilon (nombroj en frazoj) restas rumanaj.",
   "Iloj, de simplaj ĝis kompleksaj",
   "Konvertoj",
   "Kalkuloj",
@@ -33,7 +33,8 @@
   "Prognoza kapsulo",
   "Restarigi valorojn",
   "Serĉi laŭ titolo, aŭtoro aŭ premio",
-  "Nivelo"
+  "Nivelo",
+  "Presi folion"
  ],
  "tools": {
   "decizie": "Decido|Elektu bone inter variantoj, per kvar metodoj",

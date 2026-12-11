@@ -1,7 +1,7 @@
 {
  "ui": [
   "Nagrade Rumunjske akademije za 2024. godinu pretvorene u alate koje možeš koristiti već danas.",
-  "Sadržaj alata (polja, rezultati, objašnjenja) zasad je samo na rumunjskom.",
+  "Sadržaj alata (polja, rezultati, objašnjenja) je na vašem jeziku; samo tekstovi koji se izračunavaju tijekom korištenja alata (brojevi unutar rečenica) ostaju na rumunjskom.",
   "Alati, od jednostavnih do složenih",
   "Pretvorbe",
   "Izračuni",
@@ -33,7 +33,8 @@
   "Kapsula prognoze",
   "Početne vrijednosti",
   "Traži po naslovu, autoru ili nagradi",
-  "Razina"
+  "Razina",
+  "Ispiši stranicu"
  ],
  "tools": {
   "decizie": "Odluka|Odaberi dobro među opcijama, uz četiri metode",

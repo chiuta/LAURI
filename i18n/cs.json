@@ -1,7 +1,7 @@
 {
  "ui": [
   "Ceny Rumunské akademie za rok 2024 proměněné v nástroje, které můžete použít už dnes.",
-  "Obsah nástrojů (pole, výsledky, vysvětlení) je zatím jen v rumunštině.",
+  "Obsah nástrojů (pole, výsledky, vysvětlivky) je ve vašem jazyce; pouze texty vypočítané během používání nástroje (čísla ve větách) zůstávají v rumunštině.",
   "Nástroje, od jednoduchých po složité",
   "Převody",
   "Výpočty",
@@ -33,7 +33,8 @@
   "Kapsle s prognózou",
   "Výchozí hodnoty",
   "Hledat podle názvu, autora nebo ceny",
-  "Úroveň"
+  "Úroveň",
+  "Vytisknout stránku"
  ],
  "tools": {
   "decizie": "Rozhodnutí|Vyberte dobře mezi možnostmi, čtyřmi metodami",

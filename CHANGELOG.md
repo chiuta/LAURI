@@ -2,6 +2,12 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.6.0 — 2026-12-11
+- **Fișă de tipărit:** butonul „Tipărește fișa” (în toate cele 27 de limbi) tipărește doar unealta deschisă, pe o singură pagină, fără meniu și fără butoane.
+- **Universul zilei:** butonul din ecranul de început al jocului completează un cod de univers care se schimbă în fiecare zi, la fel pentru toți jucătorii.
+- **Robustețe:** câmpurile goale sau valorile fără sens nu mai afișează NaN, undefined sau Infinity; unealta spune că rezultatul nu se poate calcula. Galois limitează înălțimea H la 10⁶. Test nou `tests/fuzz.mjs` (6 feluri de valori extreme în fiecare dintre cele 69 de unelte, fără Galois), inclus în `npm test`.
+- Nota din aplicație despre limbă spune acum adevărul: conținutul uneltelor este tradus, doar textele calculate rămân în română.
+
 ## 1.5.0 — 2026-12-11
 - Jocul „Universul laurilor" este tradus în toate cele 27 de limbi: interfața, textele din canvas, metaforele lucrărilor, jurnalul și cele patru fragmente cu formatare. Alegerea limbii se face din ecranul de început și se împarte cu aplicația (`lauri.lang`). Titlurile, autorii și premiile celor 77 de lucrări rămân cum sunt în lista oficială.
 - Dicționarele sunt în `i18n/gt/`, injectate cu `tools/build-gt.mjs`; omoglifele amestecate au fost corectate cu `tools/fix-homoglyphs.py`. Traducerile în limbile minoritare nu au fost revizuite de vorbitori nativi.

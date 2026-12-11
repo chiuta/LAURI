@@ -1,7 +1,7 @@
 {
  "ui": [
   "Premiile Academiei Române pentru anul 2024, făcute unelte pe care le poți folosi azi.",
-  "Conținutul uneltelor (câmpuri, rezultate, explicații) este deocamdată doar în română.",
+  "Conținutul uneltelor (câmpuri, rezultate, explicații) este în limba aleasă; doar textele calculate în timpul folosirii (numerele din propoziții) rămân în română.",
   "Unelte, de la simplu la complex",
   "Conversii",
   "Calcule",
@@ -33,7 +33,8 @@
   "Capsulă de prognoză",
   "Valori inițiale",
   "Caută după titlu, autor sau premiu",
-  "Nivelul"
+  "Nivelul",
+  "Tipărește fișa"
  ],
  "tools": {
   "decizie": "Decizie|Alege corect între variante, cu patru metode",

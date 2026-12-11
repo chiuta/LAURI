@@ -1,7 +1,7 @@
 {
  "ui": [
   "Die Preise der Rumänischen Akademie für 2024, verwandelt in Werkzeuge, die man heute nutzen kann.",
-  "Der Inhalt der Werkzeuge (Felder, Ergebnisse, Erklärungen) ist vorerst nur auf Rumänisch.",
+  "Die Inhalte der Werkzeuge (Felder, Ergebnisse, Erklärungen) sind in Ihrer Sprache; nur während der Nutzung berechnete Texte (Zahlen in Sätzen) bleiben Rumänisch.",
   "Werkzeuge, vom Einfachen zum Komplexen",
   "Umrechnungen",
   "Berechnungen",
@@ -33,7 +33,8 @@
   "Prognosekapsel",
   "Anfangswerte",
   "Nach Titel, Autor oder Preis suchen",
-  "Stufe"
+  "Stufe",
+  "Blatt drucken"
  ],
  "tools": {
   "decizie": "Entscheidung|Gut zwischen Optionen wählen, mit vier Methoden",

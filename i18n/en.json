@@ -1,7 +1,7 @@
 {
  "ui": [
   "Romanian Academy prizes for 2024, turned into tools you can use today.",
-  "Tool contents (fields, results, explanations) are in Romanian only for now.",
+  "Tool contents (fields, results, explanations) are in your language; only texts computed while you use a tool (numbers inside sentences) stay in Romanian.",
   "Tools, from simple to complex",
   "Conversions",
   "Calculations",
@@ -33,7 +33,8 @@
   "Forecast capsule",
   "Reset values",
   "Search by title, author or prize",
-  "Level"
+  "Level",
+  "Print sheet"
  ],
  "tools": {
   "decizie": "Decision|Choose well among options, with four methods",

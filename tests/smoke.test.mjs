@@ -30,6 +30,7 @@ ok(q2.errors.length===0,'fără erori la conținut tradus: '+q2.errors.join('; '
 for(const L of LANGS.filter(l=>l!=='ro')){const g2=openPage('univers/index.html');const sel=g2.q('#glang');ok(sel&&sel.options.length===27,'selector de limbă în joc');sel.value=L;sel.onchange();await new Promise(r=>setTimeout(r,20));
 const t=g2.q('#start').textContent;ok(!/Un univers gol te așteaptă|Cum zbori|Fără ecran/.test(t),'începutul jocului este tradus în '+L);ok(g2.errors.length===0,'joc fără erori în '+L+': '+g2.errors.join('; '))}
 ok(gk.length>300,'dicționarul jocului')}
+{const g3=openPage('univers/index.html');g3.q('#ugd').click();ok(/^U1-\d{1,3}-[0-3]-\d{6,7}-\d{1,9}$/.test(g3.q('#ucode').value),'universul zilei dă un cod valid: '+g3.q('#ucode').value);const a3=openPage('app/index.html');a3.q('#grid button').click();ok(a3.qa('#lab button').some(b=>b.textContent==='Tipărește fișa'),'butonul de tipărire')}
 ok(errors.length===0,'fără erori de script: '+errors.join('; '));
 const g=openPage('univers/index.html');g.q('#ucode').value='U1-30-3-137508-42';g.q('#go').click();ok(g.q('#start').hidden,'jocul pornește cu un cod de univers');ok(g.errors.length===0,'jocul nu are erori de script: '+g.errors.join('; '));
 const p=openPage('index.html');for(const L of LANGS){const s=p.q('#lang');s.value=L;s.onchange();ok(p.qa('[data-t]').every(e=>e.textContent&&e.textContent!=='undefined')&&p.qa('.card').length===6,'pagina de prezentare în '+L)}

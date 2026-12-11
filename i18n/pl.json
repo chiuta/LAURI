@@ -1,7 +1,7 @@
 {
  "ui": [
   "Nagrody Akademii Rumuńskiej za rok 2024 zamienione w narzędzia, których możesz użyć już dziś.",
-  "Treść narzędzi (pola, wyniki, objaśnienia) jest na razie dostępna tylko po rumuńsku.",
+  "Zawartość narzędzi (pola, wyniki, objaśnienia) jest w Twoim języku; tylko teksty obliczane podczas korzystania z narzędzia (liczby w zdaniach) pozostają po rumuńsku.",
   "Narzędzia, od prostych do złożonych",
   "Konwersje",
   "Obliczenia",
@@ -33,7 +33,8 @@
   "Kapsuła prognozy",
   "Wartości początkowe",
   "Szukaj po tytule, autorze lub nagrodzie",
-  "Poziom"
+  "Poziom",
+  "Drukuj stronę"
  ],
  "tools": {
   "decizie": "Decyzja|Wybierz dobrze spośród opcji, czterema metodami",

@@ -1,9 +1,9 @@
 {
- "note": "Source strings for LAURI. ui = interface strings (array, keep order, length 34). tools = id -> \"Name|Tagline\" (exactly one | per value). site = presentation page strings (lv has 5 items, f has 6 [title, description] pairs).",
+ "note": "Source strings for LAURI. ui = interface strings (array, keep order, length 35). tools = id -> \"Name|Tagline\" (exactly one | per value). site = presentation page strings (lv has 5 items, f has 6 [title, description] pairs).",
  "en": {
   "ui": [
    "Romanian Academy prizes for 2024, turned into tools you can use today.",
-   "Tool contents (fields, results, explanations) are in Romanian only for now.",
+   "Tool contents (fields, results, explanations) are in your language; only texts computed while you use a tool (numbers inside sentences) stay in Romanian.",
    "Tools, from simple to complex",
    "Conversions",
    "Calculations",
@@ -35,7 +35,8 @@
    "Forecast capsule",
    "Reset values",
    "Search by title, author or prize",
-   "Level"
+   "Level",
+   "Print sheet"
   ],
   "tools": {
    "decizie": "Decision|Choose well among options, with four methods",
@@ -168,7 +169,7 @@
  "ro": {
   "ui": [
    "Premiile Academiei Române pentru anul 2024, făcute unelte pe care le poți folosi azi.",
-   "Conținutul uneltelor (câmpuri, rezultate, explicații) este deocamdată doar în română.",
+   "Conținutul uneltelor (câmpuri, rezultate, explicații) este în limba aleasă; doar textele calculate în timpul folosirii (numerele din propoziții) rămân în română.",
    "Unelte, de la simplu la complex",
    "Conversii",
    "Calcule",
@@ -200,7 +201,8 @@
    "Capsulă de prognoză",
    "Valori inițiale",
    "Caută după titlu, autor sau premiu",
-   "Nivelul"
+   "Nivelul",
+   "Tipărește fișa"
   ],
   "tools": {
    "decizie": "Decizie|Alege corect între variante, cu patru metode",

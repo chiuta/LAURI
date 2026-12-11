@@ -1,7 +1,7 @@
 {
  "ui": [
   "Los premios de la Academia Rumana de 2024, convertidos en herramientas que puedes usar hoy.",
-  "El contenido de las herramientas (campos, resultados, explicaciones) está por ahora solo en rumano.",
+  "El contenido de las herramientas (campos, resultados, explicaciones) está en tu idioma; solo los textos calculados durante el uso de una herramienta (los números dentro de las frases) siguen en rumano.",
   "Herramientas, de lo simple a lo complejo",
   "Conversiones",
   "Cálculos",
@@ -33,7 +33,8 @@
   "Cápsula de pronóstico",
   "Valores iniciales",
   "Buscar por título, autor o premio",
-  "Nivel"
+  "Nivel",
+  "Imprimir la ficha"
  ],
  "tools": {
   "decizie": "Decisión|Elegir bien entre opciones, con cuatro métodos",

@@ -1,7 +1,7 @@
 {
  "ui": [
   "Romaniya Akademiyasınıñ 2024 senesi mukâfatları, bugün qullanıp olacaq aletleriñe çevirildi.",
-  "Aletlerniñ mündericesi (saalar, neticeler, izaatlar) şimdilik tek rumın tilinde.",
+  "Aletlerniñ mazmunı (sahalar, netijeler, izahlar) siziñ tilinizdedir; yalıñız bir aletni qullanğan vaqıtta esaplanğan metinler (cümle içindeki sanlar) rumunca qala.",
   "Aletler, sadeden mürekkepke",
   "Çevirmeler",
   "Esaplar",
@@ -33,7 +33,8 @@
   "Tahmin kapsulası",
   "Başlanğıç qıymetler",
   "Serleva, müellif ya da mukâfat boyunca qıdır",
-  "Seviye"
+  "Seviye",
+  "Saifeni bastır"
  ],
  "tools": {
   "decizie": "Qarar|Dört usulnen variantlar arasından doğru sayla",

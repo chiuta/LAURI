@@ -1,7 +1,7 @@
 {
  "ui": [
   "Romanya Akademisi'nin 2024 ödülleri, bugün kullanabileceğiniz araçlara dönüştü.",
-  "Araçların içeriği (alanlar, sonuçlar, açıklamalar) şimdilik yalnızca Rumencedir.",
+  "Araçların içeriği (alanlar, sonuçlar, açıklamalar) sizin dilinizdedir; yalnızca bir aracı kullanırken hesaplanan metinler (cümle içindeki sayılar) Rumence kalır.",
   "Basitten karmaşığa araçlar",
   "Dönüşümler",
   "Hesaplamalar",
@@ -33,7 +33,8 @@
   "Tahmin kapsülü",
   "Değerleri sıfırla",
   "Başlığa, yazara veya ödüle göre ara",
-  "Düzey"
+  "Düzey",
+  "Sayfayı yazdır"
  ],
  "tools": {
   "decizie": "Karar|Dört yöntemle seçenekler arasından doğru seçimi yapın",

@@ -1,7 +1,7 @@
 {
  "ui": [
   "Os prémios da Academia Romena de 2024, transformados em ferramentas que pode usar hoje.",
-  "O conteúdo das ferramentas (campos, resultados, explicações) está por agora apenas em romeno.",
+  "O conteúdo das ferramentas (campos, resultados, explicações) está na sua língua; só os textos calculados durante o uso de uma ferramenta (os números dentro das frases) continuam em romeno.",
   "Ferramentas, do simples ao complexo",
   "Conversões",
   "Cálculos",
@@ -33,7 +33,8 @@
   "Cápsula de previsão",
   "Valores iniciais",
   "Procurar por título, autor ou prémio",
-  "Nível"
+  "Nível",
+  "Imprimir a ficha"
  ],
  "tools": {
   "decizie": "Decisão|Escolher bem entre opções, com quatro métodos",
