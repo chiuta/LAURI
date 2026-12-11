@@ -2,6 +2,16 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## 1.6.1 — 2026-12-11
+Audit adversarial; reparații.
+- **Aplicația nu mai cade la date corupte în localStorage:** o valoare de tip greșit (obiect în loc de listă, `null` în listă, JSON invalid) la `lauri.raft`, `lauri.jurnal`, `lauri.capsule`, `lauri.atelier`, `lauri.fire`, `lauri.orb` sau `lauri.mis` oprea întregul script; acum sunt ignorate.
+- **Cheie de limbă ostilă:** `lauri.lang`, `lauri.site-lang` sau `?lang=` cu valori ca `__proto__` sau `constructor` blocau aplicația, jocul și pagina de prezentare; sunt validate cu `hasOwnProperty`.
+- **Limba, comună între aplicație și joc:** aplicația scria `lauri.lang` ca JSON, jocul îl citea și scria ca text simplu, așa că alegerea nu trecea de la una la alta. Jocul citește acum ambele forme și scrie JSON.
+- **Joc:** un pas de timp negativ (ceas care merge înapoi) strica poziția cu NaN; acum timpul e limitat la [0, 0,05 s] în buclă și [0, 1 s] în `step`.
+- **Aspect pe ecrane înguste (360 px):** tabelul uneltei de decizie și grila de unelte depășeau ecranul în armeană; treptele din prezentare depășeau cu 3 px în rusă și armeană.
+- **Offline:** `app/` și `univers/` sunt puse în cache la instalare, ca să nu se deschidă pagina de prezentare în locul lor când ești fără internet.
+- Teste noi în `npm test`: `hostil-ls`, `hostil-lang`, `hostil-ed`.
+
 ## 1.6.0 — 2026-12-11
 - **Fișă de tipărit:** butonul „Tipărește fișa” (în toate cele 27 de limbi) tipărește doar unealta deschisă, pe o singură pagină, fără meniu și fără butoane.
 - **Universul zilei:** butonul din ecranul de început al jocului completează un cod de univers care se schimbă în fiecare zi, la fel pentru toți jucătorii.
