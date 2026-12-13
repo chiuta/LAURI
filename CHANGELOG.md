@@ -2,6 +2,9 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH).
 
+## Nepublicat
+Accesibilitate (app/): navigare cu săgeți/Home/End în grila de unelte (Tab neschimbat); laboratorul este regiune etichetată de titlul uneltei; contur de focus vizibil pe butoane și câmpuri; ținte tactile de 44 px pe ecrane tactile. Test nou: `tests/a11y.test.mjs` (Playwright).
+
 ## 1.6.2 — 2026-12-11
 Al doilea audit adversarial.
 - **Secțiuni și legături din prototip:** o ediție cu secțiunea `constructor`, `toString` sau `__proto__` (sau cu o legătură către o unealtă cu astfel de nume) era acceptată în aplicație și în joc; acum se verifică proprietatea proprie. Același lucru pentru `#lab-constructor` în adresă: `byId` nu mai moștenește din `Object`.

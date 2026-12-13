@@ -7,6 +7,7 @@
   "private": true,
   "scripts": {
     "test": "node tools/check-i18n.mjs && node tests/smoke.test.mjs && node tests/fuzz.mjs && node tests/hostil-ls.mjs && node tests/hostil-lang.mjs && node tests/hostil-ed.mjs && node tests/hostil-ed2.mjs && node tests/hostil-cod.mjs && node tests/hostil-atelier.mjs && node tests/valori-cunoscute.mjs",
+    "test:a11y": "node tests/a11y.test.mjs",
     "build:i18n": "node tools/build-i18n.mjs"
   },
   "devDependencies": {
