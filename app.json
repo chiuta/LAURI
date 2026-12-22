@@ -13,13 +13,13 @@
   "storageKeys": [
     "lauri.site-lang"
   ],
-  "sizeBytes": 407153,
-  "sha256": "d2d8d8e4abbd3b4164515059a4c5a62e50b974519a8b4cc4af64cc200e72de04",
+  "sizeBytes": 409591,
+  "sha256": "134a1686d9a3dcec22305645139fabe552d9b8a5a2a8069739855f45d51dc80f",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×5",
+      "script-src": "sha256×6",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "media-src": "'self' blob:",
