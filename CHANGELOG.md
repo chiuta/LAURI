@@ -6,6 +6,7 @@ Format: SemVer (MAJOR.MINOR.PATCH).
 
 - Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
 - fff-kit 1.8.3 (sursa din hub, reinjectată): modulul quality — dialogul „Calitate și securitate” se deschide și la #/calitate, fără să încurce routerul aplicației; modulul bundle — copiile de siguranță salvate sub un slug cu majuscule (18–23 decembrie 2026) sunt recunoscute și aduse la slugul curent, fără suprascriere.
+- Actualizare sigură: dacă aplicația (app/) sau jocul (univers/) nu se descarcă la instalarea versiunii noi, instalarea eșuează și rămân versiunea veche și cache-ul ei (înainte, bara „versiune nouă” apărea oricum, iar „Actualizează” fără conexiune arăta pagina de intrare în locul lor).
 
 ## 1.6.2 — 2026-12-11
 Al doilea audit adversarial.

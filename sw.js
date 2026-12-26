@@ -2,7 +2,8 @@
 'use strict';
 var SLUG = "lauri", VERSION = "1.7.0";
 var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u0225b7b3';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
-var SHELL = ['./app/', './univers/', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+var PAGES = ['./app/', './univers/'];   // esențiale: aplicația și jocul (index.html e doar intrarea)
+var SHELL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];   // opționale
 
 /*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method==='GET'&&u.origin===self.location.origin&&u.pathname.endsWith('/version.json')){e.stopImmediatePropagation();e.respondWith(fetch(e.request,{cache:'no-store'}));}});
@@ -13,6 +14,7 @@ self.addEventListener('install', function (e) {
     if (!r.ok) throw new Error('index.html ' + r.status);
     await c.put('./index.html', r.clone());
     await c.put('./', r);
+    await c.addAll(PAGES.map(function (u) { return new Request(u, {cache: 'reload'}); }));   // eșec → rămân worker-ul și cache-ul vechi
     await Promise.all(SHELL.map(function (u) { return c.add(new Request(u, {cache: 'reload'})).catch(function () {}); }));
   })());
 });
