@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "lauri",
   "name": "LAURI",
-  "version": "1.7.0",
-  "updated": "2026-12-26",
+  "version": "1.7.1",
+  "updated": "2026-12-27",
   "description": "LAURI: the Romanian Academy's 2024 prizes turned into 70 interactive tools and a game. Two offline files, free, Apache-2.0.",
   "egress": [],
   "permissions": [
@@ -13,8 +13,8 @@
   "storageKeys": [
     "lauri.site-lang"
   ],
-  "sizeBytes": 413471,
-  "sha256": "cba1405431ee0aa8005567531a22380d577c44aa925a8a4a959925358d8e785f",
+  "sizeBytes": 418866,
+  "sha256": "cf5104f57200548689ee442e3d1675c1d92e2cfaaf2d6b48208decc76df42261",
   "csp": {
     "present": true,
     "directives": {
@@ -62,7 +62,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.3",
+    "version": "1.8.5",
     "modules": [
       "core",
       "store",

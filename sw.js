@@ -1,6 +1,6 @@
 /* fff-pwa v1 · generat de fff-kit/pwa/pwa.mjs · fără cereri externe, fără importScripts */
 'use strict';
-var SLUG = "lauri", VERSION = "1.7.0";
+var SLUG = "lauri", VERSION = "1.7.1";
 var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u0225b7b3';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
 var PAGES = ['./app/', './univers/'];   // esențiale: aplicația și jocul (index.html e doar intrarea)
 var SHELL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];   // opționale
